@@ -37,6 +37,20 @@ class _AddMemoryItemScreenState extends ConsumerState<AddMemoryItemScreen> {
   bool _errRelationship = false;
   bool _saving = false;
 
+  String _nameHint(AppLocalizations l) => switch (_cfg.category) {
+        'person' => l.amHintNamePerson,
+        'place' => l.amHintNamePlace,
+        'event' => l.amHintNameEvent,
+        'thing' => l.amHintNameThing,
+        _ => l.amHintNameDate,
+      };
+
+  String _descHint(AppLocalizations l) => switch (_cfg.category) {
+        'place' => l.amHintDescPlace,
+        'event' => l.amHintDescEvent,
+        _ => l.amHintDescThing,
+      };
+
   BankCategoryConfig get _cfg =>
       bankCategoryConfigs[widget.type] ?? bankCategoryConfigs['person']!;
 
@@ -265,7 +279,7 @@ class _AddMemoryItemScreenState extends ConsumerState<AddMemoryItemScreen> {
                         if (_errName) setState(() => _errName = false);
                       },
                       decoration: InputDecoration(
-                        hintText: _cfg.namePlaceholder,
+                        hintText: _nameHint(l),
                         errorText: _errName ? '' : null,
                       ),
                     ),
@@ -354,7 +368,7 @@ class _AddMemoryItemScreenState extends ConsumerState<AddMemoryItemScreen> {
                         controller: _desc,
                         maxLines: 3,
                         decoration: InputDecoration(
-                            hintText: _cfg.descPlaceholder),
+                            hintText: _descHint(l)),
                       ),
                     ),
                   ),

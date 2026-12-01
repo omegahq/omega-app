@@ -2102,4 +2102,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profilePhotoRemoved => 'تمت إزالة صورة الملف الشخصي';
+
+  @override
+  String get pgTryAgain => 'ليس تمامًا، حاول مرة أخرى!';
+
+  @override
+  String get pgHintDifference => 'انظر إلى الفرق بين كل رقم والذي يليه.';
+
+  @override
+  String get pgHintRelation => 'انظر كيف يرتبط كل رقم بالرقم الذي قبله.';
+
+  @override
+  String pgHintAdd(String n) {
+    return 'كل رقم يزيد بمقدار $n.';
+  }
+
+  @override
+  String pgHintMultiply(String n) {
+    return 'كل رقم يُضرب في $n.';
+  }
+
+  @override
+  String pgExplainAdd(String n, String last, String answer) {
+    return 'المتتالية تزيد بمقدار $n. $last + $n = $answer.';
+  }
+
+  @override
+  String pgExplainMultiply(String n, String last, String answer) {
+    return 'كل خطوة تضرب في $n. $last × $n = $answer.';
+  }
+
+  @override
+  String get amHintNamePerson => 'مثال: سارة';
+
+  @override
+  String get amHintNamePlace => 'مثال: المنزل، الحديقة';
+
+  @override
+  String get amHintNameEvent => 'مثال: ذكرى الزواج';
+
+  @override
+  String get amHintNameThing => 'مثال: أغنية مفضلة، الشاي';
+
+  @override
+  String get amHintNameDate => 'مثال: عيد الميلاد، يوم الزفاف';
+
+  @override
+  String get amHintDescPlace => 'وصف قصير لهذا المكان...';
+
+  @override
+  String get amHintDescEvent => 'ماذا حدث؟ من كان هناك؟';
+
+  @override
+  String get amHintDescThing => 'لماذا هو مميز؟';
 }

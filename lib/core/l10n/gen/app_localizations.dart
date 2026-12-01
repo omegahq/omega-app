@@ -4159,6 +4159,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile photo removed'**
   String get profilePhotoRemoved;
+
+  /// No description provided for @pgTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite, try again!'**
+  String get pgTryAgain;
+
+  /// No description provided for @pgHintDifference.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the difference between each number.'**
+  String get pgHintDifference;
+
+  /// No description provided for @pgHintRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at how each number relates to the previous one.'**
+  String get pgHintRelation;
+
+  /// No description provided for @pgHintAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Each number increases by {n}.'**
+  String pgHintAdd(String n);
+
+  /// No description provided for @pgHintMultiply.
+  ///
+  /// In en, this message translates to:
+  /// **'Each number is multiplied by {n}.'**
+  String pgHintMultiply(String n);
+
+  /// No description provided for @pgExplainAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'The sequence increases by {n}. {last} + {n} = {answer}.'**
+  String pgExplainAdd(String n, String last, String answer);
+
+  /// No description provided for @pgExplainMultiply.
+  ///
+  /// In en, this message translates to:
+  /// **'Each step multiplies by {n}. {last} × {n} = {answer}.'**
+  String pgExplainMultiply(String n, String last, String answer);
+
+  /// No description provided for @amHintNamePerson.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Sara'**
+  String get amHintNamePerson;
+
+  /// No description provided for @amHintNamePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Home, The Park'**
+  String get amHintNamePlace;
+
+  /// No description provided for @amHintNameEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Wedding Anniversary'**
+  String get amHintNameEvent;
+
+  /// No description provided for @amHintNameThing.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Favorite song, Tea'**
+  String get amHintNameThing;
+
+  /// No description provided for @amHintNameDate.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Birthday, Wedding Day'**
+  String get amHintNameDate;
+
+  /// No description provided for @amHintDescPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'A short description of this place...'**
+  String get amHintDescPlace;
+
+  /// No description provided for @amHintDescEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened? Who was there?'**
+  String get amHintDescEvent;
+
+  /// No description provided for @amHintDescThing.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is it special?'**
+  String get amHintDescThing;
 }
 
 class _AppLocalizationsDelegate

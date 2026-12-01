@@ -686,5 +686,20 @@
   "baRetry": "حاول مجددًا",
   "profilePhotoChange": "تغيير",
   "profilePhotoRemove": "إزالة",
-  "profilePhotoRemoved": "تمت إزالة صورة الملف الشخصي"
+  "profilePhotoRemoved": "تمت إزالة صورة الملف الشخصي",
+  "pgTryAgain": "ليس تمامًا، حاول مرة أخرى!",
+  "pgHintDifference": "انظر إلى الفرق بين كل رقم والذي يليه.",
+  "pgHintRelation": "انظر كيف يرتبط كل رقم بالرقم الذي قبله.",
+  "pgHintAdd": "كل رقم يزيد بمقدار {n}.",
+  "pgHintMultiply": "كل رقم يُضرب في {n}.",
+  "pgExplainAdd": "المتتالية تزيد بمقدار {n}. {last} + {n} = {answer}.",
+  "pgExplainMultiply": "كل خطوة تضرب في {n}. {last} × {n} = {answer}.",
+  "amHintNamePerson": "مثال: سارة",
+  "amHintNamePlace": "مثال: المنزل، الحديقة",
+  "amHintNameEvent": "مثال: ذكرى الزواج",
+  "amHintNameThing": "مثال: أغنية مفضلة، الشاي",
+  "amHintNameDate": "مثال: عيد الميلاد، يوم الزفاف",
+  "amHintDescPlace": "وصف قصير لهذا المكان...",
+  "amHintDescEvent": "ماذا حدث؟ من كان هناك؟",
+  "amHintDescThing": "لماذا هو مميز؟"
 }

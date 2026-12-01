@@ -4,18 +4,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/audio/sound.dart';
+import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../../../core/theme/omega_tokens.dart';
 import '../exercise_play_screen.dart';
 
 int _rnd(Random r, int min, int max) => min + r.nextInt(max - min + 1);
 
 class _Problem {
-  const _Problem(this.seq, this.answer, this.options, this.hint1, this.hint2,
-      this.explain);
+  const _Problem(this.seq, this.answer, this.options, this.multiply, this.n,
+      this.last);
   final String seq;
   final int answer;
   final List<int> options;
-  final String hint1, hint2, explain;
+
+  /// false: each number adds [n]; true: each number is multiplied by [n].
+  final bool multiply;
+  final int n, last;
+
+  String hint1(AppLocalizations l) =>
+      multiply ? l.pgHintRelation : l.pgHintDifference;
+  String hint2(AppLocalizations l) =>
+      multiply ? l.pgHintMultiply('$n') : l.pgHintAdd('$n');
+  String explain(AppLocalizations l) => multiply
+      ? l.pgExplainMultiply('$n', '$last', '$answer')
+      : l.pgExplainAdd('$n', '$last', '$answer');
 }
 
 /// Port of the PROBLEM game: number-sequence puzzles with up to 4 attempts,
@@ -55,9 +67,9 @@ class _ProblemGameState extends ConsumerState<ProblemGame> {
         '${seq.join(', ')}, ?',
         answer,
         _options(answer, max(step + 2, 6)),
-        'Look at the difference between each number.',
-        'Each number increases by $step.',
-        'The sequence increases by $step. ${seq[3]} + $step = $answer.',
+        false,
+        step,
+        seq[3],
       );
     }
     final start = _rnd(_rng, 1, 3);
@@ -73,9 +85,9 @@ class _ProblemGameState extends ConsumerState<ProblemGame> {
       '${seq.join(', ')}, ?',
       answer,
       _options(answer, max(mult * 3, 4)),
-      'Look at how each number relates to the previous one.',
-      'Each number is multiplied by $mult.',
-      'Each step multiplies by $mult. ${seq[3]} × $mult = $answer.',
+      true,
+      mult,
+      seq[3],
     );
   }
 
@@ -161,12 +173,21 @@ class _ProblemGameState extends ConsumerState<ProblemGame> {
         ),
         const SizedBox(height: 14),
         if (attempt == 1 && !done && !revealed)
-          const _Banner(
+          _Banner(
               color: OmegaPalette.warning,
-              text: 'Not quite — try again!'), // prototype hardcodes EN here
-        if (attempt >= 2) _Banner(color: OmegaPalette.blue, text: p.hint1),
-        if (attempt >= 3) _Banner(color: OmegaPalette.blue, text: p.hint2),
-        if (revealed) _Banner(color: OmegaPalette.success, text: p.explain),
+              text: AppLocalizations.of(context).pgTryAgain),
+        if (attempt >= 2)
+          _Banner(
+              color: OmegaPalette.blue,
+              text: p.hint1(AppLocalizations.of(context))),
+        if (attempt >= 3)
+          _Banner(
+              color: OmegaPalette.blue,
+              text: p.hint2(AppLocalizations.of(context))),
+        if (revealed)
+          _Banner(
+              color: OmegaPalette.success,
+              text: p.explain(AppLocalizations.of(context))),
         const SizedBox(height: 8),
         GridView.count(
           crossAxisCount: 2,

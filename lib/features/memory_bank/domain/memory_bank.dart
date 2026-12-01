@@ -11,8 +11,9 @@ import 'package:uuid/uuid.dart';
 
 const bankCategories = ['person', 'place', 'event', 'thing', 'date'];
 
-/// Placeholder texts are English-only in the prototype's TYPES config
-/// (they are not translated there), so they live here verbatim.
+/// Legacy English placeholder texts from the prototype. The screens now use
+/// the localized amHint* strings instead; these are kept as the fallback
+/// data only.
 class BankCategoryConfig {
   const BankCategoryConfig({
     required this.category,

@@ -784,5 +784,60 @@
   "baRetry": "Try again",
   "profilePhotoChange": "Change",
   "profilePhotoRemove": "Remove",
-  "profilePhotoRemoved": "Profile photo removed"
+  "profilePhotoRemoved": "Profile photo removed",
+  "pgTryAgain": "Not quite, try again!",
+  "pgHintDifference": "Look at the difference between each number.",
+  "pgHintRelation": "Look at how each number relates to the previous one.",
+  "pgHintAdd": "Each number increases by {n}.",
+  "@pgHintAdd": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "pgHintMultiply": "Each number is multiplied by {n}.",
+  "@pgHintMultiply": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "pgExplainAdd": "The sequence increases by {n}. {last} + {n} = {answer}.",
+  "@pgExplainAdd": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "pgExplainMultiply": "Each step multiplies by {n}. {last} × {n} = {answer}.",
+  "@pgExplainMultiply": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "amHintNamePerson": "e.g. Sara",
+  "amHintNamePlace": "e.g. Home, The Park",
+  "amHintNameEvent": "e.g. Wedding Anniversary",
+  "amHintNameThing": "e.g. Favorite song, Tea",
+  "amHintNameDate": "e.g. Birthday, Wedding Day",
+  "amHintDescPlace": "A short description of this place...",
+  "amHintDescEvent": "What happened? Who was there?",
+  "amHintDescThing": "Why is it special?"
 }

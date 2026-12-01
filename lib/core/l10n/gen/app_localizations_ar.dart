@@ -1879,4 +1879,83 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paySuccessDesc => 'تم فتح جدولك الأسبوعي. جاري تحويلك للرئيسية...';
+
+  @override
+  String get aqTitle => 'بنك الأسئلة';
+
+  @override
+  String aqSub(int active, int total) {
+    return '$active من $total نشط. تستخدم لعبة الاستدلال الأسئلة النشطة وترجع للأسئلة المدمجة عند الحاجة.';
+  }
+
+  @override
+  String get aqAdd => 'إضافة سؤال';
+
+  @override
+  String get aqEdit => 'تعديل';
+
+  @override
+  String get aqDelete => 'حذف';
+
+  @override
+  String get aqDeleteConfirm => 'حذف هذا السؤال؟ لن يظهر في الألعاب.';
+
+  @override
+  String get aqCancel => 'إلغاء';
+
+  @override
+  String get aqSave => 'حفظ';
+
+  @override
+  String get aqEmpty =>
+      'لا توجد أسئلة بعد. أضف أول سؤال، وتستخدم الألعاب الأسئلة المدمجة حتى ذلك الحين.';
+
+  @override
+  String get aqActive => 'نشط';
+
+  @override
+  String get aqInactive => 'غير نشط';
+
+  @override
+  String get aqActivate => 'تنشيط';
+
+  @override
+  String get aqDeactivate => 'إيقاف';
+
+  @override
+  String get aqNotAdmin =>
+      'هذه الشاشة للمسؤولين فقط. اطلب من المسؤول منح حسابك صلاحية المسؤول.';
+
+  @override
+  String get aqFieldQuestion => 'السؤال (إنجليزي)';
+
+  @override
+  String get aqFieldQuestionAr => 'السؤال (عربي)';
+
+  @override
+  String get aqFieldOptions => 'الخيارات (اضغط الدائرة لتحديد الإجابة)';
+
+  @override
+  String get aqOption => 'خيار';
+
+  @override
+  String get aqAnswerHint => 'الخيار المحدد هو الإجابة الصحيحة.';
+
+  @override
+  String get aqErrText => 'أدخل نص السؤال';
+
+  @override
+  String get aqErrOptions => 'املأ الخيارات الأربعة';
+
+  @override
+  String get aqErrAnswer => 'اختر الإجابة الصحيحة';
+
+  @override
+  String get aqUntitled => '(بدون نص)';
+
+  @override
+  String get aqSettingsLabel => 'بنك الأسئلة';
+
+  @override
+  String get aqSettingsValue => 'للمسؤولين فقط';
 }

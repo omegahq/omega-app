@@ -188,6 +188,22 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ]),
                   const SizedBox(height: 22),
+                if (profile.isAdmin) ...[
+                  _SectionTitle(l.aqSettingsLabel),
+                  _CardGroup(children: [
+                    _SettingRow(
+                      icon: Icons.quiz_outlined,
+                      iconColors: const [
+                        Color(0xFF8B5CF6),
+                        Color(0xFF6366F1)
+                      ],
+                      label: l.aqSettingsLabel,
+                      value: l.aqSettingsValue,
+                      onTap: () => context.push(Routes.adminQuestions),
+                    ),
+                  ]),
+                  const SizedBox(height: 22),
+                ],
                 _SectionTitle(l.stSectionAccount),
                   Container(
                     decoration: BoxDecoration(

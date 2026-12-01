@@ -698,5 +698,40 @@
   "payCancelLabel": "Cancel",
   "paySkipLabel": "Skip for now",
   "paySuccessTitle": "Payment Successful!",
-  "paySuccessDesc": "Your weekly schedule is now unlocked. Taking you home..."
+  "paySuccessDesc": "Your weekly schedule is now unlocked. Taking you home...",
+  "aqTitle": "Question Bank",
+  "aqSub": "{active} of {total} active. The reasoning game reads active rows and falls back to the built-in pool.",
+  "@aqSub": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "aqAdd": "Add Question",
+  "aqEdit": "Edit",
+  "aqDelete": "Delete",
+  "aqDeleteConfirm": "Delete this question? It stops appearing in games.",
+  "aqCancel": "Cancel",
+  "aqSave": "Save",
+  "aqEmpty": "No questions yet. Add the first one; games use the built-in pool until then.",
+  "aqActive": "Active",
+  "aqInactive": "Inactive",
+  "aqActivate": "Activate",
+  "aqDeactivate": "Deactivate",
+  "aqNotAdmin": "This screen is for admins only. Ask an admin to grant your account the admin role.",
+  "aqFieldQuestion": "Question (English)",
+  "aqFieldQuestionAr": "Question (Arabic)",
+  "aqFieldOptions": "Options (tap the circle to mark the answer)",
+  "aqOption": "Option",
+  "aqAnswerHint": "The marked option is the correct answer.",
+  "aqErrText": "Enter the question text",
+  "aqErrOptions": "Fill all four options",
+  "aqErrAnswer": "Pick the correct answer",
+  "aqUntitled": "(no text)",
+  "aqSettingsLabel": "Question Bank",
+  "aqSettingsValue": "Admins only"
 }

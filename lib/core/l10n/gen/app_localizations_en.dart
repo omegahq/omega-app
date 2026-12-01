@@ -1914,4 +1914,84 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paySuccessDesc =>
       'Your weekly schedule is now unlocked. Taking you home...';
+
+  @override
+  String get aqTitle => 'Question Bank';
+
+  @override
+  String aqSub(int active, int total) {
+    return '$active of $total active. The reasoning game reads active rows and falls back to the built-in pool.';
+  }
+
+  @override
+  String get aqAdd => 'Add Question';
+
+  @override
+  String get aqEdit => 'Edit';
+
+  @override
+  String get aqDelete => 'Delete';
+
+  @override
+  String get aqDeleteConfirm =>
+      'Delete this question? It stops appearing in games.';
+
+  @override
+  String get aqCancel => 'Cancel';
+
+  @override
+  String get aqSave => 'Save';
+
+  @override
+  String get aqEmpty =>
+      'No questions yet. Add the first one; games use the built-in pool until then.';
+
+  @override
+  String get aqActive => 'Active';
+
+  @override
+  String get aqInactive => 'Inactive';
+
+  @override
+  String get aqActivate => 'Activate';
+
+  @override
+  String get aqDeactivate => 'Deactivate';
+
+  @override
+  String get aqNotAdmin =>
+      'This screen is for admins only. Ask an admin to grant your account the admin role.';
+
+  @override
+  String get aqFieldQuestion => 'Question (English)';
+
+  @override
+  String get aqFieldQuestionAr => 'Question (Arabic)';
+
+  @override
+  String get aqFieldOptions => 'Options (tap the circle to mark the answer)';
+
+  @override
+  String get aqOption => 'Option';
+
+  @override
+  String get aqAnswerHint => 'The marked option is the correct answer.';
+
+  @override
+  String get aqErrText => 'Enter the question text';
+
+  @override
+  String get aqErrOptions => 'Fill all four options';
+
+  @override
+  String get aqErrAnswer => 'Pick the correct answer';
+
+  @override
+  String get aqUntitled => '(no text)';
+
+  @override
+  String get aqSettingsLabel => 'Question Bank';
+
+  @override
+  String get aqSettingsValue => 'Admins only';
 }

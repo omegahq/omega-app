@@ -3727,6 +3727,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your weekly schedule is now unlocked. Taking you home...'**
   String get paySuccessDesc;
+
+  /// No description provided for @aqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Question Bank'**
+  String get aqTitle;
+
+  /// No description provided for @aqSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{active} of {total} active. The reasoning game reads active rows and falls back to the built-in pool.'**
+  String aqSub(int active, int total);
+
+  /// No description provided for @aqAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Question'**
+  String get aqAdd;
+
+  /// No description provided for @aqEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get aqEdit;
+
+  /// No description provided for @aqDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get aqDelete;
+
+  /// No description provided for @aqDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this question? It stops appearing in games.'**
+  String get aqDeleteConfirm;
+
+  /// No description provided for @aqCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get aqCancel;
+
+  /// No description provided for @aqSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get aqSave;
+
+  /// No description provided for @aqEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions yet. Add the first one; games use the built-in pool until then.'**
+  String get aqEmpty;
+
+  /// No description provided for @aqActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get aqActive;
+
+  /// No description provided for @aqInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get aqInactive;
+
+  /// No description provided for @aqActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate'**
+  String get aqActivate;
+
+  /// No description provided for @aqDeactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate'**
+  String get aqDeactivate;
+
+  /// No description provided for @aqNotAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen is for admins only. Ask an admin to grant your account the admin role.'**
+  String get aqNotAdmin;
+
+  /// No description provided for @aqFieldQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question (English)'**
+  String get aqFieldQuestion;
+
+  /// No description provided for @aqFieldQuestionAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Question (Arabic)'**
+  String get aqFieldQuestionAr;
+
+  /// No description provided for @aqFieldOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Options (tap the circle to mark the answer)'**
+  String get aqFieldOptions;
+
+  /// No description provided for @aqOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Option'**
+  String get aqOption;
+
+  /// No description provided for @aqAnswerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The marked option is the correct answer.'**
+  String get aqAnswerHint;
+
+  /// No description provided for @aqErrText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the question text'**
+  String get aqErrText;
+
+  /// No description provided for @aqErrOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill all four options'**
+  String get aqErrOptions;
+
+  /// No description provided for @aqErrAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the correct answer'**
+  String get aqErrAnswer;
+
+  /// No description provided for @aqUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'(no text)'**
+  String get aqUntitled;
+
+  /// No description provided for @aqSettingsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Question Bank'**
+  String get aqSettingsLabel;
+
+  /// No description provided for @aqSettingsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins only'**
+  String get aqSettingsValue;
 }
 
 class _AppLocalizationsDelegate

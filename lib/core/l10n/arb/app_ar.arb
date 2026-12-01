@@ -604,5 +604,40 @@
   "payCancelLabel": "إلغاء",
   "paySkipLabel": "تخطي الآن",
   "paySuccessTitle": "تم الدفع بنجاح!",
-  "paySuccessDesc": "تم فتح جدولك الأسبوعي. جاري تحويلك للرئيسية..."
+  "paySuccessDesc": "تم فتح جدولك الأسبوعي. جاري تحويلك للرئيسية...",
+  "aqTitle": "بنك الأسئلة",
+  "aqSub": "{active} من {total} نشط. تستخدم لعبة الاستدلال الأسئلة النشطة وترجع للأسئلة المدمجة عند الحاجة.",
+  "aqAdd": "إضافة سؤال",
+  "aqEdit": "تعديل",
+  "aqDelete": "حذف",
+  "aqDeleteConfirm": "حذف هذا السؤال؟ لن يظهر في الألعاب.",
+  "aqCancel": "إلغاء",
+  "aqSave": "حفظ",
+  "aqEmpty": "لا توجد أسئلة بعد. أضف أول سؤال، وتستخدم الألعاب الأسئلة المدمجة حتى ذلك الحين.",
+  "aqActive": "نشط",
+  "aqInactive": "غير نشط",
+  "aqActivate": "تنشيط",
+  "aqDeactivate": "إيقاف",
+  "aqNotAdmin": "هذه الشاشة للمسؤولين فقط. اطلب من المسؤول منح حسابك صلاحية المسؤول.",
+  "aqFieldQuestion": "السؤال (إنجليزي)",
+  "aqFieldQuestionAr": "السؤال (عربي)",
+  "aqFieldOptions": "الخيارات (اضغط الدائرة لتحديد الإجابة)",
+  "aqOption": "خيار",
+  "aqAnswerHint": "الخيار المحدد هو الإجابة الصحيحة.",
+  "aqErrText": "أدخل نص السؤال",
+  "aqErrOptions": "املأ الخيارات الأربعة",
+  "aqErrAnswer": "اختر الإجابة الصحيحة",
+  "aqUntitled": "(بدون نص)",
+  "aqSettingsLabel": "بنك الأسئلة",
+  "aqSettingsValue": "للمسؤولين فقط",
+  "@aqSub": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

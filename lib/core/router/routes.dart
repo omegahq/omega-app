@@ -27,6 +27,7 @@ class Routes {
   static const exercisePlay = '/exercise-play';
   static const sessionComplete = '/session-complete';
   static const payment = '/payment';
+  static const adminQuestions = '/admin/questions';
 
   /// Reachable only when signed out.
   static const publicRoutes = {signup};

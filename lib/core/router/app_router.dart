@@ -12,6 +12,7 @@ import '../../features/schedule/presentation/weekly_schedule_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/assessment/presentation/attention_assessment_screen.dart';
+import '../../features/assessment/presentation/bank_assessment_screen.dart';
 import '../../features/assessment/presentation/memory_assessment_screen.dart';
 import '../../features/assessment/presentation/problem_assessment_screen.dart';
 import '../../features/assessment/presentation/reasoning_assessment_screen.dart';
@@ -171,23 +172,28 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: 'memory',
-            builder: (_, __) => const MemoryAssessmentScreen(),
+            builder: (_, __) => const AssessmentGate(
+                skill: 'memory', builtIn: MemoryAssessmentScreen()),
           ),
           GoRoute(
             path: 'attention',
-            builder: (_, __) => const AttentionAssessmentScreen(),
+            builder: (_, __) => const AssessmentGate(
+                skill: 'attention', builtIn: AttentionAssessmentScreen()),
           ),
           GoRoute(
             path: 'problem',
-            builder: (_, __) => const ProblemAssessmentScreen(),
+            builder: (_, __) => const AssessmentGate(
+                skill: 'problem', builtIn: ProblemAssessmentScreen()),
           ),
           GoRoute(
             path: 'visual',
-            builder: (_, __) => const VisualAssessmentScreen(),
+            builder: (_, __) => const AssessmentGate(
+                skill: 'visual', builtIn: VisualAssessmentScreen()),
           ),
           GoRoute(
             path: 'reasoning',
-            builder: (_, __) => const ReasoningAssessmentScreen(),
+            builder: (_, __) => const AssessmentGate(
+                skill: 'reasoning', builtIn: ReasoningAssessmentScreen()),
           ),
         ],
       ),

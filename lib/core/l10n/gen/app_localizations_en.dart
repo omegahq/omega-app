@@ -2220,4 +2220,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navSettings => 'Settings';
+
+  @override
+  String get baContinue => 'Continue';
+
+  @override
+  String get baTimeUp => 'Time is up';
+
+  @override
+  String get baCorrect => 'Correct!';
+
+  @override
+  String get baWrong => 'Not quite. The right answer is highlighted.';
+
+  @override
+  String baMemorize(String n) {
+    return 'Look carefully. It disappears in $n seconds.';
+  }
+
+  @override
+  String get baLoading => 'Loading questions...';
 }

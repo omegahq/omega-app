@@ -813,5 +813,18 @@
   "navHome": "Home",
   "navProgress": "Progress",
   "navSchedule": "Schedule",
-  "navSettings": "Settings"
+  "navSettings": "Settings",
+  "baContinue": "Continue",
+  "baTimeUp": "Time is up",
+  "baCorrect": "Correct!",
+  "baWrong": "Not quite. The right answer is highlighted.",
+  "baMemorize": "Look carefully. It disappears in {n} seconds.",
+  "@baMemorize": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "baLoading": "Loading questions..."
 }

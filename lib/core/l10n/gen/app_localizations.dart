@@ -4315,6 +4315,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get navSettings;
+
+  /// No description provided for @baContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get baContinue;
+
+  /// No description provided for @baTimeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up'**
+  String get baTimeUp;
+
+  /// No description provided for @baCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get baCorrect;
+
+  /// No description provided for @baWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite. The right answer is highlighted.'**
+  String get baWrong;
+
+  /// No description provided for @baMemorize.
+  ///
+  /// In en, this message translates to:
+  /// **'Look carefully. It disappears in {n} seconds.'**
+  String baMemorize(String n);
+
+  /// No description provided for @baLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading questions...'**
+  String get baLoading;
 }
 
 class _AppLocalizationsDelegate

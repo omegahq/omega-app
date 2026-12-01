@@ -2180,4 +2180,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get navSettings => 'الإعدادات';
+
+  @override
+  String get baContinue => 'متابعة';
+
+  @override
+  String get baTimeUp => 'انتهى الوقت';
+
+  @override
+  String get baCorrect => 'إجابة صحيحة!';
+
+  @override
+  String get baWrong => 'ليست صحيحة. الإجابة الصحيحة مظللة.';
+
+  @override
+  String baMemorize(String n) {
+    return 'ركّز جيدًا. سيختفي بعد $n ثانية.';
+  }
+
+  @override
+  String get baLoading => 'جارٍ تحميل الأسئلة...';
 }

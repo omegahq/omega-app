@@ -712,5 +712,11 @@
   "navHome": "الرئيسية",
   "navProgress": "التقدم",
   "navSchedule": "الجدول",
-  "navSettings": "الإعدادات"
+  "navSettings": "الإعدادات",
+  "baContinue": "متابعة",
+  "baTimeUp": "انتهى الوقت",
+  "baCorrect": "إجابة صحيحة!",
+  "baWrong": "ليست صحيحة. الإجابة الصحيحة مظللة.",
+  "baMemorize": "ركّز جيدًا. سيختفي بعد {n} ثانية.",
+  "baLoading": "جارٍ تحميل الأسئلة..."
 }

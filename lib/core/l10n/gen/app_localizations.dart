@@ -3877,6 +3877,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Admins only'**
   String get aqSettingsValue;
+
+  /// No description provided for @mpConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting...'**
+  String get mpConnecting;
+
+  /// No description provided for @mpSpeaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Talking with you'**
+  String get mpSpeaking;
+
+  /// No description provided for @mpYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn, say the name'**
+  String get mpYourTurn;
+
+  /// No description provided for @mpListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get mpListening;
+
+  /// No description provided for @mpForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t remember'**
+  String get mpForgot;
+
+  /// No description provided for @mpPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your answer…'**
+  String get mpPlaceholder;
+
+  /// No description provided for @mpEndTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done!'**
+  String get mpEndTitle;
+
+  /// No description provided for @mpEndDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your memory worked nicely today. See you soon.'**
+  String get mpEndDesc;
+
+  /// No description provided for @mpTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get mpTime;
+
+  /// No description provided for @mpRec.
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered'**
+  String get mpRec;
+
+  /// No description provided for @mpHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get mpHome;
+
+  /// No description provided for @mpTypeBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your answer below'**
+  String get mpTypeBelow;
+
+  /// No description provided for @mpPTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change companion'**
+  String get mpPTitle;
+
+  /// No description provided for @mpPSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick who you want to talk with today'**
+  String get mpPSub;
+
+  /// No description provided for @mpKid.
+  ///
+  /// In en, this message translates to:
+  /// **'Child'**
+  String get mpKid;
+
+  /// No description provided for @mpAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult'**
+  String get mpAdult;
+
+  /// No description provided for @mpGreetM.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get mpGreetM;
+
+  /// No description provided for @mpGreetE.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get mpGreetE;
+
+  /// No description provided for @mpEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Memory Bank is still empty. Add your first person and I will be right here.'**
+  String get mpEmpty;
+
+  /// No description provided for @mpListenMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening...'**
+  String get mpListenMsg;
+
+  /// No description provided for @mpWaitMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you...'**
+  String get mpWaitMsg;
+
+  /// No description provided for @mpFreeChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Chat'**
+  String get mpFreeChat;
+
+  /// No description provided for @mpBye.
+  ///
+  /// In en, this message translates to:
+  /// **'That was a lovely time with you. See you later.'**
+  String get mpBye;
+
+  /// No description provided for @mpFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'friend'**
+  String get mpFriend;
+
+  /// No description provided for @mpHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi!'**
+  String get mpHello;
+
+  /// No description provided for @mpTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to speak'**
+  String get mpTap;
+
+  /// No description provided for @mpThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking...'**
+  String get mpThinking;
+
+  /// No description provided for @mpNextImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next picture'**
+  String get mpNextImage;
+
+  /// No description provided for @mpMicDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone permission is needed for the voice session.'**
+  String get mpMicDenied;
+
+  /// No description provided for @mpConnectionClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The session ended.'**
+  String get mpConnectionClosed;
 }
 
 class _AppLocalizationsDelegate

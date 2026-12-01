@@ -31,6 +31,7 @@ import '../../features/memory_bank/presentation/add_memory_item_screen.dart';
 import '../../features/memory_bank/presentation/memory_bank_screen.dart';
 import '../../features/payment/presentation/payment_screen.dart';
 import '../../features/exercise/presentation/admin_questions_screen.dart';
+import '../../features/voice_agent/presentation/memory_play_screen.dart';
 import 'routes.dart';
 
 /// Bridges Riverpod state changes to go_router's refreshListenable.
@@ -146,6 +147,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
           path: Routes.adminQuestions,
           builder: (_, __) => const AdminQuestionsScreen()),
+      GoRoute(
+          path: Routes.memoryPlay,
+          builder: (_, __) => const MemoryPlayScreen()),
       GoRoute(
           path: Routes.personalizedPlan,
           builder: (_, __) => const PersonalizedPlanScreen()),

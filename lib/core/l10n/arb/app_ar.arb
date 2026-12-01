@@ -639,5 +639,35 @@
         "type": "int"
       }
     }
-  }
+  },
+  "mpConnecting": "لحظة…",
+  "mpSpeaking": "بكلمك دلوقتي",
+  "mpYourTurn": "دورك، قول الاسم",
+  "mpListening": "سامعك…",
+  "mpForgot": "مش فاكر",
+  "mpPlaceholder": "اكتب ردك هنا…",
+  "mpEndTitle": "برافو عليك!",
+  "mpEndDesc": "ذاكرتك اشتغلت حلو النهاردة. أشوفك قريب.",
+  "mpTime": "المدة",
+  "mpRec": "افتكرت",
+  "mpHome": "رجوع للرئيسية",
+  "mpTypeBelow": "اكتب ردك تحت",
+  "mpPTitle": "غيّر صاحبك",
+  "mpPSub": "اختار اللي تحب تكلمه النهاردة",
+  "mpKid": "طفل",
+  "mpAdult": "بالغ",
+  "mpGreetM": "صباح الخير",
+  "mpGreetE": "مساء الخير",
+  "mpEmpty": "بنك الذكريات لسه فاضي. ضيف أول شخص وأنا معاك.",
+  "mpListenMsg": "سامعك...",
+  "mpWaitMsg": "مستنيك...",
+  "mpFreeChat": "دردشة مفتوحة",
+  "mpBye": "كان وقت حلو معاك. نكمل بعدين.",
+  "mpFriend": "يا صديقي",
+  "mpHello": "أهلاً!",
+  "mpTap": "دوس للتحدث",
+  "mpThinking": "بيفكر...",
+  "mpNextImage": "الصورة التالية",
+  "mpMicDenied": "محتاجين إذن المايك لجلسة الصوت.",
+  "mpConnectionClosed": "الجلسة خلصت."
 }

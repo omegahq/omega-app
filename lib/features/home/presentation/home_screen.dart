@@ -9,7 +9,6 @@ import '../../../core/widgets/omega_scaffold.dart';
 import '../../../core/widgets/top_bar.dart';
 import '../../profile/data/profile_controller.dart';
 import '../../profile/domain/models.dart';
-import '../../voice_agent/data/voice_token_service.dart';
 import '../domain/session_plan.dart';
 import 'widgets/home_cards.dart';
 import 'widgets/person_switcher_sheet.dart';
@@ -157,7 +156,7 @@ class HomeScreen extends ConsumerWidget {
           title: l.memHeroTitleChild(name),
           sub: l.memHeroSubChild,
           cta: l.memStartLabelChild,
-          onStart: () => _startVoice(context, ref),
+          onStart: () => context.push(Routes.memoryPlay),
         ),
         gap,
         SectionHead(title: l.memRecentTitle),
@@ -275,22 +274,6 @@ class HomeScreen extends ConsumerWidget {
         ),
       ),
     ];
-  }
-
-  Future<void> _startVoice(BuildContext context, WidgetRef ref) async {
-    final l = AppLocalizations.of(context);
-    final svc = ref.read(voiceTokenServiceProvider);
-    final m = ScaffoldMessenger.of(context);
-    if (!svc.isAvailable) {
-      m.showSnackBar(SnackBar(content: Text(l.voiceNotConfigured)));
-      return;
-    }
-    try {
-      await svc.fetchEphemeralToken();
-      m.showSnackBar(SnackBar(content: Text(l.voiceTokenOk)));
-    } catch (_) {
-      m.showSnackBar(SnackBar(content: Text(l.genericError)));
-    }
   }
 
 }

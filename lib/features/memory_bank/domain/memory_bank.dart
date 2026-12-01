@@ -91,6 +91,7 @@ class MemoryItem {
     this.itemDate,
     this.description,
     this.photoPath,
+    this.questions = const [],
     this.local = false,
   });
 
@@ -113,6 +114,10 @@ class MemoryItem {
   /// when [local] is true.
   final String? photoPath;
 
+  /// Prompts the voice companion asks about this memory (memory_items
+  /// .questions). Empty means the companion uses its default question.
+  final List<String> questions;
+
   /// True while the item lives only in the on-device store (offline).
   final bool local;
 
@@ -125,6 +130,7 @@ class MemoryItem {
         'item_date': itemDate,
         'description': description,
         'photo_path': photoPath,
+        'questions': questions,
       };
 
   static MemoryItem fromJson(Map<String, dynamic> j, {bool local = false}) =>
@@ -137,6 +143,10 @@ class MemoryItem {
         itemDate: j['item_date'] as String?,
         description: j['description'] as String?,
         photoPath: j['photo_path'] as String?,
+        questions: ((j['questions'] as List?) ?? const [])
+            .map((e) => '$e')
+            .where((e) => e.trim().isNotEmpty)
+            .toList(),
         local: local,
       );
 }

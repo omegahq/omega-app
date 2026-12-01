@@ -1,0 +1,713 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/router/routes.dart';
+import '../../../core/theme/omega_tokens.dart';
+import '../../memory_bank/data/memory_bank_controller.dart';
+import '../../memory_bank/domain/memory_bank.dart';
+import '../../profile/data/profile_controller.dart';
+import '../data/gemini_live.dart';
+import '../data/voice_audio.dart';
+import '../data/voice_token_service.dart';
+
+/// Port of personal-memory-play.html: the voice recall session. A Gemini Live
+/// session (native audio) talks with the user, shows one memory at a time and
+/// asks up to two prompts per memory, advancing after ~4s of silence.
+///
+/// The realtime transport is real (gemini_live.dart + voice_audio.dart); what
+/// the prototype got from its Express `/api/session-memories` endpoints comes
+/// from the memory bank here.
+class MemoryPlayScreen extends ConsumerStatefulWidget {
+  const MemoryPlayScreen({super.key});
+
+  @override
+  ConsumerState<MemoryPlayScreen> createState() => _MemoryPlayScreenState();
+}
+
+enum _Phase { idle, connecting, greeting, asking, wrapup, freeChat, ended }
+
+class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
+  final _mic = MicCapture();
+  final _player = PcmPlayer();
+  final _answer = TextEditingController();
+  GeminiLiveSession? _session;
+  StreamSubscription<GeminiLiveEvent>? _events;
+
+  _Phase _phase = _Phase.idle;
+  bool _speaking = false;
+  bool _error = false;
+  String _aiText = '';
+  String _userText = '';
+  String _statusOverride = '';
+  Timer? _silence;
+  DateTime _started = DateTime.now();
+
+  List<MemoryItem> _memories = const [];
+  int _memoryIndex = 0;
+  int _questionIndex = 0;
+  int _recalled = 0;
+  String _persona = 'adult';
+
+  static const _silenceThreshold = Duration(seconds: 4);
+  static const _defaultQuestion = 'إيه اللي فاكره عن الصورة دي؟';
+
+  @override
+  void initState() {
+    super.initState();
+    _persona = _pickPersona();
+  }
+
+  String _pickPersona() {
+    final p = ref.read(profileProvider);
+    final age = p.currentPerson?.age ?? p.age ?? 0;
+    return age > 0 && age <= 12 ? 'kid' : 'adult';
+  }
+
+  @override
+  void dispose() {
+    _silence?.cancel();
+    _events?.cancel();
+    _session?.close();
+    _mic.dispose();
+    _player.dispose();
+    _answer.dispose();
+    super.dispose();
+  }
+
+  Future<void> _start() async {
+    final l = AppLocalizations.of(context);
+    if (_phase == _Phase.connecting || _session != null) return;
+    setState(() {
+      _phase = _Phase.connecting;
+      _error = false;
+      _started = DateTime.now();
+    });
+
+    // 1. memories from the bank (remote first, local fallback)
+    final items = ref.read(memoryItemsProvider).value ?? const <MemoryItem>[];
+    _memories = items;
+    if (_memories.isEmpty) {
+      setState(() => _statusOverride = l.mpEmpty);
+      return;
+    }
+
+    // 2. token + session
+    final String token;
+    try {
+      token = await ref.read(voiceTokenServiceProvider).fetchEphemeralToken();
+    } catch (_) {
+      setState(() {
+        _phase = _Phase.idle;
+        _error = true;
+        _statusOverride = l.voiceNotConfigured;
+      });
+      return;
+    }
+    try {
+      final s = await GeminiLiveSession.connect(
+          token: token, systemInstruction: omegaCompanionInstruction);
+      _session = s;
+      _events = s.events.listen(_onEvent);
+      final micOk = await _mic.start((chunk) => s.sendAudio(chunk));
+      if (!micOk) {
+        setState(() {
+          _phase = _Phase.idle;
+          _error = true;
+          _statusOverride = l.mpMicDenied;
+        });
+        return;
+      }
+    } catch (e) {
+      setState(() {
+        _phase = _Phase.idle;
+        _error = true;
+        _statusOverride = '$e';
+      });
+      return;
+    }
+
+    // 3. greeting turn (prototype startMemoryFlow)
+    _session!.sendTurn(
+        'ابدأ المحادثة باللهجة المصرية الدافئة وقله بالحرف الواحد: "إزيك؟ عامل إيه النهارده؟" ثم توقف وانتظر رد اليوزر.');
+    setState(() {
+      _phase = _Phase.greeting;
+      _statusOverride = '';
+    });
+  }
+
+  void _onEvent(GeminiLiveEvent e) {
+    switch (e) {
+      case GeminiAiText(:final text):
+        setState(() => _aiText = text);
+      case GeminiUserText(:final text):
+        setState(() => _userText = text);
+        _armSilence();
+      case GeminiAudio(:final pcm16):
+        if (!_speaking) {
+          setState(() {
+            _speaking = true;
+            _statusOverride = '';
+          });
+        }
+        _player.feed(pcm16);
+      case GeminiInterrupted():
+        _player.reset();
+      case GeminiTurnComplete():
+        setState(() => _speaking = false);
+      case GeminiClosed():
+        setState(() {
+          _speaking = false;
+          _statusOverride = AppLocalizations.of(context).mpConnectionClosed;
+        });
+      case GeminiError(:final message):
+        setState(() => _statusOverride = message);
+    }
+  }
+
+  /// The prototype advances on ~4s of user silence.
+  void _armSilence() {
+    _silence?.cancel();
+    _silence = Timer(_silenceThreshold, _onUserSilence);
+  }
+
+  void _onUserSilence() {
+    if (_session == null) return;
+    if (_speaking) {
+      _armSilence();
+      return;
+    }
+    switch (_phase) {
+      case _Phase.greeting:
+        _askMemory(0);
+      case _Phase.asking:
+        _nextQuestion();
+      default:
+        break;
+    }
+  }
+
+  void _askMemory(int index) {
+    final s = _session;
+    if (s == null) return;
+    setState(() {
+      _memoryIndex = index;
+      _questionIndex = 0;
+      _phase = _Phase.asking;
+      _userText = '';
+    });
+    final m = _memories[index];
+    final questions = m.questions.isEmpty ? [_defaultQuestion] : m.questions;
+    s.sendText('''
+[الصورة الحالية ظاهرة الآن على الشاشة - رقم ${index + 1} من ${_memories.length}]
+عنوان الصورة: ${m.title}
+وصف الذكرى: ${m.description ?? ''}
+
+السؤال الأول المطلوب منك سؤاله لليوزر الآن (باللهجة المصرية وبطريقة ودودة جداً):
+"${questions.first}"
+
+تعليمات صارمة:
+- اسأل هذا السؤال فقط ولا تسأل أي شيء آخر معه.
+- اتكلم باللهجة المصرية الطبيعية.
+- بعد أن تسأل، توقف تماماً وانتظر إجابة اليوزر.
+''');
+  }
+
+  void _nextQuestion() {
+    final s = _session;
+    if (s == null) return;
+    final m = _memories[_memoryIndex];
+    final questions = m.questions.isEmpty ? [_defaultQuestion] : m.questions;
+    _recalled++;
+    if (_questionIndex + 1 >= questions.length || _questionIndex + 1 >= 2) {
+      _finishMemory();
+      return;
+    }
+    setState(() => _questionIndex++);
+    s.sendText('''
+اليوزر رد على السؤال السابق وأنت رديت عليه بشكل دافئ وجميل.
+دلوقتي اسأل السؤال التالي في الدور (رقم ${_questionIndex + 1}):
+"${questions[_questionIndex]}"
+
+تعليمات صارمة:
+- اسأل هذا السؤال فقط وبطريقة مصرية طبيعية.
+- لا تكرر الأسئلة القديمة ولا تسأل أكثر من سؤال.
+- بعد السؤال، توقف وانتظر إجابة اليوزر.
+''');
+  }
+
+  void _finishMemory() {
+    final s = _session;
+    if (s == null) return;
+    setState(() => _phase = _Phase.wrapup);
+    s.sendText('''
+إحنا خلصنا الأسئلة بتوع الصورة دي تماماً.
+قول تعليق قصير ودافئ وسريع بالعامية المصرية عشان نقفل الكلام عن الصورة دي (مثلاً: "الله، ذكريات جميلة ربنا يديك الصحة").
+لا تسأل أي أسئلة جديدة. وبعد ما تخلص كلامك توقف تماماً.
+''');
+    Future.delayed(const Duration(milliseconds: 2600), () {
+      if (!mounted || _session == null) return;
+      if (_memoryIndex + 1 < _memories.length) {
+        _askMemory(_memoryIndex + 1);
+      } else {
+        _session!.sendText('''
+[تم انتهاء عرض كل ذكريات الصور بنجاح]
+التطبيق أخفى آخر صورة. من الآن فصاعداً، كمل محادثة طبيعية جداً وودودة بالعامية المصرية مع اليوزر في أي موضوع يحبه.
+- لا تفتح موضوع الصور مرة أخرى.
+- اسأل سؤال واحد برفق لو احتجت تفتح كلام.
+''');
+        setState(() {
+          _phase = _Phase.freeChat;
+          _memoryIndex = _memories.length; // hides the card
+        });
+      }
+    });
+  }
+
+  void _skipMemory() {
+    if (_session == null) return;
+    if (_memoryIndex + 1 < _memories.length) {
+      _askMemory(_memoryIndex + 1);
+    } else {
+      _finishMemory();
+    }
+  }
+
+  Future<void> _end() async {
+    _silence?.cancel();
+    await _mic.stop();
+    await _player.dispose();
+    await _session?.close();
+    _session = null;
+    setState(() => _phase = _Phase.ended);
+  }
+
+  void _sendTyped() {
+    final text = _answer.text.trim();
+    if (text.isEmpty || _session == null) return;
+    _answer.clear();
+    setState(() => _userText = text);
+    _session!.sendText('اليوزر كتب: $text');
+    _armSilence();
+  }
+
+  String _status(AppLocalizations l) {
+    if (_statusOverride.isNotEmpty) return _statusOverride;
+    if (_phase == _Phase.connecting) return l.mpConnecting;
+    if (_phase == _Phase.freeChat) return l.mpFreeChat;
+    if (_speaking) return l.mpSpeaking;
+    return l.mpListening;
+  }
+
+  MemoryItem? get _card =>
+      _memoryIndex < _memories.length ? _memories[_memoryIndex] : null;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final t = context.tokens;
+    final connected = _session != null;
+
+    return Scaffold(
+      backgroundColor: OmegaPalette.navy,
+      body: SafeArea(
+        child: Stack(children: [
+          Column(children: [
+            // top bar
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
+              child: Row(children: [
+                _roundBtn(Icons.close,
+                    onTap: () async {
+                      final router = GoRouter.of(context);
+                      await _end();
+                      router.go(Routes.home);
+                    }),
+                const Spacer(),
+                if (_memories.isNotEmpty)
+                  Row(children: [
+                    for (var i = 0; i < _memories.length && i < 8; i++)
+                      Container(
+                        width: 6,
+                        height: 6,
+                        margin: const EdgeInsets.symmetric(horizontal: 2),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: i == _memoryIndex
+                              ? Colors.white
+                              : Colors.white.withValues(alpha: 0.3),
+                        ),
+                      ),
+                  ]),
+                const Spacer(),
+                InkWell(
+                  onTap: _pickPersonaSheet,
+                  borderRadius: BorderRadius.circular(999),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: const Row(children: [
+                      CircleAvatar(
+                          radius: 10,
+                          backgroundImage: AssetImage(
+                              'assets/avatars/adult_encourage.jpg')),
+                      SizedBox(width: 6),
+                      Text('Omega',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700)),
+                    ]),
+                  ),
+                ),
+              ]),
+            ),
+            const Spacer(),
+            // companion avatar
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              width: _speaking ? 150 : 190,
+              height: _speaking ? 150 : 190,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: t.brandGradient,
+                boxShadow: [
+                  BoxShadow(
+                    color: OmegaPalette.primary.withValues(
+                        alpha: _speaking ? 0.5 : 0.25),
+                    blurRadius: _speaking ? 40 : 20,
+                    spreadRadius: _speaking ? 8 : 2,
+                  ),
+                ],
+              ),
+              child: ClipOval(
+                child: Image.asset(
+                  _avatarAsset,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const Icon(Icons.face,
+                      color: Colors.white, size: 60),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            const Text('Omega',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800)),
+            const SizedBox(height: 4),
+            Text(_status(l),
+                style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.7),
+                    fontSize: 13)),
+            const SizedBox(height: 12),
+            if (_aiText.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 28),
+                child: Text(_aiText,
+                    textAlign: TextAlign.center,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.9),
+                        fontSize: 14,
+                        height: 1.4)),
+              ),
+            if (_userText.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 28),
+                child: Text('"$_userText"',
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.5),
+                        fontSize: 12,
+                        fontStyle: FontStyle.italic)),
+              ),
+            ],
+            const Spacer(),
+            // memory card
+            if (_card != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.10),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Row(children: [
+                    _cardPhoto(_card!),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(_card!.title,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w700)),
+                            if (_card!.itemDate != null)
+                              Text(_card!.itemDate!,
+                                  style: TextStyle(
+                                      color: Colors.white
+                                          .withValues(alpha: 0.6),
+                                      fontSize: 11)),
+                          ]),
+                    ),
+                  ]),
+                ),
+              ),
+            const SizedBox(height: 16),
+            // mic + skip
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              if (_phase == _Phase.asking || _phase == _Phase.greeting)
+                TextButton(
+                  onPressed: () => _session!.sendText(
+                      'اليوزر مش فاكر. طمنه بلطف وانتقل للكلام عن حاجة تانية.'),
+                  child: Text(l.mpForgot,
+                      style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.7))),
+                ),
+              if (connected && _card != null)
+                TextButton(
+                  onPressed: _skipMemory,
+                  child: Text(l.mpNextImage,
+                      style: const TextStyle(color: OmegaPalette.primaryLight)),
+                ),
+            ]),
+            if (!connected)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 18),
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: OmegaPalette.primary,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 22, vertical: 14),
+                  ),
+                  onPressed: _phase == _Phase.connecting ? null : _start,
+                  icon: const Icon(Icons.mic),
+                  label: Text(_phase == _Phase.connecting
+                      ? l.mpConnecting
+                      : l.mpTap),
+                ),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 14),
+                child: Row(children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _answer,
+                      style: const TextStyle(color: Colors.white),
+                      onSubmitted: (_) => _sendTyped(),
+                      decoration: InputDecoration(
+                        hintText: l.mpPlaceholder,
+                        hintStyle: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.4)),
+                        filled: true,
+                        fillColor: Colors.white.withValues(alpha: 0.10),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(999),
+                          borderSide: BorderSide.none,
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 12),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filled(
+                    onPressed: _sendTyped,
+                    icon: const Icon(Icons.send_rounded, size: 18),
+                  ),
+                ]),
+              ),
+            if (_error) const SizedBox(height: 8),
+          ]),
+          // end overlay
+          if (_phase == _Phase.ended)
+            Container(
+              color: OmegaPalette.navy,
+              child: Center(
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  const Icon(Icons.emoji_events_rounded,
+                      color: OmegaPalette.warning, size: 64),
+                  const SizedBox(height: 16),
+                  Text(l.mpEndTitle,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 8),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 40),
+                    child: Text(l.mpEndDesc,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.7))),
+                  ),
+                  const SizedBox(height: 20),
+                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    _stat(
+                        '${DateTime.now().difference(_started).inMinutes}'
+                        ':${(DateTime.now().difference(_started).inSeconds % 60).toString().padLeft(2, '0')}',
+                        l.mpTime),
+                    const SizedBox(width: 32),
+                    _stat('$_recalled', l.mpRec),
+                  ]),
+                  const SizedBox(height: 24),
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                        backgroundColor: OmegaPalette.primary,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 28, vertical: 14)),
+                    onPressed: () => context.go(Routes.home),
+                    child: Text(l.mpHome),
+                  ),
+                ]),
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
+
+  String get _avatarAsset {
+    final set = _persona == 'kid' ? 'kid' : 'adult';
+    if (_speaking) return 'assets/avatars/${set}_clap_1.jpg';
+    return 'assets/avatars/${set}_encourage.jpg';
+  }
+
+  Widget _roundBtn(IconData icon, {required VoidCallback onTap}) => InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.12),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, size: 18, color: Colors.white),
+        ),
+      );
+
+  Widget _stat(String value, String label) => Column(children: [
+        Text(value,
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 22,
+                fontWeight: FontWeight.w900)),
+        Text(label,
+            style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.6), fontSize: 12)),
+      ]);
+
+  Widget _cardPhoto(MemoryItem m) {
+    const size = 56.0;
+    final radius = BorderRadius.circular(12);
+    Widget fallback() => Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.12),
+              borderRadius: radius),
+          alignment: Alignment.center,
+          child: const Text('💜', style: TextStyle(fontSize: 22)),
+        );
+    final path = m.photoPath;
+    if (path == null) return fallback();
+    if (m.local) {
+      return ClipRRect(
+          borderRadius: radius,
+          child: Image.file(File(path),
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => fallback()));
+    }
+    final url = ref.watch(memoryPhotoUrlProvider(path)).value;
+    if (url == null) return fallback();
+    return ClipRRect(
+        borderRadius: radius,
+        child: Image.network(url,
+            width: size,
+            height: size,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => fallback()));
+  }
+
+  void _pickPersonaSheet() {
+    final l = AppLocalizations.of(context);
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: OmegaPalette.card,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(l.mpPTitle,
+              style: Theme.of(ctx)
+                  .textTheme
+                  .titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 4),
+          Text(l.mpPSub,
+              style: Theme.of(ctx)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(color: OmegaPalette.slate)),
+          const SizedBox(height: 16),
+          Row(children: [
+            for (final k in ['adult', 'kid'])
+              Expanded(
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: () {
+                    setState(() => _persona = k);
+                    Navigator.pop(ctx);
+                  },
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 6),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                          color: _persona == k
+                              ? OmegaPalette.primary
+                              : OmegaPalette.border,
+                          width: _persona == k ? 2 : 1),
+                    ),
+                    child: Column(children: [
+                      CircleAvatar(
+                          radius: 28,
+                          backgroundImage: AssetImage(
+                              'assets/avatars/${k}_encourage.jpg')),
+                      const SizedBox(height: 8),
+                      Text(k == 'kid' ? l.mpKid : l.mpAdult,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w700)),
+                    ]),
+                  ),
+                ),
+              ),
+          ]),
+        ]),
+      ),
+    );
+  }
+}

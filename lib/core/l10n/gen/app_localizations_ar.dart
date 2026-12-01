@@ -1958,4 +1958,94 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aqSettingsValue => 'للمسؤولين فقط';
+
+  @override
+  String get mpConnecting => 'لحظة…';
+
+  @override
+  String get mpSpeaking => 'بكلمك دلوقتي';
+
+  @override
+  String get mpYourTurn => 'دورك، قول الاسم';
+
+  @override
+  String get mpListening => 'سامعك…';
+
+  @override
+  String get mpForgot => 'مش فاكر';
+
+  @override
+  String get mpPlaceholder => 'اكتب ردك هنا…';
+
+  @override
+  String get mpEndTitle => 'برافو عليك!';
+
+  @override
+  String get mpEndDesc => 'ذاكرتك اشتغلت حلو النهاردة. أشوفك قريب.';
+
+  @override
+  String get mpTime => 'المدة';
+
+  @override
+  String get mpRec => 'افتكرت';
+
+  @override
+  String get mpHome => 'رجوع للرئيسية';
+
+  @override
+  String get mpTypeBelow => 'اكتب ردك تحت';
+
+  @override
+  String get mpPTitle => 'غيّر صاحبك';
+
+  @override
+  String get mpPSub => 'اختار اللي تحب تكلمه النهاردة';
+
+  @override
+  String get mpKid => 'طفل';
+
+  @override
+  String get mpAdult => 'بالغ';
+
+  @override
+  String get mpGreetM => 'صباح الخير';
+
+  @override
+  String get mpGreetE => 'مساء الخير';
+
+  @override
+  String get mpEmpty => 'بنك الذكريات لسه فاضي. ضيف أول شخص وأنا معاك.';
+
+  @override
+  String get mpListenMsg => 'سامعك...';
+
+  @override
+  String get mpWaitMsg => 'مستنيك...';
+
+  @override
+  String get mpFreeChat => 'دردشة مفتوحة';
+
+  @override
+  String get mpBye => 'كان وقت حلو معاك. نكمل بعدين.';
+
+  @override
+  String get mpFriend => 'يا صديقي';
+
+  @override
+  String get mpHello => 'أهلاً!';
+
+  @override
+  String get mpTap => 'دوس للتحدث';
+
+  @override
+  String get mpThinking => 'بيفكر...';
+
+  @override
+  String get mpNextImage => 'الصورة التالية';
+
+  @override
+  String get mpMicDenied => 'محتاجين إذن المايك لجلسة الصوت.';
+
+  @override
+  String get mpConnectionClosed => 'الجلسة خلصت.';
 }

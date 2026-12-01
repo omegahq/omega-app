@@ -28,6 +28,7 @@ class Routes {
   static const sessionComplete = '/session-complete';
   static const payment = '/payment';
   static const adminQuestions = '/admin/questions';
+  static const memoryPlay = '/memory-play';
 
   /// Reachable only when signed out.
   static const publicRoutes = {signup};

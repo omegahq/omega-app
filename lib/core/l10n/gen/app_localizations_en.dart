@@ -1994,4 +1994,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aqSettingsValue => 'Admins only';
+
+  @override
+  String get mpConnecting => 'Connecting...';
+
+  @override
+  String get mpSpeaking => 'Talking with you';
+
+  @override
+  String get mpYourTurn => 'Your turn, say the name';
+
+  @override
+  String get mpListening => 'Listening…';
+
+  @override
+  String get mpForgot => 'I don\'t remember';
+
+  @override
+  String get mpPlaceholder => 'Type your answer…';
+
+  @override
+  String get mpEndTitle => 'Well done!';
+
+  @override
+  String get mpEndDesc => 'Your memory worked nicely today. See you soon.';
+
+  @override
+  String get mpTime => 'Time';
+
+  @override
+  String get mpRec => 'Remembered';
+
+  @override
+  String get mpHome => 'Back to Home';
+
+  @override
+  String get mpTypeBelow => 'Type your answer below';
+
+  @override
+  String get mpPTitle => 'Change companion';
+
+  @override
+  String get mpPSub => 'Pick who you want to talk with today';
+
+  @override
+  String get mpKid => 'Child';
+
+  @override
+  String get mpAdult => 'Adult';
+
+  @override
+  String get mpGreetM => 'Good morning';
+
+  @override
+  String get mpGreetE => 'Good evening';
+
+  @override
+  String get mpEmpty =>
+      'Your Memory Bank is still empty. Add your first person and I will be right here.';
+
+  @override
+  String get mpListenMsg => 'Listening...';
+
+  @override
+  String get mpWaitMsg => 'Waiting for you...';
+
+  @override
+  String get mpFreeChat => 'Free Chat';
+
+  @override
+  String get mpBye => 'That was a lovely time with you. See you later.';
+
+  @override
+  String get mpFriend => 'friend';
+
+  @override
+  String get mpHello => 'Hi!';
+
+  @override
+  String get mpTap => 'Tap to speak';
+
+  @override
+  String get mpThinking => 'Thinking...';
+
+  @override
+  String get mpNextImage => 'Next picture';
+
+  @override
+  String get mpMicDenied =>
+      'Microphone permission is needed for the voice session.';
+
+  @override
+  String get mpConnectionClosed => 'The session ended.';
 }

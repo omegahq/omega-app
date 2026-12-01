@@ -38,7 +38,10 @@
         androidComposition = pkgs.androidenv.composeAndroidPackages {
           buildToolsVersions = [buildToolsVersion "36.0.0"];
           platformVersions = ["36"];
-          abiVersions = ["armeabi-v7a" "arm64-v8a"];
+          abiVersions = ["armeabi-v7a" "arm64-v8a" "x86_64"];
+          includeEmulator = true;
+          includeSystemImages = true;
+          systemImageTypes = ["default"];
           extraLicenses = [
             "android-sdk-preview-license"
             "android-sdk-arm-dbt-license"

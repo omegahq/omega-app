@@ -36,11 +36,14 @@
       }: let
         buildToolsVersion = "28.0.3";
         androidComposition = pkgs.androidenv.composeAndroidPackages {
+          includeNDK = true;
+          includeEmulator = true;
+          includeSystemImages = true;
           buildToolsVersions = [buildToolsVersion "36.0.0"];
           platformVersions = ["36"];
           abiVersions = ["armeabi-v7a" "arm64-v8a" "x86_64"];
-          includeEmulator = true;
-          includeSystemImages = true;
+          ndkVersions = ["28.2.13676358"];
+          cmakeVersions = ["3.22.1"];
           systemImageTypes = ["default" "google_apis_playstore"];
           extraLicenses = [
             "android-sdk-preview-license"
@@ -89,7 +92,7 @@
             agy-sandboxed
           ];
           env = {
-            LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.libpulseaudio ];
+            LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [pkgs.libpulseaudio];
             ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
             ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
             FLUTTER_SDK = "${flutter}";

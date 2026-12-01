@@ -34,11 +34,21 @@
         pkgs,
         system,
       }: let
-        buildToolsVersion = "34.0.0";
+        buildToolsVersion = "28.0.3";
         androidComposition = pkgs.androidenv.composeAndroidPackages {
-          buildToolsVersions = [buildToolsVersion "35.0.0"];
-          platformVersions = ["34" "35"];
+          buildToolsVersions = [buildToolsVersion "36.0.0"];
+          platformVersions = ["36"];
           abiVersions = ["armeabi-v7a" "arm64-v8a"];
+          extraLicenses = [
+            "android-sdk-preview-license"
+            "android-sdk-arm-dbt-license"
+            "intel-android-extra-license"
+            "android-googletv-license"
+            "android-googlexr-license"
+            "google-gdk-license"
+            "mips-android-sysimage-license"
+            "microxr-sysimage-license"
+          ];
         };
         androidSdk = androidComposition.androidsdk;
         flutter = pkgs.flutter;
@@ -70,9 +80,10 @@
             pkgs.alejandra
             pkgs.docker
             pkgs.docker-compose
-            pkgs.pkg-config
             pkgs.supabase-cli
             pkgs.sqlite-interactive
+            pkgs.pkg-config
+            pkgs.libpulseaudio
             agy-sandboxed
           ];
           env = {

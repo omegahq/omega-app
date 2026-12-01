@@ -1,0 +1,109 @@
+import 'dart:io';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../core/config/env.dart';
+import '../../../core/network/supabase_client.dart';
+import '../domain/models.dart';
+
+/// Remote persistence for profile, care persons, schedule and results.
+/// Every method is a no-op in local mode; the local cache lives in
+/// [ProfileController].
+class ProfileRepository {
+  ProfileRepository(this._client);
+  final SupabaseClient? _client;
+
+  String? get _uid => _client?.auth.currentUser?.id;
+
+  /// Loads the remote profile; returns null when not configured / no row.
+  Future<ProfileState?> load() async {
+    final c = _client;
+    final uid = _uid;
+    if (c == null || uid == null) return null;
+
+    final p = await c.from('profiles').select().eq('id', uid).maybeSingle();
+    if (p == null) return null;
+    final persons = await c.from('care_persons').select().eq('owner_id', uid);
+    final results = await c
+        .from('assessment_results')
+        .select('skill, accuracy, created_at')
+        .eq('owner_id', uid)
+        .isFilter('person_id', null)
+        .order('created_at');
+
+    final scores = <String, int>{};
+    for (final r in results) {
+      scores[r['skill'] as String] = (r['accuracy'] as num).toInt();
+    }
+    return ProfileState(
+      accountType: p['account_type'] == 'caregiver'
+          ? AccountType.caregiver
+          : p['account_type'] == 'myself'
+              ? AccountType.myself
+              : null,
+      userName: (p['full_name'] as String?) ?? '',
+      age: (p['age'] as num?)?.toInt(),
+      days: ((p['training_days'] as List?) ?? const []).cast<String>(),
+      dailyMinutes: (p['daily_minutes'] as num?)?.toInt(),
+      onboardingComplete: (p['onboarding_complete'] as bool?) ?? false,
+      persons: persons.map((e) => CarePerson.fromJson(e)).toList(),
+      skillScores: scores,
+    );
+  }
+
+  Future<void> saveProfile(ProfileState s) async {
+    final c = _client;
+    final uid = _uid;
+    if (c == null || uid == null) return;
+    await c.from('profiles').upsert({
+      'id': uid,
+      'full_name': s.userName,
+      'account_type': s.accountType?.name,
+      'age': s.age,
+      'training_days': s.days,
+      'daily_minutes': s.dailyMinutes,
+      'onboarding_complete': s.onboardingComplete,
+    });
+  }
+
+  Future<CarePerson> addCarePerson(CarePerson p, {File? photo}) async {
+    final c = _client;
+    final uid = _uid;
+    if (c == null || uid == null) return p;
+    String? path = p.photoPath;
+    if (photo != null) {
+      path = '$uid/persons/${p.id}.jpg';
+      await c.storage.from(Env.memoryBucket).upload(
+            path,
+            photo,
+            fileOptions: const FileOptions(upsert: true),
+          );
+    }
+    final row = {...p.toJson(), 'owner_id': uid, 'photo_path': path};
+    await c.from('care_persons').upsert(row);
+    return CarePerson.fromJson(row);
+  }
+
+  Future<void> saveAssessmentResult({
+    required String skill,
+    required int accuracy,
+    String? personId,
+    Map<String, dynamic>? details,
+  }) async {
+    final c = _client;
+    final uid = _uid;
+    if (c == null || uid == null) return;
+    await c.from('assessment_results').insert({
+      'owner_id': uid,
+      'person_id': personId,
+      'skill': skill,
+      'accuracy': accuracy,
+      'details': details ?? {},
+    });
+  }
+}
+
+final profileRepositoryProvider = Provider<ProfileRepository>(
+  (ref) => ProfileRepository(ref.watch(supabaseProvider)),
+);

@@ -1,0 +1,42 @@
+# AI analysis services (Python, Gemini). Run:
+#   git submodule update --init
+#   cp .env.example .env     # set GEMINI_API_KEY
+#   docker compose up --build
+#
+# omega-ai      http://localhost:8001   POST /analyze, GET /health
+# sleep-stress  http://localhost:8002   POST /api/sleep-stress/analyze, GET /
+#
+# Ports are bound to localhost on purpose: neither service has auth. Put them
+# behind the `ai-analysis` Supabase Edge Function (which checks the user's JWT)
+# and expose them only to it.
+services:
+  omega-ai:
+    build:
+      context: .
+      dockerfile: docker/omega-ai.Dockerfile
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?set GEMINI_API_KEY in .env}
+      OMEGA_GEMINI_MODEL: ${OMEGA_GEMINI_MODEL:-gemini-2.5-flash}
+    ports:
+      - "127.0.0.1:8001:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  sleep-stress:
+    build:
+      context: .
+      dockerfile: docker/sleep-stress.Dockerfile
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?set GEMINI_API_KEY in .env}
+    ports:
+      - "127.0.0.1:8002:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped

@@ -1,0 +1,151 @@
+# Omega (Flutter port)
+
+Flutter port of the Omega HTML prototype (cognitive / memory-care app,
+Arabic-first, RTL) with a Supabase backend. This is **drop 1: the foundation**.
+See "Status" for what is real and what is stubbed.
+
+## Stack
+
+| Layer | Choice |
+|---|---|
+| State | `flutter_riverpod` 2 (plain `Notifier`s, no codegen yet) |
+| Routing | `go_router` with a redirect guard (signup -> account-type -> profile -> home) |
+| Theme | M3 `ColorScheme.fromSeed(#0E9487)` + `OmegaTokens` `ThemeExtension` (gradients, radii, shadows), swapped per view mode (self / child / memory) |
+| Fonts | Poppins + Cairo, bundled in `assets/fonts` (OFL licenses included) |
+| i18n | `gen-l10n`, ARB in `lib/core/l10n/arb`, Arabic default, RTL via `Directionality` / `*Directional` widgets |
+| Backend | Supabase: Auth, Postgres (RLS), Storage, Edge Function |
+
+Note: this Flutter SDK (3.14 Dart / stable Nov 2026) deprecates
+`package:flutter/material.dart` in favour of `material_ui` / `cupertino_ui`, so
+the code imports those (both are in `pubspec.yaml`). If you build with an older
+SDK, swap the imports back.
+
+## Layout
+
+```
+lib/
+  core/{config,theme,l10n,router,network,state,widgets}
+  features/
+    auth/        data/ domain/ presentation/   signup + login
+    onboarding/  account type, profile setup, care-profile setup
+    profile/     ProfileState, controller, Supabase repository
+    home/        the hub (3 view modes), session plan, person switcher
+    ai_analysis/ report model + Dart logic, repository, 4 result screens
+    assessment/  intro, 5 assessments, shared shell widgets
+    memory_bank/ Supabase Storage + table access (no UI yet)
+    voice_agent/ ephemeral-token fetch (no live audio yet)
+supabase/
+  migrations/20261201000000_init.sql
+  functions/gemini-token/index.ts
+  functions/ai-analysis/index.ts
+services/        git submodules: omega-ai, sleep-stress-ai
+docker/          Dockerfiles for the submodules; docker-compose.yml at root
+```
+
+## Setup
+
+1. Create a Supabase project.
+2. Apply the schema: `supabase link --project-ref <ref> && supabase db push`
+   (or paste `supabase/migrations/20261201000000_init.sql` into the SQL editor).
+   It creates the tables, owner-only RLS, a signup trigger that creates the
+   profile row, and the private `memory-photos` bucket with per-user folder policies.
+3. Auth: for quick testing turn off "Confirm email" (Auth > Providers > Email);
+   otherwise signup shows "check your email" and you log in afterwards.
+4. Edge Function (voice token):
+   ```
+   supabase secrets set GEMINI_API_KEY=<your key>
+   supabase functions deploy gemini-token
+   ```
+5. Run:
+   ```
+   flutter pub get
+   flutter gen-l10n
+   flutter run \
+     --dart-define=SUPABASE_URL=https://<ref>.supabase.co \
+     --dart-define=SUPABASE_ANON_KEY=<anon or publishable key>
+   ```
+   Without the two defines the app runs in **local mode**: auth is simulated and
+   data lives only in SharedPreferences. Good for UI work, not for production.
+
+Platform notes: `android/`, `ios/`, `web/` were generated with `flutter create`.
+iOS `Info.plist` has photo-library and microphone usage strings. Android needs
+the usual `INTERNET` permission (present in the default template for debug;
+check release `AndroidManifest.xml` before shipping).
+
+Checks: `flutter analyze` (clean), `flutter test` (5 tests: router guards, the
+local-mode onboarding flow, memory-mode home, session plan).
+
+## AI analysis
+
+Both phoenix-industries repos are thin Gemini wrappers (no trained model), so:
+
+- **Ported to Dart** (`lib/features/ai_analysis/domain`): weakest-3 weekly plan,
+  previous-assessment comparison, overall score, and the prototype's priority
+  plan with time-budget scaling.
+- **Kept in Python** (needs the Gemini key, which must not ship in the app):
+  `services/omega-ai` and `services/sleep-stress-ai`, git submodules, built by
+  `docker-compose.yml` using `docker/*.Dockerfile` (submodules are not edited;
+  sleep_stress_ai's flat layout is rearranged inside its image because its
+  `main.py` imports `routes.` / `services.` packages that do not exist upstream).
+- **Edge Function** `ai-analysis` (JWT required) proxies `{kind, payload}` to the
+  services (`OMEGA_AI_URL`, `SLEEP_STRESS_URL` secrets).
+- **Client** (`AiAnalysisRepository`): Edge Function -> (local mode only)
+  `--dart-define=OMEGA_AI_URL=http://host:8001` -> deterministic local report with
+  no AI text. `OmegaReport.source` says which; the profile screen shows AI text
+  only when it came from the service and a muted note otherwise.
+
+Run the services:
+
+```
+git submodule update --init
+cp .env.example .env            # set GEMINI_API_KEY
+docker compose up --build       # omega-ai :8001, sleep-stress :8002
+```
+
+Open points: OMEGA-AI requires a "Reaction Speed" score the app does not
+measure; `reactionSpeedPlaceholder()` in `analysis.dart` sends the attention
+score (its output is discarded and it is excluded from the plan). OMEGA-AI's
+default model `gemini-3.5-flash-lite` is unverified, compose overrides it with
+`gemini-2.5-flash`. Not run: docker was unavailable here, so the images, compose
+file and Edge Function are untested; the Python modules were exercised with
+FastAPI's test client (validation 422, no-key 503, health, sleep-stress root).
+sleep_stress_ai has no screen in the prototype; only the backend and the
+`SleepStressSurvey` model exist, and its scoring rubric stays in the service.
+
+## Status
+
+Implemented
+- Theme system, per-mode token swap, bundled fonts, Arabic default + EN toggle.
+- Router + guards, onboarding flow, local persistence, Supabase write-through
+  for profile, care persons (with photo upload to Storage) and assessment results.
+- Screens: signup/login (validation, strength meter, forgot password), account
+  type, profile setup, care profile setup, home hub (assessment hero, today's
+  workout card, skill bars, memory-care hero, person switcher, settings sheet),
+  assessment intro, and the five assessments in assessment mode, all 3 games
+  each: memory, attention, problem solving, visual, reasoning (shared shell:
+  exit confirm, progress pills, language button, avatar result screen).
+- SQL migration, RLS, Storage policies, `gemini-token` Edge Function.
+- assessment-complete (confetti), ai-analysis (10 s animation + real analysis),
+  cognitive-profile, personalized-plan. See "AI analysis".
+
+Stubbed / not done (snackbar "not ported yet" or absent)
+- Social sign-in (Google / Apple buttons are visual only).
+- Voice: only the token fetch exists. No Gemini Live WebSocket, mic capture
+  (PCM16 16 kHz) or 24 kHz playback. The memory-mode "start" button fetches a
+  token and says so. The Edge Function is untested against a live key.
+- Assessments: training mode of each skill (the `omega_*_mode=train` branch used
+  from the exercises screens) is not ported; no lantern tones (WebAudio); no
+  resume of a half-finished memory run; the language button switches the
+  locale live instead of restarting the game. Accuracy formulas match the HTML.
+- personalized-plan's "See Weekly Schedule" goes home (weekly-schedule not ported).
+  Finishing reasoning now goes to assessment-complete (the prototype goes home);
+  revert by changing `onNext` in `reasoning_assessment_screen.dart`.
+- Home: weekly chart, Progress / Schedule / See all, memory-bank populated state,
+  daily check-in sheet, games hub, per-skill levels (approximated from accuracy).
+- Exercises (instructions/play), personal-memory-bank/play, parent-dashboard,
+  weekly-schedule, progress, payment, profile-settings, add-person (place/event).
+- Per-person assessment scores are not cached locally; switching person clears
+  the displayed scores (remote load covers the owner only so far).
+- `session_memories`, `schedules`, `daily_checkins` tables exist but no client code writes them yet.
+- Logo sprout sway animation; hover/press animations are simplified.
+- Not verified on a device or emulator; not run against a real Supabase project.

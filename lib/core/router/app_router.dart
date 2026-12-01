@@ -1,0 +1,138 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/ai_analysis/presentation/ai_analysis_screen.dart';
+import '../../features/ai_analysis/presentation/assessment_complete_screen.dart';
+import '../../features/ai_analysis/presentation/cognitive_profile_screen.dart';
+import '../../features/ai_analysis/presentation/personalized_plan_screen.dart';
+import '../../features/assessment/presentation/assessment_intro_screen.dart';
+import '../../features/assessment/presentation/attention_assessment_screen.dart';
+import '../../features/assessment/presentation/memory_assessment_screen.dart';
+import '../../features/assessment/presentation/problem_assessment_screen.dart';
+import '../../features/assessment/presentation/reasoning_assessment_screen.dart';
+import '../../features/assessment/presentation/visual_assessment_screen.dart';
+import '../../features/auth/data/auth_repository.dart';
+import '../../features/auth/presentation/signup_screen.dart';
+import '../../features/home/presentation/home_screen.dart';
+import '../../features/onboarding/presentation/account_type_screen.dart';
+import '../../features/onboarding/presentation/care_profile_setup_screen.dart';
+import '../../features/onboarding/presentation/profile_setup_screen.dart';
+import '../../features/profile/data/profile_controller.dart';
+import '../../features/profile/domain/models.dart';
+import 'routes.dart';
+
+/// Bridges Riverpod state changes to go_router's refreshListenable.
+class _RouterRefresh extends ChangeNotifier {
+  _RouterRefresh(Ref ref) {
+    ref.listen<bool>(authProvider, (_, __) => notifyListeners());
+    ref.listen<ProfileState>(profileProvider, (_, __) => notifyListeners());
+  }
+}
+
+/// Flow: signup -> account-type -> (profile-setup | care-profile-setup) -> home.
+///
+/// Guards:
+///  - signed out: everything redirects to /signup
+///  - signed in, onboarding incomplete: only onboarding routes allowed; the
+///    step is derived from what the profile already has
+///  - signed in + complete: /signup and onboarding routes redirect to /home
+///    (except /care-profile-setup/add, which is the "add another person" flow)
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = _RouterRefresh(ref);
+
+  String? redirect(BuildContext context, GoRouterState state) {
+    final signedIn = ref.read(authProvider);
+    final profile = ref.read(profileProvider);
+    final loc = state.matchedLocation;
+
+    if (!signedIn) {
+      return Routes.publicRoutes.contains(loc) ? null : Routes.signup;
+    }
+    if (!profile.onboardingComplete) {
+      if (Routes.onboardingRoutes.contains(loc)) return null;
+      return switch (profile.accountType) {
+        null => Routes.accountType,
+        AccountType.myself => Routes.profileSetup,
+        AccountType.caregiver => Routes.careProfileSetup,
+      };
+    }
+    if (loc == '/' ||
+        Routes.publicRoutes.contains(loc) ||
+        Routes.onboardingRoutes.contains(loc)) {
+      return Routes.home;
+    }
+    return null;
+  }
+
+  final router = GoRouter(
+    initialLocation: Routes.signup,
+    refreshListenable: refresh,
+    redirect: redirect,
+    routes: [
+      GoRoute(path: '/', redirect: (_, __) => Routes.signup),
+      GoRoute(path: Routes.signup, builder: (_, __) => const SignupScreen()),
+      GoRoute(
+          path: Routes.accountType,
+          builder: (_, __) => const AccountTypeScreen()),
+      GoRoute(
+          path: Routes.profileSetup,
+          builder: (_, __) => const ProfileSetupScreen()),
+      GoRoute(
+        path: Routes.careProfileSetup,
+        builder: (_, __) => const CareProfileSetupScreen(),
+        routes: [
+          GoRoute(
+            path: 'add',
+            builder: (_, __) =>
+                const CareProfileSetupScreen(addingAnother: true),
+          ),
+        ],
+      ),
+      GoRoute(path: Routes.home, builder: (_, __) => const HomeScreen()),
+      GoRoute(
+          path: Routes.assessmentComplete,
+          builder: (_, __) => const AssessmentCompleteScreen()),
+      GoRoute(
+          path: Routes.aiAnalysis,
+          builder: (_, __) => const AiAnalysisScreen()),
+      GoRoute(
+          path: Routes.cognitiveProfile,
+          builder: (_, __) => const CognitiveProfileScreen()),
+      GoRoute(
+          path: Routes.personalizedPlan,
+          builder: (_, __) => const PersonalizedPlanScreen()),
+      GoRoute(
+        path: Routes.assessmentIntro,
+        builder: (_, __) => const AssessmentIntroScreen(),
+        routes: [
+          GoRoute(
+            path: 'memory',
+            builder: (_, __) => const MemoryAssessmentScreen(),
+          ),
+          GoRoute(
+            path: 'attention',
+            builder: (_, __) => const AttentionAssessmentScreen(),
+          ),
+          GoRoute(
+            path: 'problem',
+            builder: (_, __) => const ProblemAssessmentScreen(),
+          ),
+          GoRoute(
+            path: 'visual',
+            builder: (_, __) => const VisualAssessmentScreen(),
+          ),
+          GoRoute(
+            path: 'reasoning',
+            builder: (_, __) => const ReasoningAssessmentScreen(),
+          ),
+        ],
+      ),
+    ],
+  );
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
+  return router;
+});

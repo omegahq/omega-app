@@ -1,0 +1,6 @@
+[submodule "services/omega-ai"]
+	path = services/omega-ai
+	url = https://github.com/phoenix-industries/OMEGA-AI
+[submodule "services/sleep-stress-ai"]
+	path = services/sleep-stress-ai
+	url = https://github.com/phoenix-industries/sleep_stress_ai

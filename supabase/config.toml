@@ -1,0 +1,9 @@
+# Minimal config so `supabase functions deploy` / `db push` work after
+# `supabase link --project-ref <ref>`. Run `supabase init` to get the full file.
+project_id = "omega"
+
+[functions.gemini-token]
+verify_jwt = true
+
+[functions.ai-analysis]
+verify_jwt = true

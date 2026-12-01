@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../router/routes.dart';
 import '../state/locale_controller.dart';
 import '../theme/omega_tokens.dart';
 
@@ -44,6 +45,11 @@ class _GlassCircle extends StatelessWidget {
 }
 
 /// Back button; the arrow flips with text direction (html[dir=rtl] scaleX(-1)).
+///
+/// Without an explicit [onTap] it pops when there is something to pop and
+/// otherwise goes home. A screen reached with `go` has an empty stack, and a
+/// back button that only pops is a dead control there, which is exactly what
+/// the assessment intro was.
 class OmegaBackButton extends StatelessWidget {
   const OmegaBackButton({super.key, this.onTap});
   final VoidCallback? onTap;
@@ -52,9 +58,18 @@ class OmegaBackButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return _GlassCircle(
       semantic: AppLocalizations.of(context).back,
-      onTap: onTap ?? () => context.canPop() ? context.pop() : null,
+      onTap: onTap ?? () => backFrom(context),
       child: const BackButtonIcon(),
     );
+  }
+}
+
+/// Leaves the current screen: pop when a stack exists, else go to [fallback].
+void backFrom(BuildContext context, [String fallback = Routes.home]) {
+  if (context.canPop()) {
+    context.pop();
+  } else {
+    context.go(fallback);
   }
 }
 

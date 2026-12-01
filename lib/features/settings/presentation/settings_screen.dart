@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/audio/sound.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/state/app_settings.dart';
@@ -197,9 +198,16 @@ class SettingsScreen extends ConsumerWidget {
                       value: l.stLabelSoundValue,
                       trailing: _Toggle(
                         on: settings.soundEnabled,
-                        onChanged: (v) => ref
-                            .read(appSettingsProvider.notifier)
-                            .setSoundEnabled(v),
+                        onChanged: (v) {
+                          ref
+                              .read(appSettingsProvider.notifier)
+                              .setSoundEnabled(v);
+                          // Switching it on previews the sound, so a silent
+                          // device is obvious right here.
+                          if (v) {
+                            ref.read(soundServiceProvider).play(SoundId.correct);
+                          }
+                        },
                       ),
                     ),
                   ]),

@@ -9,7 +9,6 @@ import '../../../core/widgets/omega_scaffold.dart';
 import '../../../core/widgets/top_bar.dart';
 import '../../home/presentation/widgets/home_cards.dart';
 
-/// Port of assessment-intro.html.
 class AssessmentIntroScreen extends StatelessWidget {
   const AssessmentIntroScreen({super.key});
 
@@ -27,7 +26,6 @@ class AssessmentIntroScreen extends StatelessWidget {
           children: [
             GradientButton(
               label: l.aiStart,
-              // Chain: memory -> attention -> problem -> visual -> reasoning.
               onPressed: () => context.go(Routes.assessmentMemory),
             ),
             const SizedBox(height: 10),
@@ -37,7 +35,8 @@ class AssessmentIntroScreen extends StatelessWidget {
       ),
       body: Column(
         children: [
-          const OmegaTopBar(),
+          // assessment-intro.html: the back button goes to home.html.
+          OmegaTopBar(onBack: () => context.go(Routes.home)),
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),

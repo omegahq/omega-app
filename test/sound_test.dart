@@ -1,7 +1,9 @@
+import 'dart:io' show Platform;
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omega_app/core/audio/pulse_audio.dart';
 import 'package:omega_app/core/audio/sound.dart';
 import 'package:omega_app/core/state/app_settings.dart';
 import 'package:omega_app/core/state/prefs.dart';
@@ -105,15 +107,76 @@ void main() {
       await expectLater(s.playTile(1), completes);
     });
 
-    test('repeated identical effects are throttled', () async {
-      final s = SoundService(() => true);
-      final sw = Stopwatch()..start();
-      for (var i = 0; i < 20; i++) {
-        await s.play(SoundId.wrong);
-      }
-      sw.stop();
-      // 20 plays in one burst collapse to one attempt; the rest return early.
-      expect(sw.elapsedMilliseconds, lessThan(2000));
+    test('repeats are throttled, different effects are not', () {
+      final t0 = DateTime(2026, 1, 1, 12);
+      expect(shouldThrottle(SoundId.wrong, t0, SoundId.wrong, t0), isTrue);
+      expect(
+          shouldThrottle(SoundId.wrong, t0, SoundId.wrong,
+              t0.add(const Duration(milliseconds: 30))),
+          isTrue);
+      expect(
+          shouldThrottle(SoundId.wrong, t0, SoundId.wrong,
+              t0.add(const Duration(milliseconds: 200))),
+          isFalse);
+      expect(
+          shouldThrottle(SoundId.wrong, t0, SoundId.correct,
+              t0.add(const Duration(milliseconds: 5))),
+          isFalse);
+      expect(shouldThrottle(null, t0, SoundId.tap, t0), isFalse);
+    });
+  });
+
+  group('the Linux backend', () {
+    test('is the one Linux builds use', () {
+      expect(usesPulseAudio, Platform.isLinux);
+    });
+
+    test('declares 16 bit little endian PCM mono at the asked rate', () {
+      final spec = pulseSampleSpec(24000, 1);
+      final d = ByteData.view(spec.buffer);
+      expect(spec.length, 12); // what the C ABI pads pa_sample_spec to
+      expect(d.getInt32(0, Endian.host), PulseLib.formatS16LE);
+      expect(d.getUint32(4, Endian.host), 24000);
+      expect(d.getUint8(8), 1);
+    });
+
+    test('asks for a low latency buffer with prebuffering off', () {
+      final attr = ByteData.view(pulseBufferAttr().buffer);
+      expect(attr.lengthInBytes, 20); // five uint32 fields
+      expect(attr.getUint32(0, Endian.host), 0xFFFFFFFF); // maxlength default
+      expect(attr.getUint32(4, Endian.host), 4800); // 100ms of mono 24k 16bit
+      expect(attr.getUint32(8, Endian.host), 0); // prebuf: start at once
+      expect(attr.getUint32(12, Endian.host), 0xFFFFFFFF);
+      expect(attr.getUint32(16, Endian.host), 0xFFFFFFFF);
+    });
+
+    test('names the failure so the log is actionable', () {
+      // No library: the hint has to point at the dev shell, not at audio.
+      expect(pulseLibraryHint, contains('NixOS'));
+      expect(pulseLibraryHint, contains('LD_LIBRARY_PATH'));
+      // No server: a different sentence, about the server.
+      expect(pulseErrorMeaning(6), contains('sound server'));
+      expect(pulseErrorMeaning(6), contains('refused'));
+      expect(pulseErrorMeaning(6), isNot(contains('LD_LIBRARY_PATH')));
+      expect(pulseErrorMeaning(13), contains('PULSE_SERVER'));
+      expect(pulseErrorMeaning(1), contains('permission'));
+      expect(pulseErrorMeaning(99), contains('unknown'));
+    });
+
+    test('libpulse-simple resolves on this machine, or says why not', () {
+      final lib = PulseLib.open();
+      if (lib == null) return; // no Pulse/pipewire client lib installed
+      // The four entry points must exist, or the lookup throws here rather
+      // than at the first tap in a game.
+      expect(() => lib.free, returnsNormally);
+      expect(lib.lastError, isNull);
+    });
+
+    test('a missing sound server leaves playback a no-op, not a crash', () async {
+      final player = PulsePlayer();
+      addTearDown(player.dispose);
+      await player.ensureStarted();
+      player.play(pcmTone(440, 20), 24000); // must not throw either way
     });
   });
 

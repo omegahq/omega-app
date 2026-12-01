@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_pcm_sound/flutter_pcm_sound.dart';
 import 'package:record/record.dart';
 
@@ -43,21 +44,32 @@ class MicCapture {
 /// Plays the model's 24kHz PCM16 audio. Chunks are queued in order; [reset]
 /// drops the queue on an interruption, matching the prototype's
 /// `nextPlayTime` reset.
+///
+/// flutter_pcm_sound ships Android, iOS and macOS implementations only, so on
+/// Linux and Windows there is no playback: the setup call is caught, logged
+/// once, and [feed] becomes a no-op instead of throwing on every chunk.
 class PcmPlayer {
   PcmPlayer({this.sampleRate = 24000});
   final int sampleRate;
   bool _ready = false;
+  bool _unsupported = false;
 
   Future<void> ensureReady() async {
-    if (_ready) return;
-    await FlutterPcmSound.setup(sampleRate: sampleRate, channelCount: 1);
-    FlutterPcmSound.start();
-    _ready = true;
+    if (_ready || _unsupported) return;
+    try {
+      await FlutterPcmSound.setup(sampleRate: sampleRate, channelCount: 1);
+      FlutterPcmSound.start();
+      _ready = true;
+    } catch (e) {
+      _unsupported = true;
+      debugPrint('Voice audio output unavailable on this platform: $e');
+    }
   }
 
   Future<void> feed(Uint8List pcm16) async {
     if (pcm16.isEmpty) return;
     await ensureReady();
+    if (!_ready) return;
     // ByteData view over the same bytes (little endian PCM16).
     final data = ByteData.view(pcm16.buffer, pcm16.offsetInBytes, pcm16.length);
     await FlutterPcmSound.feed(PcmArrayInt16(bytes: data));

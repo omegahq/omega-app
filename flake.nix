@@ -41,7 +41,7 @@
           abiVersions = ["armeabi-v7a" "arm64-v8a" "x86_64"];
           includeEmulator = true;
           includeSystemImages = true;
-          systemImageTypes = ["default"];
+          systemImageTypes = ["default" "google_apis_playstore"];
           extraLicenses = [
             "android-sdk-preview-license"
             "android-sdk-arm-dbt-license"
@@ -86,10 +86,10 @@
             pkgs.supabase-cli
             pkgs.sqlite-interactive
             pkgs.pkg-config
-            pkgs.libpulseaudio
             agy-sandboxed
           ];
           env = {
+            LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.libpulseaudio ];
             ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
             ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
             FLUTTER_SDK = "${flutter}";

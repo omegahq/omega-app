@@ -74,8 +74,41 @@ iOS `Info.plist` has photo-library and microphone usage strings. Android needs
 the usual `INTERNET` permission (present in the default template for debug;
 check release `AndroidManifest.xml` before shipping).
 
-Checks: `flutter analyze` (clean), `flutter test` (5 tests: router guards, the
-local-mode onboarding flow, memory-mode home, session plan).
+Checks: `flutter analyze` (clean), `flutter test` (73 tests: router guards, the
+local-mode onboarding flow, memory-mode home, session plan, backend sync,
+progress data, the question bank, the voice session, sound synthesis and the
+Linux audio backend).
+
+## Troubleshooting
+
+**No sound effects on Linux.** Effects play through `libpulse-simple` over
+`dart:ffi` (see `lib/core/audio/pulse_audio.dart`); the Android/iOS/macOS path
+uses `flutter_pcm_sound`, which has no Linux implementation at all. Two things
+have to be true on Linux, and the console says which one is missing:
+
+- The client library must be on the `dlopen` path. If the log says
+  `libpulse-simple.so.0 not found`, the library is not visible to the process.
+  On **NixOS** this is the usual case: a `mkShell` does not export the
+  libraries of the packages it contains, so add them explicitly, for example
+  ```
+  devShells.default = pkgs.mkShell {
+    LD_LIBRARY_PATH = lib.makeLibraryPath [ pkgs.pulseaudio ];
+    # ...flutter, clang, cmake, ninja, gtk3
+  };
+  ```
+  `flutter run` launched from that shell then finds `libpulse-simple.so.0`. On
+  other distributions the package is usually `libpulse` and already present.
+- A sound server must be reachable. If the log says
+  `no sound server reachable (connection refused)`, there is no PulseAudio or
+  PipeWire session for this process. Under PipeWire, `pipewire-pulse` provides
+  the same ABI and must be running; `PULSE_SERVER` can point at a remote one.
+
+The Gemini voice session's *output* uses `flutter_pcm_sound` and therefore has
+no Linux playback yet; it logs that once instead of failing per chunk.
+
+**Window resize freezes the app on Linux/Wayland.** This is the Flutter
+embedder bug flutter/flutter#196663, not app layout. Run under XWayland with
+`GDK_BACKEND=x11 flutter run -d linux` until it is fixed upstream.
 
 ## AI analysis
 

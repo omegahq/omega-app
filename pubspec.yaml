@@ -1,5 +1,5 @@
 name: omega_app
-description: Omega - cognitive and memory-care app (Flutter port of the HTML prototype, Supabase backend).
+description: Omega - cognitive and memory-care app (Flutter, Supabase backend).
 publish_to: "none"
 version: 0.1.0+1
 

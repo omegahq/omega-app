@@ -1,154 +1,161 @@
-# Omega (Flutter port)
+# Omega
 
-Flutter port of the Omega HTML prototype (cognitive / memory-care app,
-Arabic-first, RTL) with a Supabase backend. This is **drop 1: the foundation**.
-See "Status" for what is real and what is stubbed.
+Omega is a cognitive and memory-care app. It helps adults keep their thinking
+sharp, and helps families and carers look after someone with memory loss. It is
+Arabic-first (full right-to-left layout) with an English toggle, and runs on
+Android, iOS, Linux desktop and web from one Flutter codebase, backed by
+Supabase.
 
-## Stack
+## Who it is for
 
-| Layer | Choice |
-|---|---|
-| State | `flutter_riverpod` 2 (plain `Notifier`s, no codegen yet) |
-| Routing | `go_router` with a redirect guard (signup -> account-type -> profile -> home) |
-| Theme | M3 `ColorScheme.fromSeed(#0E9487)` + `OmegaTokens` `ThemeExtension` (gradients, radii, shadows), swapped per view mode (self / child / memory) |
-| Fonts | Poppins + Cairo, bundled in `assets/fonts` (OFL licenses included) |
-| i18n | `gen-l10n`, ARB in `lib/core/l10n/arb`, Arabic default, RTL via `Directionality` / `*Directional` widgets |
-| Backend | Supabase: Auth, Postgres (RLS), Storage, Edge Function |
+- **Individuals** who want to check and train memory, attention, problem
+  solving, visual and reasoning skills.
+- **Parents** following a child's progress.
+- **Carers and families** of people with memory loss, who build a personal
+  memory bank of photos and stories and run guided recall sessions.
 
-Note: this Flutter SDK (3.14 Dart / stable Nov 2026) deprecates
-`package:flutter/material.dart` in favour of `material_ui` / `cupertino_ui`, so
-the code imports those (both are in `pubspec.yaml`). If you build with an older
-SDK, swap the imports back.
+One account can hold several people (the owner plus care profiles) and switch
+between them.
 
-## Layout
+## What it does
+
+- **Assessments.** Five skill assessments (memory, attention, problem solving,
+  visual, reasoning), three short games each, with accuracy scoring and a
+  per-question response log. Reaction time is derived from that log.
+- **Analysis.** After an assessment: an animated analysis step, a cognitive
+  profile, a personalized plan and a weekly schedule. The numbers are computed
+  in Dart. Optional AI-written text comes from two Gemini-backed services (see
+  "AI services").
+- **Training games.** Exercise instructions and play for the same five skills,
+  with a session-complete screen and per-skill levels.
+- **Progress and parent dashboard.** Weekly chart, per-skill history, and a
+  dashboard for following a child or care profile.
+- **Memory bank.** Photos and notes per person, stored in private Supabase
+  Storage and shown through signed URLs.
+- **Voice companion.** A spoken recall session over Gemini Live (native audio):
+  it shows one memory at a time and asks short prompts. Microphone in, 24 kHz
+  speech out.
+- **Admin question bank.** Questions live in the database, seeded with the
+  product workbook (633 rows across the five skills). Admins add, edit,
+  deactivate and delete rows in the app. The reasoning game reads the bank today.
+- **Accounts.** Email and password, and Google sign-in (Supabase OAuth). Payment
+  is a simulated UI with a clean seam to wire a real provider.
+- **Languages.** Arabic (default) and English. Every string has both.
+
+## How it works
 
 ```
-lib/
-  core/{config,theme,l10n,router,network,state,widgets}
-  features/
-    auth/        data/ domain/ presentation/   signup + login
-    onboarding/  account type, profile setup, care-profile setup
-    profile/     ProfileState, controller, Supabase repository
-    home/        the hub (3 view modes), session plan, person switcher
-    ai_analysis/ report model + Dart logic, repository, 4 result screens
-    assessment/  intro, 5 assessments, shared shell widgets
-    memory_bank/ Supabase Storage + table access (no UI yet)
-    voice_agent/ ephemeral-token fetch (no live audio yet)
-supabase/
-  migrations/20261201000000_init.sql
-  migrations/20261201000001_backend_round2.sql
-  functions/gemini-token/index.ts
-  functions/ai-analysis/index.ts
-services/        git submodules: omega-ai, sleep-stress-ai
-docker/          Dockerfiles for the submodules; docker-compose.yml at root
+Flutter app (Riverpod 3, go_router, gen-l10n)
+   |  supabase_flutter: Auth, Postgres (RLS), Storage
+   v
+Supabase project
+   |-- migrations/        schema, RLS, buckets, question bank seed
+   |-- functions/gemini-token   mints Gemini Live ephemeral tokens
+   `-- functions/ai-analysis    proxies to the Python services
+                                 services/omega-ai, services/sleep-stress-ai
 ```
 
-## Setup
+- State is plain Riverpod 3 `Notifier`s. Routing is `go_router` with a redirect
+  guard (signup, account type, profile, home).
+- Every repository takes a nullable Supabase client. With no Supabase
+  configuration the app runs in **local mode**: auth is simulated and data stays
+  in SharedPreferences. Good for UI work, not for production.
+- Row Level Security keeps each user's rows private. Admin rights are a role on
+  the `users` row, checked in SQL through `public.is_admin()`.
+- API keys never ship in the app. The Gemini key lives in Supabase secrets (and
+  in `.env` for the local AI services).
+
+## Quick start
+
+Requirements: a recent Flutter SDK (the code imports `material_ui` /
+`cupertino_ui`, the packages that replace `material.dart` in the newest
+stable), plus the Linux desktop toolchain if you run on Linux.
+
+### 1. Local mode (no backend)
+
+```
+flutter pub get
+flutter gen-l10n
+flutter run -d linux        # or any device
+```
+
+### 2. Hosted Supabase
 
 1. Create a Supabase project.
-2. Apply the schema: `supabase link --project-ref <ref> && supabase db push`
-   (or paste `supabase/migrations/20261201000000_init.sql` into the SQL editor).
-   It creates the tables, owner-only RLS, a signup trigger that creates the
-   user row, and the private `memory-photos` and `avatars` buckets with
-   per-user folder policies. Migration `20261201000005` renames `profiles` to
-   `users` and adds `email` + `avatar_path`; run `supabase db push` after
-   pulling the patches so it applies in order.
-3. Auth: for quick testing turn off "Confirm email" (Auth > Providers > Email);
-   otherwise signup shows "check your email" and you log in afterwards.
-   **Google sign-in** (the only social login; Apple was removed). Code is done;
-   you configure these yourself:
-   - Google Cloud Console > APIs & Services > OAuth consent screen: set it up
-     (External is fine for testing, add yourself as a test user).
-   - Credentials > Create OAuth client ID > **Web application**. Authorized
-     redirect URI: `https://<ref>.supabase.co/auth/v1/callback`. Copy the
-     client ID and secret. Supabase's browser flow needs only this one web
-     client; no Android, iOS or desktop client IDs and no SHA-1 are needed.
-   - Supabase > Authentication > Providers > Google: enable, paste the client
-     ID and secret, save.
-   - Supabase > Authentication > URL Configuration > Redirect URLs, add:
-     `com.omega.omegaapp://login-callback/` (Android, iOS),
-     `http://127.0.0.1:53682/**` (Linux and Windows desktop loopback),
-     and your web origin, e.g. `http://localhost:3000/**` (web).
-     Site URL can stay as is.
-   - Android and iOS need no further setup: the scheme
-     `com.omega.omegaapp` is already in AndroidManifest.xml and Info.plist.
-     If you change the application id, change the scheme in both files and
-     `AuthRepository.mobileRedirect`.
-4. Edge Function (voice token):
+2. Link it and apply the schema:
    ```
-   supabase secrets set GEMINI_API_KEY=<your key>
-   supabase functions deploy gemini-token
+   supabase link --project-ref <ref>
+   supabase db push
+   ```
+   Migrations run in order, each in its own transaction. See "Database".
+3. For quick testing, turn off "Confirm email" (Auth > Providers > Email),
+   otherwise signup says "check your email".
+4. Put the project values in `supabase/.env.pub`, one `KEY=value` per line
+   (public values only):
+   ```
+   SUPABASE_URL=https://<ref>.supabase.co
+   SUPABASE_ANON_KEY=<anon or publishable key>
    ```
 5. Run:
    ```
-   flutter pub get
-   flutter gen-l10n
    flutter run --dart-define-from-file=supabase/.env.pub
    ```
-   Without the two defines the app runs in **local mode**: auth is simulated and
-   data lives only in SharedPreferences. Good for UI work, not for production.
 
-Platform notes: `android/`, `ios/`, `web/` were generated with `flutter create`.
-iOS `Info.plist` has photo-library and microphone usage strings. Android needs
-the usual `INTERNET` permission (present in the default template for debug;
-check release `AndroidManifest.xml` before shipping).
+### 3. Local Supabase
 
-Checks: `flutter analyze` (clean), `flutter test` (73 tests: router guards, the
-local-mode onboarding flow, memory-mode home, session plan, backend sync,
-progress data, the question bank, the voice session, sound synthesis and the
-Linux audio backend).
+`supabase/config.toml` is minimal (project id and function settings). Run
+`supabase init` if you need the full file, then `supabase start` and
+`supabase db reset`, and point `SUPABASE_URL` / `SUPABASE_ANON_KEY` at the
+local stack (Android emulator: `http://10.0.2.2:54321`). This path has not been
+exercised.
 
-## Troubleshooting
+## Configuration
 
-**No sound effects on Linux.** Effects play through `libpulse-simple` over
-`dart:ffi` (see `lib/core/audio/pulse_audio.dart`); the Android/iOS/macOS path
-uses `flutter_pcm_sound`, which has no Linux implementation at all. Two things
-have to be true on Linux, and the console says which one is missing:
+**Dart defines** (build time, so only public values):
 
-- The client library must be on the `dlopen` path. If the log says
-  `libpulse-simple.so.0 not found`, the library is not visible to the process.
-  On **NixOS** this is the usual case: a `mkShell` does not export the
-  libraries of the packages it contains, so add them explicitly, for example
-  ```
-  devShells.default = pkgs.mkShell {
-    LD_LIBRARY_PATH = lib.makeLibraryPath [ pkgs.pulseaudio ];
-    # ...flutter, clang, cmake, ninja, gtk3
-  };
-  ```
-  `flutter run` launched from that shell then finds `libpulse-simple.so.0`. On
-  other distributions the package is usually `libpulse` and already present.
-- A sound server must be reachable. If the log says
-  `no sound server reachable (connection refused)`, there is no PulseAudio or
-  PipeWire session for this process. Under PipeWire, `pipewire-pulse` provides
-  the same ABI and must be running; `PULSE_SERVER` can point at a remote one.
+| Name | Purpose |
+|---|---|
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Backend. Both empty means local mode. |
+| `OMEGA_AI_URL` | Dev only, local mode: call a local omega-ai directly. |
 
-The Gemini voice session's *output* uses `flutter_pcm_sound` and therefore has
-no Linux playback yet; it logs that once instead of failing per chunk.
+Never put the service-role key, `GEMINI_API_KEY` or an OAuth secret in a define.
 
-**Window resize freezes the app on Linux/Wayland.** This is the Flutter
-embedder bug flutter/flutter#196663, not app layout. Run under XWayland with
-`GDK_BACKEND=x11 flutter run -d linux` until it is fixed upstream.
+**Google sign-in.** The code is done; the provider setup is yours:
+1. Google Cloud Console > APIs & Services > OAuth consent screen: set it up
+   (External is fine for testing; add yourself as a test user).
+2. Credentials > Create OAuth client ID > **Web application**. Authorized
+   redirect URI: `https://<ref>.supabase.co/auth/v1/callback`. Copy the client
+   ID and secret. This single web client is enough; no Android, iOS or desktop
+   client IDs and no SHA-1 are needed.
+3. Supabase > Authentication > Providers > Google: enable it and paste the
+   client ID and secret.
+4. Supabase > Authentication > URL Configuration > Redirect URLs, add:
+   - `com.omega.omegaapp://login-callback/` (Android, iOS)
+   - `http://127.0.0.1:53682/**` (Linux and Windows desktop)
+   - your web origin, such as `http://localhost:3000/**` (web)
 
-## AI analysis
+   Without these Supabase falls back to the Site URL and the app never receives
+   the session.
 
-Both phoenix-industries repos are thin Gemini wrappers (no trained model), so:
+The scheme `com.omega.omegaapp` is already in `AndroidManifest.xml` and
+`Info.plist`. If you change the application id, change it in both files and in
+`AuthRepository.mobileRedirect`.
 
-- **Ported to Dart** (`lib/features/ai_analysis/domain`): weakest-3 weekly plan,
-  previous-assessment comparison, overall score, and the prototype's priority
-  plan with time-budget scaling.
-- **Kept in Python** (needs the Gemini key, which must not ship in the app):
-  `services/omega-ai` and `services/sleep-stress-ai`, git submodules, built by
-  `docker-compose.yml` using `docker/*.Dockerfile` (submodules are not edited;
-  sleep_stress_ai's flat layout is rearranged inside its image because its
-  `main.py` imports `routes.` / `services.` packages that do not exist upstream).
-- **Edge Function** `ai-analysis` (JWT required) proxies `{kind, payload}` to the
-  services (`OMEGA_AI_URL`, `SLEEP_STRESS_URL` secrets).
-- **Client** (`AiAnalysisRepository`): Edge Function -> (local mode only)
-  `--dart-define=OMEGA_AI_URL=http://host:8001` -> deterministic local report with
-  no AI text. `OmegaReport.source` says which; the profile screen shows AI text
-  only when it came from the service and a muted note otherwise.
+**Edge Functions** (both require a signed-in user):
+```
+supabase secrets set GEMINI_API_KEY=<your key>
+supabase functions deploy gemini-token
+supabase functions deploy ai-analysis      # also needs the two URLs below
+supabase secrets set OMEGA_AI_URL=<url> SLEEP_STRESS_URL=<url>
+```
+Hosted functions cannot reach `localhost`; serve the AI services somewhere they
+can reach, or tunnel them.
 
-Run the services:
+## AI services
+
+`services/omega-ai` and `services/sleep-stress-ai` are thin Gemini wrappers in
+Python (git submodules, not edited here). They need the Gemini key, which is why
+they are not in the app.
 
 ```
 git submodule update --init
@@ -156,96 +163,120 @@ cp .env.example .env            # set GEMINI_API_KEY
 docker compose up --build       # omega-ai :8001, sleep-stress :8002
 ```
 
-Reaction Speed: OMEGA-AI requires it. The assessments now record the time of
-each question (`ResponseRecorder`: fireflies/conveyor taps from spawn to tap,
-Stroop, reasoning, matrix, mirror, chest, reach). Samples are stored locally
-(`skill_responses`) and in `assessment_results.details.responses`. The median is
-mapped to a 0-100 score by `ReactionSummary` (100 at 800 ms or less, 0 at
-8000 ms or more: my heuristic, tune the two constants). Memory, card-match and
-sliding-puzzle record no timing (multi-step games). With no recorded timing the
-service is not called and the local report is shown. OMEGA-AI's
-default model `gemini-3.5-flash-lite` is unverified, compose overrides it with
-`gemini-2.5-flash`. Not run: docker was unavailable here, so the images, compose
-file and Edge Function are untested; the Python modules were exercised with
-FastAPI's test client (validation 422, no-key 503, health, sleep-stress root).
-sleep_stress_ai has no screen in the prototype; only the backend and the
-`SleepStressSurvey` model exist, and its scoring rubric stays in the service.
+Ports bind to localhost on purpose; neither service has auth. The `ai-analysis`
+Edge Function checks the user's JWT and forwards `{kind, payload}`. The client
+tries the Edge Function, then (local mode only) `OMEGA_AI_URL`, then a
+deterministic Dart report with no AI text. `OmegaReport.source` records which
+one was used and the profile screen says so.
 
-## Status
+Reaction speed is required by omega-ai. The median response time is mapped to a
+0 to 100 score (100 at 800 ms or less, 0 at 8000 ms or more; the two constants
+are a heuristic you can tune). Games with no per-question timing record none,
+and then the service is not called.
 
-Implemented
-- Theme system, per-mode token swap, bundled fonts, Arabic default + EN toggle.
-- Router + guards, onboarding flow, local persistence, Supabase write-through
-  for profile, care persons (with photo upload to Storage) and assessment results.
-- Screens: signup/login (validation, strength meter, forgot password), account
-  type, profile setup, care profile setup, home hub (assessment hero, today's
-  workout card, skill bars, memory-care hero, person switcher, settings sheet),
-  assessment intro, and the five assessments in assessment mode, all 3 games
-  each: memory, attention, problem solving, visual, reasoning (shared shell:
-  exit confirm, progress pills, language button, avatar result screen).
-- SQL migration, RLS, Storage policies, `gemini-token` Edge Function.
-- assessment-complete (confetti), ai-analysis (10 s animation + real analysis),
-  cognitive-profile, personalized-plan. See "AI analysis".
+## Database
 
-Stubbed / not done (snackbar "not ported yet" or absent)
-- Social sign-in (Google / Apple buttons are visual only).
-- Voice: only the token fetch exists. No Gemini Live WebSocket, mic capture
-  (PCM16 16 kHz) or 24 kHz playback. The memory-mode "start" button fetches a
-  token and says so. The Edge Function is untested against a live key.
-- Assessments: training mode of each skill (the `omega_*_mode=train` branch used
-  from the exercises screens) is not ported; no lantern tones (WebAudio); no
-  resume of a half-finished memory run; the language button switches the
-  locale live instead of restarting the game. Accuracy formulas match the HTML.
-- personalized-plan's "See Weekly Schedule" goes home (weekly-schedule not ported).
-  Finishing reasoning now goes to assessment-complete (the prototype goes home);
-  revert by changing `onNext` in `reasoning_assessment_screen.dart`.
-- Home: weekly chart, Progress / Schedule / See all, memory-bank populated state,
-  daily check-in sheet, games hub, per-skill levels (approximated from accuracy).
-- Exercises (instructions/play), personal-memory-bank/play, parent-dashboard,
-  weekly-schedule, progress, payment, profile-settings, add-person (place/event).
-- Per-person assessment scores are not cached locally; switching person clears
-  the displayed scores (remote load covers the owner only so far).
-- `session_memories` and `daily_checkins` tables exist but no client code writes them yet.
-  `schedules` is written by the weekly-schedule screen; `exercise_sessions`
-  (migration 0002) is written at each exercise's game-over.
-- Logo sprout sway animation; hover/press animations are simplified.
-- Not verified on a device or emulator; not run against a real Supabase project.
+Migrations are in `supabase/migrations/`, applied in order:
 
-## Users, email and profile photos (migration 20261201000005)
+| File | Adds |
+|---|---|
+| `...000_init` | tables, owner-only RLS, signup trigger, `memory-photos` bucket |
+| `...001_backend_round2` | `questions`, `schedules`, `exercise_sessions`, `is_admin()` |
+| `...002_session_minutes` | `minutes` column on `exercise_sessions` |
+| `...003_memory_bank` | memory item categories, relationship and date columns |
+| `...004_profiles_policy_fix` | `current_role()`, non-recursive policy |
+| `...005_users_and_avatars` | `profiles` renamed to `users`, `email`, `avatar_path`, `avatars` bucket |
+| `...006_questions_bank` | question bank seed |
 
-The account row lives in `public.users` (renamed from `profiles`). It carries
-`email`, mirrored from `auth.users.email` by the signup trigger and refreshed
-by the app on every profile write, plus `avatar_path`, the object key of the
-profile photo inside the private `avatars` bucket (`<uid>/avatar.jpg`).
+Rules: never edit an applied migration, ship fixes as a new one; an RLS policy
+must not subquery its own table (use a security definer helper).
 
-- Storage RLS: four policies on `storage.objects` for `bucket_id = 'avatars'`
-  keyed on `(storage.foldername(name))[1] = auth.uid()::text`, so a user can
-  only read and write their own folder. The bucket is private; the app shows
-  the photo through a 1 hour signed URL.
-- App side: `ProfileAvatar` (home header, settings header) renders the picked
-  local file immediately, then the uploaded object; tapping the settings
-  header opens the image picker and uploads.
-- Accounts created before the migration ran have no row (the trigger only
-  fires for new signups). The app heals it: `saveProfile` updates, and inserts
-  when no row comes back, so one profile write recreates it.
-
-## User roles and the question bank (migration 20261201000001)
-
-`users.role` is `'user'` (default) or `'admin'`. Users cannot change their
-own role: the `users` update policy pins `role` to its stored value through
-`public.current_role()` (a security definer helper, added in 20261201000004
-to avoid a self-referential policy), so grants happen only through the SQL
-editor or the service role:
-
+**Admins.** `users.role` is `'user'` or `'admin'`. Users cannot change their
+own role. Grant it in the SQL editor:
 ```sql
 update public.users set role = 'admin' where id = '<user uuid>';
 ```
+Admins see the question editor from settings.
 
-Admins manage the shared `questions` table (RLS: everyone reads `active`
-rows, only `public.is_admin()` writes). Today the app consumes kind
-`reasoning-logic` (payload `{text, textAR, options, optionsAR, answer}`);
-the reasoning game mixes remote rows 50/50 with its built-in pool and falls
-back to built-ins when the bank is empty. More kinds
-(`reasoning-math|pattern|compare`, `assessment-<skill>`) are reserved for
-later drops. Admin screens are not part of this drop; the role is exposed in
-app state as `ProfileState.isAdmin`.
+**Question bank.** `tool/import_questions_bank.py <workbook.xlsx>` regenerates
+the seed migration (one `insert ... on conflict (bank_id) do nothing` per row).
+Run `python3 tool/check_seed_sql.py <file>` after. Rows marked inactive need an
+image that is not hosted yet; an admin pastes an image URL and activates them.
+The assessment screens still use built-in content, and only the reasoning game
+reads the bank.
+
+## Troubleshooting
+
+**No sound on Linux.** Effects and the voice companion play through
+`libpulse-simple` over `dart:ffi` (`lib/core/audio/pulse_audio.dart`), because
+`flutter_pcm_sound` has no Linux implementation. The console says which of two
+things is missing:
+
+- The client library is not on the `dlopen` path (`libpulse-simple.so.0 not
+  found`). On **NixOS** this is the usual case: a `mkShell` does not export its
+  packages' libraries, so add them:
+  ```
+  devShells.default = pkgs.mkShell {
+    env.LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.libpulseaudio ];
+    # ...flutter, clang, cmake, ninja, gtk3
+  };
+  ```
+  On other distributions the package is usually `libpulse` and already present.
+- No sound server is reachable (`no sound server reachable (connection
+  refused)`). Under PipeWire, `pipewire-pulse` must be running. `PULSE_SERVER`
+  can point at a remote server.
+
+**Window resize freezes on Linux/Wayland.** A Flutter embedder bug
+(flutter/flutter#196663), not app layout. Use XWayland:
+`GDK_BACKEND=x11 flutter run -d linux`.
+
+**Android emulator won't create.** `flutter emulators --create` only accepts
+`google_apis_playstore` system images.
+
+**Google sign-in returns to the sign-in screen.** The redirect URL is missing
+from Supabase's Redirect URLs list (see "Configuration").
+
+**Voice says it is not configured.** Deploy `gemini-token` and set
+`GEMINI_API_KEY`.
+
+## Project layout
+
+```
+lib/
+  core/       config, theme, l10n (ARB + generated), router, network, state, audio, widgets
+  features/   auth, onboarding, profile, home, assessment, exercise, ai_analysis,
+              memory_bank, schedule, progress, settings, payment, voice_agent
+supabase/     migrations/, functions/{gemini-token, ai-analysis}, config.toml
+services/     omega-ai, sleep-stress-ai (git submodules)
+docker/       Dockerfiles for the services; docker-compose.yml at the root
+tool/         merge_arb.py, import_questions_bank.py, check_seed_sql.py
+test/         one test file per area
+```
+
+Checks: `flutter analyze` and `flutter test`. `flutter gen-l10n` after any ARB
+change. Strings are added with `python3 tool/merge_arb.py strings.json`
+(`{ "key": ["English", "Arabic"] }`). See `AGENTS.md` for contributor and agent
+conventions.
+
+## Status and limits
+
+Implemented and covered by tests (unit and widget tests, 86 at the time of
+writing): onboarding and routing guards, profile and care persons, the five
+assessments, analysis and plan screens, exercises, progress, memory bank,
+schedule, the question bank editor, Google auth wiring, the voice session
+protocol and the Linux audio backend.
+
+Not verified: nothing has been run on a physical Android or iOS device or an
+iOS simulator, only on a Linux desktop. The Google OAuth flow, the voice
+session against a live Gemini key, the hosted Edge Functions and the Docker
+images have not been exercised end to end here. Linux voice audio quality is
+untested by ear.
+
+Known gaps:
+- Payment is simulated; wire a real provider at the payment screen's seam.
+- The five assessments use built-in content, not the question bank.
+- The training mode of each assessment is not implemented.
+- Voice persona is derived from age each time, not saved.
+- Per-person scores are loaded remotely for the account owner only.
+- Avatar videos are not bundled; still images are used.
+- Windows has no audio playback.

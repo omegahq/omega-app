@@ -98,6 +98,14 @@ class ProfileController extends Notifier<ProfileState> {
     if (path != null) await _repo.saveProfile(state);
   }
 
+  /// Removes the profile photo (local copy, stored object and the profile's
+  /// avatar path), back to the initial on the brand gradient.
+  Future<void> removeAvatar() async {
+    _commit(state.copyWith(clearAvatar: true));
+    await _repo.deleteAvatar();
+    await _repo.saveProfile(state);
+  }
+
   Future<void> setAccountType(AccountType t) async {
     _commit(state.copyWith(accountType: t));
     await _repo.saveProfile(state);

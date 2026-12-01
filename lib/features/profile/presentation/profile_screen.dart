@@ -218,6 +218,26 @@ class ProfileHeader extends ConsumerWidget {
     messenger.showSnackBar(SnackBar(content: Text(l.stPhotoSaved)));
   }
 
+  /// Tapping the picture opens a modal with the photo and Change / Remove.
+  Future<void> _showPhoto(BuildContext context, WidgetRef ref) async {
+    final choice = await showDialog<_PhotoChoice>(
+      context: context,
+      builder: (_) => const _PhotoDialog(),
+    );
+    if (!context.mounted) return;
+    final l = AppLocalizations.of(context);
+    switch (choice) {
+      case _PhotoChoice.change:
+        await _pickPhoto(context, ref);
+      case _PhotoChoice.remove:
+        final messenger = ScaffoldMessenger.of(context);
+        await ref.read(profileProvider.notifier).removeAvatar();
+        messenger.showSnackBar(SnackBar(content: Text(l.profilePhotoRemoved)));
+      case null:
+        break;
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
@@ -236,7 +256,7 @@ class ProfileHeader extends ConsumerWidget {
             label: l.stChangePhoto,
             child: InkWell(
               borderRadius: BorderRadius.circular(999),
-              onTap: () => _pickPhoto(context, ref),
+              onTap: () => _showPhoto(context, ref),
               child: Stack(clipBehavior: Clip.none, children: [
                 ProfileAvatar(profile: profile, size: 62),
                 Positioned(
@@ -278,6 +298,75 @@ class ProfileHeader extends ConsumerWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+enum _PhotoChoice { change, remove }
+
+/// The photo at full size with two buttons. Remove is disabled while there
+/// is no photo to remove.
+class _PhotoDialog extends ConsumerWidget {
+  const _PhotoDialog();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final t = context.tokens;
+    final profile = ref.watch(profileProvider);
+    final hasPhoto = profile.avatarPath != null || profile.avatarLocalPath != null;
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: t.rXl),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ProfileAvatar(profile: profile, size: 220),
+            const SizedBox(height: 22),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    key: const ValueKey('photo-remove'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: OmegaPalette.error,
+                      side: BorderSide(
+                          color: hasPhoto
+                              ? OmegaPalette.error
+                              : OmegaPalette.border),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(borderRadius: t.rMd),
+                    ),
+                    onPressed: hasPhoto
+                        ? () => Navigator.of(context).pop(_PhotoChoice.remove)
+                        : null,
+                    child: Text(l.profilePhotoRemove),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                        gradient: t.brandGradient, borderRadius: t.rMd),
+                    child: TextButton(
+                      key: const ValueKey('photo-change'),
+                      style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 14)),
+                      onPressed: () =>
+                          Navigator.of(context).pop(_PhotoChoice.change),
+                      child: Text(l.profilePhotoChange,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white)),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

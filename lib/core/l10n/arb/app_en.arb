@@ -781,5 +781,8 @@
   "baLoading": "Loading questions...",
   "baUnavailableTitle": "No questions yet",
   "baUnavailableDesc": "There are not enough questions for this part yet. Check your connection and try again, or come back later.",
-  "baRetry": "Try again"
+  "baRetry": "Try again",
+  "profilePhotoChange": "Change",
+  "profilePhotoRemove": "Remove",
+  "profilePhotoRemoved": "Profile photo removed"
 }

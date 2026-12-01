@@ -2133,4 +2133,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baRetry => 'Try again';
+
+  @override
+  String get profilePhotoChange => 'Change';
+
+  @override
+  String get profilePhotoRemove => 'Remove';
+
+  @override
+  String get profilePhotoRemoved => 'Profile photo removed';
 }

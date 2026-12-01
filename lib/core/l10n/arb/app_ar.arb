@@ -683,5 +683,8 @@
   "baLoading": "جارٍ تحميل الأسئلة...",
   "baUnavailableTitle": "لا توجد أسئلة بعد",
   "baUnavailableDesc": "لا توجد أسئلة كافية لهذا الجزء بعد. تحقق من الاتصال وحاول مجددًا، أو عد لاحقًا.",
-  "baRetry": "حاول مجددًا"
+  "baRetry": "حاول مجددًا",
+  "profilePhotoChange": "تغيير",
+  "profilePhotoRemove": "إزالة",
+  "profilePhotoRemoved": "تمت إزالة صورة الملف الشخصي"
 }

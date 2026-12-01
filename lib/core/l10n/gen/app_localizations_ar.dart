@@ -2093,4 +2093,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get baRetry => 'حاول مجددًا';
+
+  @override
+  String get profilePhotoChange => 'تغيير';
+
+  @override
+  String get profilePhotoRemove => 'إزالة';
+
+  @override
+  String get profilePhotoRemoved => 'تمت إزالة صورة الملف الشخصي';
 }

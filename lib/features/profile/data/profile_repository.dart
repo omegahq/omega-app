@@ -123,6 +123,20 @@ class ProfileRepository {
     }
   }
 
+  /// Deletes the stored profile photo. Best effort: a failure is logged and
+  /// the caller still clears the profile, so the app never shows a photo the
+  /// user removed.
+  Future<void> deleteAvatar() async {
+    final c = _client;
+    final uid = _uid;
+    if (c == null || uid == null) return;
+    try {
+      await c.storage.from(Env.avatarBucket).remove(['$uid/avatar.jpg']);
+    } catch (e) {
+      debugPrint('avatar delete failed: $e');
+    }
+  }
+
   /// Short-lived URL for the private avatar object.
   Future<String?> signedAvatarUrl(String path) async {
     final c = _client;

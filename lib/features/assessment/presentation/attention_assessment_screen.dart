@@ -1,3 +1,4 @@
+import '../domain/response_log.dart';
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -20,6 +21,7 @@ class _Bug {
   final double fx, fy;
   bool hit = false;
   bool fading = false;
+  final born = Stopwatch()..start();
 }
 
 class _Item {
@@ -64,6 +66,7 @@ class _AttState extends ConsumerState<AttentionAssessmentScreen>
   final _bugs = <_Bug>[];
   final _items = <_Item>[];
   final _clock = Stopwatch();
+  final _qc = QuestionClock();
   late final AnimationController _float = AnimationController(
       vsync: this, duration: const Duration(seconds: 2))
     ..repeat(reverse: true);
@@ -76,6 +79,12 @@ class _AttState extends ConsumerState<AttentionAssessmentScreen>
   String _word = 'RED';
   String _ink = 'BLUE';
   String? _picked;
+
+  @override
+  void initState() {
+    super.initState();
+    ResponseRecorder.instance.clear('attention');
+  }
 
   @override
   void dispose() {
@@ -128,6 +137,8 @@ class _AttState extends ConsumerState<AttentionAssessmentScreen>
 
   void _tapBug(_Bug b) {
     if (b.hit) return;
+    ResponseRecorder.instance
+        .add('attention', 'fireflies', b.born.elapsedMilliseconds, b.target);
     setState(() {
       b.hit = true;
       _score += b.target ? 1 : -1;
@@ -155,6 +166,8 @@ class _AttState extends ConsumerState<AttentionAssessmentScreen>
 
   void _tapItem(_Item it) {
     if (it.hit) return;
+    ResponseRecorder.instance.add('attention', 'belt',
+        _clock.elapsedMilliseconds - it.bornMs, it.gift);
     setState(() {
       it.hit = true;
       _score += it.gift ? 1 : -1;
@@ -180,10 +193,12 @@ class _AttState extends ConsumerState<AttentionAssessmentScreen>
       _ink = keys[rng.nextInt(4)];
     }
     _picked = null;
+    _qc.lap();
   }
 
   void _pick(String c) {
     if (_picked != null) return;
+    ResponseRecorder.instance.add('attention', 'stroop', _qc.lap(), c == _ink);
     setState(() {
       _picked = c;
       if (c == _ink) _score++;
@@ -204,7 +219,8 @@ class _AttState extends ConsumerState<AttentionAssessmentScreen>
     final acc = min(100, (_total / 25 * 100).round());
     _accuracy = acc;
     setState(() => _phase = _Phase.result);
-    ref.read(profileProvider.notifier).recordSkill('attention', acc).catchError((_) {});
+    ref.read(profileProvider.notifier).recordSkill('attention', acc,
+        responses: ResponseRecorder.instance.take('attention')).catchError((_) {});
   }
 
   // ---- build -------------------------------------------------------------

@@ -1,3 +1,4 @@
+import '../domain/response_log.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,6 +26,12 @@ class _ProblemState extends ConsumerState<ProblemAssessmentScreen>
   double _total = 0;
   int _acc = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    ResponseRecorder.instance.clear('problem');
+  }
+
   void _next(double score) {
     cancelAll();
     _total += score;
@@ -33,7 +40,8 @@ class _ProblemState extends ConsumerState<ProblemAssessmentScreen>
     } else {
       _acc = (_total / 3 * 100).round();
       setState(() => _game = 3);
-      ref.read(profileProvider.notifier).recordSkill('problem', _acc).catchError((_) {});
+      ref.read(profileProvider.notifier).recordSkill('problem', _acc,
+        responses: ResponseRecorder.instance.take('problem')).catchError((_) {});
     }
   }
 
@@ -82,6 +90,7 @@ class _ChestGame extends StatefulWidget {
 }
 
 class _ChestGameState extends State<_ChestGame> {
+  final _q = QuestionClock();
   int _step = 0;
   final _digits = ['?', '?', '?'];
   String? _right;
@@ -92,6 +101,8 @@ class _ChestGameState extends State<_ChestGame> {
 
   void _check(String v) {
     if (_open || _right != null) return;
+    ResponseRecorder.instance
+        .add('problem', 'chest', _q.lap(), v == _answers[_step]);
     if (v == _answers[_step]) {
       setState(() {
         _right = v;
@@ -548,6 +559,7 @@ class _ReachGame extends StatefulWidget {
 }
 
 class _ReachGameState extends State<_ReachGame> {
+  final _q = QuestionClock();
   static const _start = 4;
   static const _target = 24;
   static const _ops = [('+', 4), ('\u00D7', 2), ('-', 2)];
@@ -563,6 +575,7 @@ class _ReachGameState extends State<_ReachGame> {
       if (op.$1 == '\u00D7') _cur *= op.$2;
     });
     if (_cur == _target) {
+      ResponseRecorder.instance.add('problem', 'reach', _q.lap(), true);
       setState(() {
         _color = OmegaPalette.success;
         _lock = true;

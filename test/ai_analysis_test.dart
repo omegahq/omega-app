@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,7 +8,9 @@ import 'package:omega_app/core/router/app_router.dart';
 import 'package:omega_app/core/state/prefs.dart';
 import 'package:omega_app/features/ai_analysis/data/ai_analysis_repository.dart';
 import 'package:omega_app/features/ai_analysis/domain/analysis.dart';
+import 'package:omega_app/features/assessment/domain/response_log.dart';
 import 'package:omega_app/features/profile/data/profile_controller.dart';
+import 'package:omega_app/features/profile/domain/models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _scores = {
@@ -48,17 +52,49 @@ void main() {
     expect(s.first.minutes, 5);
   });
 
-  test('service payload has the six required names; Reaction Speed is the '
-      'attention placeholder', () {
+  test('reaction summary from recorded response times', () {
+    expect(ReactionSummary.from({}), isNull);
+    final r = ReactionSummary.from({
+      'attention': const [
+        ResponseSample('stroop', 700, true),
+        ResponseSample('stroop', 1500, false),
+      ],
+      'reasoning': const [ResponseSample('pick', 4400, true)],
+    })!;
+    expect(r.count, 3);
+    expect(r.medianMs, 1500);
+    expect(r.incorrect, 1);
+    expect(r.score, 90); // 6500 / 7200
+    final fast = ReactionSummary.from({
+      'a': const [ResponseSample('x', 300, true)]
+    })!;
+    expect(fast.score, 100);
+    final slow = ReactionSummary.from({
+      'a': const [ResponseSample('x', 20000, true)]
+    })!;
+    expect(slow.score, 0);
+  });
+
+  test('payload carries measured reaction data, not a placeholder', () {
     final c = ProviderContainer();
     addTearDown(c.dispose);
-    final payload = AiAnalysisRepository(_Ref(c)).buildPayload(_scores);
+    final reaction = ReactionSummary.from({
+      'a': const [ResponseSample('x', 1500, true)]
+    })!;
+    final payload = AiAnalysisRepository(_Ref(c)).buildPayload(_scores, reaction);
     final skills = payload['skills'] as Map;
-    expect(skills.keys, containsAll([
-      'Memory', 'Problem Solving', 'Visual Skills', 'Attention', 'Reasoning',
-      'Reaction Speed'
-    ]));
-    expect(skills['Reaction Speed'], 60);
+    expect(skills['Reaction Speed'], reaction.score);
+    expect(payload['reaction_metrics'],
+        {'reaction_time_ms': 1500, 'incorrect_clicks': 0});
+  });
+
+  test('responses survive the local profile JSON round trip', () {
+    const p = ProfileState(skillScores: _scores, skillResponses: {
+      'attention': [ResponseSample('stroop', 900, true)]
+    });
+    final back = ProfileState.fromLocalJson(
+        jsonDecode(p.encode()) as Map<String, dynamic>);
+    expect(back.skillResponses['attention']!.single.ms, 900);
   });
 
   test('service response maps to app keys; its weekly_plan is ignored', () {

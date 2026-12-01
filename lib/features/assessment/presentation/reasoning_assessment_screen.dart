@@ -1,3 +1,4 @@
+import '../domain/response_log.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -27,6 +28,12 @@ class _ReasoningState extends ConsumerState<ReasoningAssessmentScreen> {
   int _total = 0;
   int _acc = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    ResponseRecorder.instance.clear('reasoning');
+  }
+
   void _next(bool ok) {
     _total += ok ? 1 : 0;
     if (_game + 1 < 3) {
@@ -34,7 +41,8 @@ class _ReasoningState extends ConsumerState<ReasoningAssessmentScreen> {
     } else {
       _acc = (_total / 3 * 100).round();
       setState(() => _game = 3);
-      ref.read(profileProvider.notifier).recordSkill('reasoning', _acc).catchError((_) {});
+      ref.read(profileProvider.notifier).recordSkill('reasoning', _acc,
+        responses: ResponseRecorder.instance.take('reasoning')).catchError((_) {});
     }
   }
 
@@ -195,6 +203,7 @@ class _Pick extends StatefulWidget {
 }
 
 class _PickState extends State<_Pick> {
+  final _q = QuestionClock();
   int? _chosen;
   int _shake = 0;
 
@@ -205,6 +214,7 @@ class _PickState extends State<_Pick> {
       _shake++;
     });
     final ok = widget.options[i].$2;
+    ResponseRecorder.instance.add('reasoning', 'pick', _q.lap(), ok);
     Future.delayed(Duration(milliseconds: ok ? 800 : 1800), () {
       if (mounted) widget.onDone(ok);
     });
@@ -322,6 +332,7 @@ class _TowerGameState extends State<_TowerGame> {
     ('yellow', Color(0xFFFBBF24)),
     ('green', Color(0xFF22C55E)),
   ];
+  final _q = QuestionClock();
   String? _chosen;
   int _shake = 0;
 
@@ -332,6 +343,7 @@ class _TowerGameState extends State<_TowerGame> {
       _shake++;
     });
     final ok = c == 'green';
+    ResponseRecorder.instance.add('reasoning', 'tower', _q.lap(), ok);
     Future.delayed(Duration(milliseconds: ok ? 800 : 1800), () {
       if (mounted) widget.onDone(ok);
     });

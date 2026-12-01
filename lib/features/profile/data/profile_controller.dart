@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/state/prefs.dart';
 import '../../../core/theme/omega_tokens.dart';
+import '../../assessment/domain/response_log.dart';
 import '../../auth/data/auth_repository.dart';
 import '../domain/models.dart';
 import 'profile_repository.dart';
@@ -78,17 +79,20 @@ class ProfileController extends Notifier<ProfileState> {
   }
 
   void selectPerson(String id) {
-    _commit(state.copyWith(currentPersonId: id, skillScores: const {}));
+    _commit(state.copyWith(currentPersonId: id, skillScores: const {}, skillResponses: const {}));
   }
 
-  Future<void> recordSkill(String skill, int accuracy) async {
+  Future<void> recordSkill(String skill, int accuracy,
+      {List<ResponseSample> responses = const []}) async {
     _commit(state.copyWith(
       skillScores: {...state.skillScores, skill: accuracy},
+      skillResponses: {...state.skillResponses, skill: responses},
     ));
     await _repo.saveAssessmentResult(
       skill: skill,
       accuracy: accuracy,
       personId: state.currentPerson?.id,
+      details: {'responses': responses.map((e) => e.toJson()).toList()},
     );
   }
 

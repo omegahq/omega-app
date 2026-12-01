@@ -1,3 +1,4 @@
+import '../domain/response_log.dart';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -27,6 +28,12 @@ class _VisualState extends ConsumerState<VisualAssessmentScreen> {
   double _total = 0;
   int _acc = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    ResponseRecorder.instance.clear('visual');
+  }
+
   void _next(double score) {
     _total += score;
     if (_game + 1 < 3) {
@@ -34,7 +41,8 @@ class _VisualState extends ConsumerState<VisualAssessmentScreen> {
     } else {
       _acc = (_total / 3 * 100).round();
       setState(() => _game = 3);
-      ref.read(profileProvider.notifier).recordSkill('visual', _acc).catchError((_) {});
+      ref.read(profileProvider.notifier).recordSkill('visual', _acc,
+        responses: ResponseRecorder.instance.take('visual')).catchError((_) {});
     }
   }
 
@@ -222,6 +230,7 @@ class _MatrixGame extends StatefulWidget {
 }
 
 class _MatrixGameState extends State<_MatrixGame> {
+  final _q = QuestionClock();
   static const _pattern = [
     '\u{1F534}', '\u{1F535}', '\u{1F7E2}',
     '\u{1F7E2}', '\u{1F534}', '\u{1F535}',
@@ -236,6 +245,7 @@ class _MatrixGameState extends State<_MatrixGame> {
 
   void _tap(String o) {
     if (_solved) return;
+    ResponseRecorder.instance.add('visual', 'matrix', _q.lap(), o == _answer);
     if (o == _answer) {
       setState(() => _solved = true);
       Future.delayed(const Duration(milliseconds: 800), () {
@@ -331,6 +341,7 @@ class _MirrorGame extends StatefulWidget {
 }
 
 class _MirrorGameState extends State<_MirrorGame> {
+  final _q = QuestionClock();
   late final _opts = shuffled([
     ('\u2197\uFE0F', false),
     ('\u2196\uFE0F', true),
@@ -343,6 +354,7 @@ class _MirrorGameState extends State<_MirrorGame> {
 
   void _tap(int i) {
     if (_right != null) return;
+    ResponseRecorder.instance.add('visual', 'mirror', _q.lap(), _opts[i].$2);
     if (_opts[i].$2) {
       setState(() => _right = i);
       Future.delayed(const Duration(milliseconds: 800), () {

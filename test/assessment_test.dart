@@ -44,6 +44,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 900));
     await tester.pump();
     expect(c.read(profileProvider).skillScores['reasoning'], 100);
+    final rs = c.read(profileProvider).skillResponses['reasoning']!;
+    expect(rs.length, 3);
+    expect(rs.every((e) => e.correct && e.ms > 0), isTrue);
     await tester.pump(const Duration(seconds: 3));
     expect(find.text('إنهاء التقييم'), findsOneWidget);
     expect(find.textContaining('(100%)'), findsOneWidget);

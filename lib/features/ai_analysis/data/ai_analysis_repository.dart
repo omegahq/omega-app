@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import '../../../core/config/env.dart';
 import '../../../core/network/supabase_client.dart';
 import '../../../core/state/prefs.dart';
+import '../../assessment/domain/response_log.dart';
 import '../../profile/data/profile_controller.dart';
 import '../domain/analysis.dart';
 
@@ -25,18 +26,30 @@ class AiAnalysisRepository {
 
   static const _timeout = Duration(seconds: 45);
 
-  Map<String, dynamic> buildPayload(Map<String, int> s) => {
+  Map<String, dynamic> buildPayload(
+          Map<String, int> s, ReactionSummary reaction) =>
+      {
         'assessment_overview': 'OMEGA assessment',
         'skills': {
           for (final e in omegaSkillNames.entries) e.value: s[e.key] ?? 0,
-          'Reaction Speed': reactionSpeedPlaceholder(s),
+          'Reaction Speed': reaction.score,
+        },
+        'reaction_metrics': {
+          'reaction_time_ms': reaction.medianMs,
+          'incorrect_clicks': reaction.incorrect,
         },
       };
 
+  /// [responses] are the recorded per-question times. Without any, the
+  /// service is not called (it requires a Reaction Speed score and none is
+  /// invented) and the local report is returned.
   Future<OmegaReport> analyze(Map<String, int> scores,
-      {Map<String, int>? previous}) async {
+      {Map<String, List<ResponseSample>> responses = const {},
+      Map<String, int>? previous}) async {
     try {
-      final json = await _remote(buildPayload(scores));
+      final reaction = ReactionSummary.from(responses);
+      final json =
+          reaction == null ? null : await _remote(buildPayload(scores, reaction));
       if (json != null) {
         return OmegaReport.fromService(json, scores, previous: previous);
       }
@@ -87,8 +100,10 @@ class AnalysisController extends Notifier<OmegaReport?> {
   }
 
   Future<OmegaReport> refresh() async {
-    final scores = ref.read(profileProvider).skillScores;
-    final r = await ref.read(aiAnalysisRepositoryProvider).analyze(scores);
+    final p = ref.read(profileProvider);
+    final r = await ref
+        .read(aiAnalysisRepositoryProvider)
+        .analyze(p.skillScores, responses: p.skillResponses);
     state = r;
     await ref.read(sharedPrefsProvider).setString(_key, jsonEncode(r.toJson()));
     return r;

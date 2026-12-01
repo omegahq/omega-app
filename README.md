@@ -102,9 +102,14 @@ cp .env.example .env            # set GEMINI_API_KEY
 docker compose up --build       # omega-ai :8001, sleep-stress :8002
 ```
 
-Open points: OMEGA-AI requires a "Reaction Speed" score the app does not
-measure; `reactionSpeedPlaceholder()` in `analysis.dart` sends the attention
-score (its output is discarded and it is excluded from the plan). OMEGA-AI's
+Reaction Speed: OMEGA-AI requires it. The assessments now record the time of
+each question (`ResponseRecorder`: fireflies/conveyor taps from spawn to tap,
+Stroop, reasoning, matrix, mirror, chest, reach). Samples are stored locally
+(`skill_responses`) and in `assessment_results.details.responses`. The median is
+mapped to a 0-100 score by `ReactionSummary` (100 at 800 ms or less, 0 at
+8000 ms or more: my heuristic, tune the two constants). Memory, card-match and
+sliding-puzzle record no timing (multi-step games). With no recorded timing the
+service is not called and the local report is shown. OMEGA-AI's
 default model `gemini-3.5-flash-lite` is unverified, compose overrides it with
 `gemini-2.5-flash`. Not run: docker was unavailable here, so the images, compose
 file and Edge Function are untested; the Python modules were exercised with

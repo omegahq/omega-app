@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/env.dart';
 import '../../../core/network/supabase_client.dart';
+import '../../assessment/domain/response_log.dart';
 import '../domain/models.dart';
 
 /// Remote persistence for profile, care persons, schedule and results.
@@ -27,14 +28,23 @@ class ProfileRepository {
     final persons = await c.from('care_persons').select().eq('owner_id', uid);
     final results = await c
         .from('assessment_results')
-        .select('skill, accuracy, created_at')
+        .select('skill, accuracy, details, created_at')
         .eq('owner_id', uid)
         .isFilter('person_id', null)
         .order('created_at');
 
     final scores = <String, int>{};
+    final responses = <String, List<ResponseSample>>{};
     for (final r in results) {
       scores[r['skill'] as String] = (r['accuracy'] as num).toInt();
+      final d = r['details'];
+      final list = d is Map ? d['responses'] : null;
+      responses[r['skill'] as String] = list is List
+          ? list
+              .map((e) =>
+                  ResponseSample.fromJson(Map<String, dynamic>.from(e as Map)))
+              .toList()
+          : <ResponseSample>[];
     }
     return ProfileState(
       accountType: p['account_type'] == 'caregiver'
@@ -49,6 +59,7 @@ class ProfileRepository {
       onboardingComplete: (p['onboarding_complete'] as bool?) ?? false,
       persons: persons.map((e) => CarePerson.fromJson(e)).toList(),
       skillScores: scores,
+      skillResponses: responses,
     );
   }
 

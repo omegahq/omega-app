@@ -3,6 +3,7 @@
 /// Only the five skills the app actually measures are used.
 library;
 
+import '../../assessment/domain/response_log.dart';
 import '../../profile/domain/models.dart';
 
 /// App skill key -> skill name used by the OMEGA-AI service.
@@ -14,11 +15,45 @@ const omegaSkillNames = {
   'reasoning': 'Reasoning',
 };
 
-/// OMEGA-AI requires a sixth score, "Reaction Speed", that the app does not
-/// measure. This is the single place that decides what is sent for it.
-/// PLACEHOLDER: the attention score. Replace once a real source exists.
-int reactionSpeedPlaceholder(Map<String, int> scores) =>
-    scores['attention'] ?? 0;
+/// Reaction Speed, the sixth score OMEGA-AI requires. It comes from the
+/// per-question response times recorded by the assessments
+/// (`ResponseRecorder`): fireflies / conveyor taps (spawn to tap), Stroop,
+/// reasoning, matrix, mirror, chest and reach answers.
+///
+/// HEURISTIC: the median of all samples is mapped linearly, 100 at
+/// [fastMs] or faster down to 0 at [slowMs] or slower. These two constants
+/// are my choice, not from the OMEGA-AI repo or the prototype; tune them here.
+class ReactionSummary {
+  const ReactionSummary(
+      {required this.count,
+      required this.medianMs,
+      required this.meanMs,
+      required this.incorrect});
+
+  static const fastMs = 800;
+  static const slowMs = 8000;
+
+  final int count, medianMs, meanMs, incorrect;
+
+  int get score =>
+      (100 * (slowMs - medianMs) / (slowMs - fastMs)).round().clamp(0, 100);
+
+  /// Null when no timing was recorded (e.g. results saved before timing).
+  static ReactionSummary? from(Map<String, List<ResponseSample>> bySkill) {
+    final all = [for (final l in bySkill.values) ...l];
+    if (all.isEmpty) return null;
+    final ms = all.map((e) => e.ms).toList()..sort();
+    final mid = ms.length ~/ 2;
+    final median =
+        ms.length.isOdd ? ms[mid] : ((ms[mid - 1] + ms[mid]) / 2).round();
+    return ReactionSummary(
+      count: ms.length,
+      medianMs: median,
+      meanMs: (ms.reduce((a, b) => a + b) / ms.length).round(),
+      incorrect: all.where((e) => !e.correct).length,
+    );
+  }
+}
 
 const trainingDays = ['monday', 'wednesday', 'friday'];
 

@@ -1,3 +1,4 @@
+import '../domain/response_log.dart';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -193,7 +194,8 @@ class _MemoryState extends ConsumerState<MemoryAssessmentScreen>
     final acc = _total == 0 ? 0 : (_score / _total * 100).round();
     _acc = acc;
     setState(() => _phase = _Phase.result);
-    ref.read(profileProvider.notifier).recordSkill('memory', acc).catchError((_) {});
+    ref.read(profileProvider.notifier).recordSkill('memory', acc,
+        responses: ResponseRecorder.instance.take('memory')).catchError((_) {});
   }
 
   int _acc = 0;

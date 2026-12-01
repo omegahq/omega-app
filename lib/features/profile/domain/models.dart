@@ -1,3 +1,4 @@
+import '../../assessment/domain/response_log.dart';
 import 'dart:convert';
 
 enum AccountType { myself, caregiver }
@@ -66,6 +67,7 @@ class ProfileState {
     this.currentPersonId,
     this.onboardingComplete = false,
     this.skillScores = const {},
+    this.skillResponses = const {},
   });
 
   final AccountType? accountType;
@@ -79,6 +81,9 @@ class ProfileState {
 
   /// Latest accuracy (0-100) per skill key for the *current* subject.
   final Map<String, int> skillScores;
+
+  /// Per-question response times of the latest run of each skill.
+  final Map<String, List<ResponseSample>> skillResponses;
 
   bool get isCaregiver => accountType == AccountType.caregiver;
 
@@ -102,6 +107,7 @@ class ProfileState {
     String? currentPersonId,
     bool? onboardingComplete,
     Map<String, int>? skillScores,
+    Map<String, List<ResponseSample>>? skillResponses,
   }) =>
       ProfileState(
         accountType: accountType ?? this.accountType,
@@ -113,6 +119,7 @@ class ProfileState {
         currentPersonId: currentPersonId ?? this.currentPersonId,
         onboardingComplete: onboardingComplete ?? this.onboardingComplete,
         skillScores: skillScores ?? this.skillScores,
+        skillResponses: skillResponses ?? this.skillResponses,
       );
 
   Map<String, dynamic> toLocalJson() => {
@@ -125,6 +132,8 @@ class ProfileState {
         'current_person_id': currentPersonId,
         'onboarding_complete': onboardingComplete,
         'skill_scores': skillScores,
+        'skill_responses': skillResponses
+            .map((k, v) => MapEntry(k, v.map((e) => e.toJson()).toList())),
       };
 
   factory ProfileState.fromLocalJson(Map<String, dynamic> j) => ProfileState(
@@ -144,6 +153,13 @@ class ProfileState {
         onboardingComplete: (j['onboarding_complete'] as bool?) ?? false,
         skillScores: ((j['skill_scores'] as Map?) ?? const {})
             .map((k, v) => MapEntry(k as String, (v as num).toInt())),
+        skillResponses: ((j['skill_responses'] as Map?) ?? const {}).map(
+            (k, v) => MapEntry(
+                k as String,
+                (v as List)
+                    .map((e) => ResponseSample.fromJson(
+                        Map<String, dynamic>.from(e as Map)))
+                    .toList())),
       );
 
   String encode() => jsonEncode(toLocalJson());

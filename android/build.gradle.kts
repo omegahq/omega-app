@@ -29,3 +29,14 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+// Release builds run lintVital for every module, including plugins. Its
+// bundled parser calls a Java 21 API and crashes on JDK 17 (seen in
+// image_picker_android). Skip those tasks; `flutter analyze` covers the app.
+subprojects {
+    tasks.configureEach {
+        if (name.startsWith("lintVital")) {
+            enabled = false
+        }
+    }
+}

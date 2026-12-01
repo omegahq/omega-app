@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:omega_app/core/audio/pulse_audio.dart';
+import 'package:omega_app/core/audio/pulse_audio_io.dart';
 
 void main() {
   test('streaming player is inert before it is started', () {

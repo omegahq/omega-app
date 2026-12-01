@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:omega_app/core/audio/pulse_audio.dart';
+import 'package:omega_app/core/audio/pulse_audio_io.dart';
 import 'package:omega_app/core/audio/sound.dart';
 import 'package:omega_app/core/state/app_settings.dart';
 import 'package:omega_app/core/state/prefs.dart';

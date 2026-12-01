@@ -257,26 +257,3 @@ Checks: `flutter analyze` and `flutter test`. `flutter gen-l10n` after any ARB
 change. Strings are added with `python3 tool/merge_arb.py strings.json`
 (`{ "key": ["English", "Arabic"] }`). See `AGENTS.md` for contributor and agent
 conventions.
-
-## Status and limits
-
-Implemented and covered by tests (unit and widget tests, 86 at the time of
-writing): onboarding and routing guards, profile and care persons, the five
-assessments, analysis and plan screens, exercises, progress, memory bank,
-schedule, the question bank editor, Google auth wiring, the voice session
-protocol and the Linux audio backend.
-
-Not verified: nothing has been run on a physical Android or iOS device or an
-iOS simulator, only on a Linux desktop. The Google OAuth flow, the voice
-session against a live Gemini key, the hosted Edge Functions and the Docker
-images have not been exercised end to end here. Linux voice audio quality is
-untested by ear.
-
-Known gaps:
-- Payment is simulated; wire a real provider at the payment screen's seam.
-- The five assessments use built-in content, not the question bank.
-- The training mode of each assessment is not implemented.
-- Voice persona is derived from age each time, not saved.
-- Per-person scores are loaded remotely for the account owner only.
-- Avatar videos are not bundled; still images are used.
-- Windows has no audio playback.

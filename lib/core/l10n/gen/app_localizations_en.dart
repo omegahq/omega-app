@@ -797,7 +797,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wsPriceLabel => 'One-time purchase';
 
   @override
-  String get wsPricePeriod => '/ lifetime';
+  String get wsPricePeriod => '/ month';
 
   @override
   String get wsPriceNote => 'Cancel anytime · No recurring fees';

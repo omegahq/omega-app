@@ -1583,7 +1583,7 @@ abstract class AppLocalizations {
   /// No description provided for @wsPricePeriod.
   ///
   /// In en, this message translates to:
-  /// **'/ lifetime'**
+  /// **'/ month'**
   String get wsPricePeriod;
 
   /// No description provided for @wsPriceNote.

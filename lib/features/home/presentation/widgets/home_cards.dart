@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/gen/app_localizations.dart';
@@ -153,6 +154,7 @@ class TodayHeroCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final t = context.tokens;
+    final dir = Directionality.of(context);
     final total = sessions.fold<int>(0, (a, s) => a + s.minutes);
     final rest = sessions.isEmpty;
 
@@ -221,12 +223,20 @@ class TodayHeroCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
                 ),
-                child: Icon(
-                  rest
-                      ? Icons.nightlight_round
-                      : isChild
-                          ? Icons.visibility_outlined
-                          : Icons.psychology_outlined,
+                child: rest
+                  ? Transform(
+                    alignment: Alignment.center,
+                    transform: Matrix4.rotationY(dir == "rtl" ? 0 : math.pi)..rotateZ(-math.pi/8.0),
+                    child: Icon(
+                      Icons.nightlight_round,
+                      color: Colors.white,
+                      size: 32,
+                    )
+                  )
+                : Icon(
+                  isChild
+                    ? Icons.visibility_outlined
+                    : Icons.psychology_outlined,
                   color: Colors.white,
                   size: 32,
                 ),

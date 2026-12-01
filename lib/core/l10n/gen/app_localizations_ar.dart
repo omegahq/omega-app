@@ -788,7 +788,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wsPriceLabel => 'دفعة واحدة';
 
   @override
-  String get wsPricePeriod => '/ مدى الحياة';
+  String get wsPricePeriod => '/ شهريًا';
 
   @override
   String get wsPriceNote => 'يمكنك الإلغاء في أي وقت · بدون رسوم متكررة';

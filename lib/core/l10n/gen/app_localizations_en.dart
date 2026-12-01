@@ -2208,4 +2208,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileCardHint => 'View and edit your profile';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navProgress => 'Progress';
+
+  @override
+  String get navSchedule => 'Schedule';
+
+  @override
+  String get navSettings => 'Settings';
 }

@@ -55,7 +55,8 @@ void main() {
   testWidgets('settings shows the profile card and app sections',
       (tester) async {
     await _boot(tester, _caregiverProfile);
-    expect(find.text('الإعدادات'), findsOneWidget);
+    // screen title + the bottom navigation label
+    expect(find.text('الإعدادات'), findsNWidgets(2));
     expect(find.text('Laila'), findsWidgets);
     expect(find.text('l@example.com'), findsWidgets);
     // profile rows and people moved to the profile screen
@@ -108,6 +109,6 @@ void main() {
     await _boot(tester, _caregiverProfile);
     await tester.tap(find.text('EN'));
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Settings'), findsNWidgets(2));
   });
 }

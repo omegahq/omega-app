@@ -809,5 +809,9 @@
   "aqImageNeedsBackend": "Uploading pictures needs a Supabase project.",
   "startAnyway": "Start Anyway",
   "profileTitle": "Profile",
-  "profileCardHint": "View and edit your profile"
+  "profileCardHint": "View and edit your profile",
+  "navHome": "Home",
+  "navProgress": "Progress",
+  "navSchedule": "Schedule",
+  "navSettings": "Settings"
 }

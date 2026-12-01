@@ -708,5 +708,9 @@
   "aqImageNeedsBackend": "رفع الصور يحتاج مشروع Supabase.",
   "startAnyway": "ابدأ على أي حال",
   "profileTitle": "الملف الشخصي",
-  "profileCardHint": "عرض وتعديل ملفك الشخصي"
+  "profileCardHint": "عرض وتعديل ملفك الشخصي",
+  "navHome": "الرئيسية",
+  "navProgress": "التقدم",
+  "navSchedule": "الجدول",
+  "navSettings": "الإعدادات"
 }

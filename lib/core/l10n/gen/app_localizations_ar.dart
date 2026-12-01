@@ -2168,4 +2168,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileCardHint => 'عرض وتعديل ملفك الشخصي';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navProgress => 'التقدم';
+
+  @override
+  String get navSchedule => 'الجدول';
+
+  @override
+  String get navSettings => 'الإعدادات';
 }

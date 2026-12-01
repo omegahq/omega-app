@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/ai_analysis/presentation/ai_analysis_screen.dart';
+import '../widgets/app_shell.dart';
 import '../../features/ai_analysis/presentation/assessment_complete_screen.dart';
 import '../../features/ai_analysis/presentation/cognitive_profile_screen.dart';
 import '../../features/ai_analysis/presentation/personalized_plan_screen.dart';
@@ -107,10 +108,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
-      GoRoute(
-          path: Routes.settings, builder: (_, __) => const SettingsScreen()),
       GoRoute(path: Routes.profile, builder: (_, __) => const ProfileScreen()),
-      GoRoute(path: Routes.home, builder: (_, __) => const HomeScreen()),
       GoRoute(
           path: Routes.exerciseInstructions,
           builder: (_, __) => const ExerciseInstructionsScreen()),
@@ -129,11 +127,23 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
           path: Routes.cognitiveProfile,
           builder: (_, __) => const CognitiveProfileScreen()),
-      GoRoute(
-          path: Routes.weeklySchedule,
-          builder: (_, __) => const WeeklyScheduleScreen()),
-      GoRoute(
-          path: Routes.progress, builder: (_, __) => const ProgressScreen()),
+      // The four tabs share the bottom navigation bar.
+      ShellRoute(
+        builder: (_, state, child) =>
+            AppShell(location: state.uri.path, child: child),
+        routes: [
+          GoRoute(path: Routes.home, builder: (_, __) => const HomeScreen()),
+          GoRoute(
+              path: Routes.progress,
+              builder: (_, __) => const ProgressScreen()),
+          GoRoute(
+              path: Routes.weeklySchedule,
+              builder: (_, __) => const WeeklyScheduleScreen()),
+          GoRoute(
+              path: Routes.settings,
+              builder: (_, __) => const SettingsScreen()),
+        ],
+      ),
       GoRoute(
           path: Routes.parentDashboard,
           builder: (_, __) => const ParentDashboardScreen()),

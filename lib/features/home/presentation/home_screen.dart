@@ -157,6 +157,15 @@ class HomeScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(22, 4, 22, 40),
               children: [
                 ..._content(context, ref, profile, mode, shownName),
+                if (profile.isAdmin) ...[
+                  const SizedBox(height: 14),
+                  _QuickButton(
+                    icon: Icons.quiz_outlined,
+                    title: l.aqSettingsLabel,
+                    sub: l.aqSettingsValue,
+                    onTap: () => context.push(Routes.adminQuestions),
+                  ),
+                ],
               ],
             ),
           ),

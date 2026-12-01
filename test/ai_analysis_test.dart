@@ -81,7 +81,8 @@ void main() {
     final reaction = ReactionSummary.from({
       'a': const [ResponseSample('x', 1500, true)]
     })!;
-    final payload = AiAnalysisRepository(_Ref(c)).buildPayload(_scores, reaction);
+    final payload =
+        c.read(aiAnalysisRepositoryProvider).buildPayload(_scores, reaction);
     final skills = payload['skills'] as Map;
     expect(skills['Reaction Speed'], reaction.score);
     expect(payload['reaction_metrics'],
@@ -158,11 +159,3 @@ void main() {
   });
 }
 
-class _Ref implements Ref {
-  _Ref(this.c);
-  final ProviderContainer c;
-  @override
-  T read<T>(ProviderListenable<T> p) => c.read(p);
-  @override
-  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
-}

@@ -24,7 +24,10 @@ Future<ProviderContainer> _boot(WidgetTester tester, String path) async {
   await tester.pumpAndSettle();
   final c = ProviderScope.containerOf(tester.element(find.byType(OmegaApp)));
   c.read(routerProvider).go(path);
-  await tester.pump(const Duration(milliseconds: 500));
+  // go_router 18 mounts the pushed page offstage for a frame; a second pump
+  // brings it onstage.
+  await tester.pump(const Duration(milliseconds: 100));
+  await tester.pump(const Duration(milliseconds: 400));
   return c;
 }
 

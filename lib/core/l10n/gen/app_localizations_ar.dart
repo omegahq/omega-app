@@ -890,4 +890,71 @@ class AppLocalizationsAr extends AppLocalizations {
   String planMin(String n) {
     return '$n دقيقة';
   }
+
+  @override
+  String get wsPremiumBadge => 'ميزة مميزة';
+
+  @override
+  String get wsPaywallTitle => 'افتح جدولك الأسبوعي';
+
+  @override
+  String get wsPaywallDesc =>
+      'احصل على خطة تدريب أسبوعية مخصصة بالكامل، يبنيها الذكاء الاصطناعي حسب حياتك.';
+
+  @override
+  String get wsPriceLabel => 'دفعة واحدة';
+
+  @override
+  String get wsPricePeriod => '/ مدى الحياة';
+
+  @override
+  String get wsPriceNote => 'يمكنك الإلغاء في أي وقت · بدون رسوم متكررة';
+
+  @override
+  String get wsSubscribe => 'اشترك الآن';
+
+  @override
+  String get wsSkip => 'تخطي الآن';
+
+  @override
+  String get wsFeature1 => 'خطة تدريب مخصصة لمدة 7 أيام';
+
+  @override
+  String get wsFeature2 => 'جدولة تتكيف مع روتينك اليومي';
+
+  @override
+  String get wsFeature3 => 'أيام راحة محسّنة تلقائيًا';
+
+  @override
+  String get wsFeature4 => 'متابعة التقدم خلال كل أسبوع';
+
+  @override
+  String get wsUnlockedBadge => 'مميز · مفتوح';
+
+  @override
+  String get wsHeaderTitle => 'هذا الأسبوع';
+
+  @override
+  String get wsHeaderSub => 'جدولك التدريبي المخصص.';
+
+  @override
+  String get wsSection => 'الخطة الأسبوعية';
+
+  @override
+  String get wsGoHome => 'الذهاب للرئيسية';
+
+  @override
+  String get wsToday => 'اليوم';
+
+  @override
+  String get wsRestDay => 'يوم راحة';
+
+  @override
+  String get wsSessionsLabel => 'الجلسات';
+
+  @override
+  String get wsMinutesLabel => 'الوقت الإجمالي';
+
+  @override
+  String get wsPaymentStub => 'شاشة الدفع غير متاحة في هذه النسخة بعد.';
 }

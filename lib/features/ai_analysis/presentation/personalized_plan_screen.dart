@@ -29,14 +29,13 @@ class PersonalizedPlanScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final p = ref.watch(profileProvider);
     final plan = buildPriorities(p.skillScores,
-        dailyMinutes: p.dailyMinutes, trainingDayCount: p.days.length);
+        dailyMinutes: p.activeDailyMinutes, trainingDayCount: p.activeDays.length);
     return FlowScaffold(
       back: () => context.go(Routes.cognitiveProfile),
       bottom: FlowButton(
         label: l.planNext,
         delayMs: 1150,
-        // weekly-schedule is not ported yet: go home until it is.
-        onPressed: () => context.go(Routes.home),
+        onPressed: () => context.push(Routes.weeklySchedule),
       ),
       child: ListView(
         padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),

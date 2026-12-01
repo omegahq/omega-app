@@ -7,6 +7,7 @@ import '../../features/ai_analysis/presentation/assessment_complete_screen.dart'
 import '../../features/ai_analysis/presentation/cognitive_profile_screen.dart';
 import '../../features/ai_analysis/presentation/personalized_plan_screen.dart';
 import '../../features/assessment/presentation/assessment_intro_screen.dart';
+import '../../features/schedule/presentation/weekly_schedule_screen.dart';
 import '../../features/assessment/presentation/attention_assessment_screen.dart';
 import '../../features/assessment/presentation/memory_assessment_screen.dart';
 import '../../features/assessment/presentation/problem_assessment_screen.dart';
@@ -99,6 +100,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
           path: Routes.cognitiveProfile,
           builder: (_, __) => const CognitiveProfileScreen()),
+      GoRoute(
+          path: Routes.weeklySchedule,
+          builder: (_, __) => const WeeklyScheduleScreen()),
       GoRoute(
           path: Routes.personalizedPlan,
           builder: (_, __) => const PersonalizedPlanScreen()),

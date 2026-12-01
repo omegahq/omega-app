@@ -95,6 +95,10 @@ class ProfileState {
     );
   }
 
+  /// Training days / daily minutes of whoever is being trained now.
+  List<String> get activeDays => currentPerson?.days ?? days;
+  int? get activeDailyMinutes => currentPerson?.dailyMinutes ?? dailyMinutes;
+
   bool get assessmentDone => skillKeys.every(skillScores.containsKey);
 
   ProfileState copyWith({

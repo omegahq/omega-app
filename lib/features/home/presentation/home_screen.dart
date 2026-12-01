@@ -234,7 +234,7 @@ class HomeScreen extends ConsumerWidget {
               icon: Icons.calendar_today_outlined,
               title: l.quickSchedule,
               sub: l.quickScheduleSub,
-              onTap: () => _stub(context),
+              onTap: () => context.push(Routes.weeklySchedule),
             ),
           ),
         ],

@@ -1783,6 +1783,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} min'**
   String planMin(String n);
+
+  /// No description provided for @wsPremiumBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium Feature'**
+  String get wsPremiumBadge;
+
+  /// No description provided for @wsPaywallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Your Weekly Schedule'**
+  String get wsPaywallTitle;
+
+  /// No description provided for @wsPaywallDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a fully personalized week-by-week training plan built by AI around your life.'**
+  String get wsPaywallDesc;
+
+  /// No description provided for @wsPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time purchase'**
+  String get wsPriceLabel;
+
+  /// No description provided for @wsPricePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'/ lifetime'**
+  String get wsPricePeriod;
+
+  /// No description provided for @wsPriceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel anytime · No recurring fees'**
+  String get wsPriceNote;
+
+  /// No description provided for @wsSubscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe Now'**
+  String get wsSubscribe;
+
+  /// No description provided for @wsSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get wsSkip;
+
+  /// No description provided for @wsFeature1.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalized 7-day training plan'**
+  String get wsFeature1;
+
+  /// No description provided for @wsFeature2.
+  ///
+  /// In en, this message translates to:
+  /// **'Adaptive scheduling around your routine'**
+  String get wsFeature2;
+
+  /// No description provided for @wsFeature3.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest days automatically optimized'**
+  String get wsFeature3;
+
+  /// No description provided for @wsFeature4.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress tracking across each week'**
+  String get wsFeature4;
+
+  /// No description provided for @wsUnlockedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium Unlocked'**
+  String get wsUnlockedBadge;
+
+  /// No description provided for @wsHeaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This Week'**
+  String get wsHeaderTitle;
+
+  /// No description provided for @wsHeaderSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personalized training schedule.'**
+  String get wsHeaderSub;
+
+  /// No description provided for @wsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Plan'**
+  String get wsSection;
+
+  /// No description provided for @wsGoHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Home'**
+  String get wsGoHome;
+
+  /// No description provided for @wsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get wsToday;
+
+  /// No description provided for @wsRestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest day'**
+  String get wsRestDay;
+
+  /// No description provided for @wsSessionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get wsSessionsLabel;
+
+  /// No description provided for @wsMinutesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Time'**
+  String get wsMinutesLabel;
+
+  /// No description provided for @wsPaymentStub.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment screen is not part of this build yet.'**
+  String get wsPaymentStub;
 }
 
 class _AppLocalizationsDelegate

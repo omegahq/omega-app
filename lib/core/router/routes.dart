@@ -16,6 +16,11 @@ class Routes {
   static const aiAnalysis = '/ai-analysis';
   static const cognitiveProfile = '/cognitive-profile';
   static const personalizedPlan = '/personalized-plan';
+  static const weeklySchedule = '/weekly-schedule';
+
+  /// Set to the payment screen's path once it exists (payment UI is a later
+  /// drop; the app has no payment logic).
+  static const String? payment = null;
 
   /// Reachable only when signed out.
   static const publicRoutes = {signup};

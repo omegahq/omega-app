@@ -899,4 +899,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String planMin(String n) {
     return '$n min';
   }
+
+  @override
+  String get wsPremiumBadge => 'Premium Feature';
+
+  @override
+  String get wsPaywallTitle => 'Unlock Your Weekly Schedule';
+
+  @override
+  String get wsPaywallDesc =>
+      'Get a fully personalized week-by-week training plan built by AI around your life.';
+
+  @override
+  String get wsPriceLabel => 'One-time purchase';
+
+  @override
+  String get wsPricePeriod => '/ lifetime';
+
+  @override
+  String get wsPriceNote => 'Cancel anytime · No recurring fees';
+
+  @override
+  String get wsSubscribe => 'Subscribe Now';
+
+  @override
+  String get wsSkip => 'Skip for now';
+
+  @override
+  String get wsFeature1 => 'Personalized 7-day training plan';
+
+  @override
+  String get wsFeature2 => 'Adaptive scheduling around your routine';
+
+  @override
+  String get wsFeature3 => 'Rest days automatically optimized';
+
+  @override
+  String get wsFeature4 => 'Progress tracking across each week';
+
+  @override
+  String get wsUnlockedBadge => 'Premium Unlocked';
+
+  @override
+  String get wsHeaderTitle => 'This Week';
+
+  @override
+  String get wsHeaderSub => 'Your personalized training schedule.';
+
+  @override
+  String get wsSection => 'Weekly Plan';
+
+  @override
+  String get wsGoHome => 'Go to Home';
+
+  @override
+  String get wsToday => 'Today';
+
+  @override
+  String get wsRestDay => 'Rest day';
+
+  @override
+  String get wsSessionsLabel => 'Sessions';
+
+  @override
+  String get wsMinutesLabel => 'Total Time';
+
+  @override
+  String get wsPaymentStub =>
+      'The payment screen is not part of this build yet.';
 }

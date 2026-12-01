@@ -360,5 +360,27 @@
         "type": "String"
       }
     }
-  }
+  },
+  "wsPremiumBadge": "Premium Feature",
+  "wsPaywallTitle": "Unlock Your Weekly Schedule",
+  "wsPaywallDesc": "Get a fully personalized week-by-week training plan built by AI around your life.",
+  "wsPriceLabel": "One-time purchase",
+  "wsPricePeriod": "/ lifetime",
+  "wsPriceNote": "Cancel anytime · No recurring fees",
+  "wsSubscribe": "Subscribe Now",
+  "wsSkip": "Skip for now",
+  "wsFeature1": "Personalized 7-day training plan",
+  "wsFeature2": "Adaptive scheduling around your routine",
+  "wsFeature3": "Rest days automatically optimized",
+  "wsFeature4": "Progress tracking across each week",
+  "wsUnlockedBadge": "Premium Unlocked",
+  "wsHeaderTitle": "This Week",
+  "wsHeaderSub": "Your personalized training schedule.",
+  "wsSection": "Weekly Plan",
+  "wsGoHome": "Go to Home",
+  "wsToday": "Today",
+  "wsRestDay": "Rest day",
+  "wsSessionsLabel": "Sessions",
+  "wsMinutesLabel": "Total Time",
+  "wsPaymentStub": "The payment screen is not part of this build yet."
 }

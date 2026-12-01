@@ -70,6 +70,8 @@ class ProfileState {
     this.skillResponses = const {},
     this.email = '',
     this.role = 'user',
+    this.avatarPath,
+    this.avatarLocalPath,
   });
 
   final AccountType? accountType;
@@ -85,9 +87,17 @@ class ProfileState {
   /// Supabase Auth owns the canonical email.
   final String email;
 
-  /// 'user' or 'admin' (profiles.role). Admins get extra functionality such
+  /// Storage path of the profile photo in the private `avatars` bucket
+  /// (`<uid>/avatar.jpg`), or null when the user has not set one.
+  final String? avatarPath;
+
+  /// Device path of a photo picked while offline; shown instead of
+  /// [avatarPath] and not persisted to the database.
+  final String? avatarLocalPath;
+
+  /// 'user' or 'admin' (users.role). Admins get extra functionality such
   /// as managing the question bank. Read-only in the app: users cannot
-  /// change their own role (enforced by the profiles RLS policy).
+  /// change their own role (enforced by the users RLS policy).
   final String role;
   bool get isAdmin => role == 'admin';
 
@@ -126,7 +136,10 @@ class ProfileState {
     Map<String, List<ResponseSample>>? skillResponses,
     String? email,
     String? role,
+    String? avatarPath,
+    String? avatarLocalPath,
     bool clearCurrentPerson = false,
+    bool clearAvatar = false,
   }) =>
       ProfileState(
         accountType: accountType ?? this.accountType,
@@ -142,6 +155,9 @@ class ProfileState {
         skillResponses: skillResponses ?? this.skillResponses,
         email: email ?? this.email,
         role: role ?? this.role,
+        avatarPath: clearAvatar ? null : avatarPath ?? this.avatarPath,
+        avatarLocalPath:
+            clearAvatar ? null : avatarLocalPath ?? this.avatarLocalPath,
       );
 
   Map<String, dynamic> toLocalJson() => {
@@ -155,6 +171,8 @@ class ProfileState {
         'onboarding_complete': onboardingComplete,
         'email': email,
         'role': role,
+        'avatar_path': avatarPath,
+        'avatar_local_path': avatarLocalPath,
         'skill_scores': skillScores,
         'skill_responses': skillResponses
             .map((k, v) => MapEntry(k, v.map((e) => e.toJson()).toList())),
@@ -177,6 +195,8 @@ class ProfileState {
         onboardingComplete: (j['onboarding_complete'] as bool?) ?? false,
         email: (j['email'] as String?) ?? '',
         role: (j['role'] as String?) ?? 'user',
+        avatarPath: j['avatar_path'] as String?,
+        avatarLocalPath: j['avatar_local_path'] as String?,
         skillScores: ((j['skill_scores'] as Map?) ?? const {})
             .map((k, v) => MapEntry(k as String, (v as num).toInt())),
         skillResponses: ((j['skill_responses'] as Map?) ?? const {}).map(

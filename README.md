@@ -49,7 +49,10 @@ docker/          Dockerfiles for the submodules; docker-compose.yml at root
 2. Apply the schema: `supabase link --project-ref <ref> && supabase db push`
    (or paste `supabase/migrations/20261201000000_init.sql` into the SQL editor).
    It creates the tables, owner-only RLS, a signup trigger that creates the
-   profile row, and the private `memory-photos` bucket with per-user folder policies.
+   user row, and the private `memory-photos` and `avatars` buckets with
+   per-user folder policies. Migration `20261201000005` renames `profiles` to
+   `users` and adds `email` + `avatar_path`; run `supabase db push` after
+   pulling the patches so it applies in order.
 3. Auth: for quick testing turn off "Confirm email" (Auth > Providers > Email);
    otherwise signup shows "check your email" and you log in afterwards.
 4. Edge Function (voice token):
@@ -61,9 +64,7 @@ docker/          Dockerfiles for the submodules; docker-compose.yml at root
    ```
    flutter pub get
    flutter gen-l10n
-   flutter run \
-     --dart-define=SUPABASE_URL=https://<ref>.supabase.co \
-     --dart-define=SUPABASE_ANON_KEY=<anon or publishable key>
+   flutter run --dart-define-from-file=supabase/.env.pub
    ```
    Without the two defines the app runs in **local mode**: auth is simulated and
    data lives only in SharedPreferences. Good for UI work, not for production.
@@ -158,14 +159,34 @@ Stubbed / not done (snackbar "not ported yet" or absent)
 - Logo sprout sway animation; hover/press animations are simplified.
 - Not verified on a device or emulator; not run against a real Supabase project.
 
+## Users, email and profile photos (migration 20261201000005)
+
+The account row lives in `public.users` (renamed from `profiles`). It carries
+`email`, mirrored from `auth.users.email` by the signup trigger and refreshed
+by the app on every profile write, plus `avatar_path`, the object key of the
+profile photo inside the private `avatars` bucket (`<uid>/avatar.jpg`).
+
+- Storage RLS: four policies on `storage.objects` for `bucket_id = 'avatars'`
+  keyed on `(storage.foldername(name))[1] = auth.uid()::text`, so a user can
+  only read and write their own folder. The bucket is private; the app shows
+  the photo through a 1 hour signed URL.
+- App side: `ProfileAvatar` (home header, settings header) renders the picked
+  local file immediately, then the uploaded object; tapping the settings
+  header opens the image picker and uploads.
+- Accounts created before the migration ran have no row (the trigger only
+  fires for new signups). The app heals it: `saveProfile` updates, and inserts
+  when no row comes back, so one profile write recreates it.
+
 ## User roles and the question bank (migration 20261201000001)
 
-`profiles.role` is `'user'` (default) or `'admin'`. Users cannot change their
-own role: the `profiles` update policy pins `role` to its stored value, so
-grants happen only through the SQL editor or the service role:
+`users.role` is `'user'` (default) or `'admin'`. Users cannot change their
+own role: the `users` update policy pins `role` to its stored value through
+`public.current_role()` (a security definer helper, added in 20261201000004
+to avoid a self-referential policy), so grants happen only through the SQL
+editor or the service role:
 
 ```sql
-update public.profiles set role = 'admin' where id = '<user uuid>';
+update public.users set role = 'admin' where id = '<user uuid>';
 ```
 
 Admins manage the shared `questions` table (RLS: everyone reads `active`

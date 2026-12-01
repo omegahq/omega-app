@@ -71,6 +71,7 @@
             pkgs.docker
             pkgs.docker-compose
             pkgs.pkg-config
+            pkgs.supabase-cli
             pkgs.sqlite-interactive
             agy-sandboxed
           ];

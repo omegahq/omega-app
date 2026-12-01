@@ -6,6 +6,7 @@ import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/omega_tokens.dart';
 import '../../../core/widgets/omega_scaffold.dart';
+import '../../../core/widgets/profile_avatar.dart';
 import '../../../core/widgets/top_bar.dart';
 import '../../profile/data/profile_controller.dart';
 import '../../profile/domain/models.dart';
@@ -54,31 +55,37 @@ class HomeScreen extends ConsumerWidget {
                         : null,
                     child: Row(
                       children: [
-                        Container(
-                          width: 46,
-                          height: 46,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            gradient: t.accentGradient,
-                            shape: BoxShape.circle,
-                            boxShadow: mode == ViewMode.self
-                                ? null
-                                : [
-                                    BoxShadow(
-                                      color: OmegaPalette.purple.withValues(alpha: 0.3),
-                                      blurRadius: 16,
-                                      offset: const Offset(0, 6),
-                                    ),
-                                  ],
-                          ),
-                          child: Text(
-                            shownName.characters.first.toUpperCase(),
-                            style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w700),
-                          ),
-                        ),
+                        // The owner's photo when set; otherwise the initial on
+                        // the mode's accent gradient.
+                        profile.avatarPath == null &&
+                                profile.avatarLocalPath == null
+                            ? Container(
+                                width: 46,
+                                height: 46,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  gradient: t.accentGradient,
+                                  shape: BoxShape.circle,
+                                  boxShadow: mode == ViewMode.self
+                                      ? null
+                                      : [
+                                          BoxShadow(
+                                            color: OmegaPalette.purple
+                                                .withValues(alpha: 0.3),
+                                            blurRadius: 16,
+                                            offset: const Offset(0, 6),
+                                          ),
+                                        ],
+                                ),
+                                child: Text(
+                                  shownName.characters.first.toUpperCase(),
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w700),
+                                ),
+                              )
+                            : ProfileAvatar(profile: profile, size: 46),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Column(

@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +10,7 @@ import '../../../core/router/routes.dart';
 import '../../../core/state/app_settings.dart';
 import '../../../core/state/locale_controller.dart';
 import '../../../core/theme/omega_tokens.dart';
+import '../../../core/widgets/profile_avatar.dart';
 import '../../profile/data/profile_controller.dart';
 import '../../profile/domain/models.dart';
 
@@ -474,12 +478,23 @@ class _EditDialog extends StatelessWidget {
   }
 }
 
-class _AdminHeader extends StatelessWidget {
+class _AdminHeader extends ConsumerWidget {
   const _AdminHeader({required this.profile});
   final ProfileState profile;
 
+  /// Settings header photo: tap to pick and upload a new profile picture.
+  Future<void> _pickPhoto(BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final picked = await ImagePicker()
+        .pickImage(source: ImageSource.gallery, maxWidth: 1024);
+    if (picked == null) return;
+    await ref.read(profileProvider.notifier).setAvatar(File(picked.path));
+    messenger.showSnackBar(SnackBar(content: Text(l.stPhotoSaved)));
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     final l = AppLocalizations.of(context);
     return Container(
@@ -491,27 +506,30 @@ class _AdminHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 62,
-            height: 62,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: t.brandGradient,
-              boxShadow: [
-                BoxShadow(
-                    color: OmegaPalette.primary.withValues(alpha: 0.3),
-                    blurRadius: 20,
-                    offset: const Offset(0, 8)),
-              ],
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              (profile.userName.isEmpty ? 'U' : profile.userName[0])
-                  .toUpperCase(),
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 26,
-                  fontWeight: FontWeight.w800),
+          Semantics(
+            button: true,
+            label: l.stChangePhoto,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(999),
+              onTap: () => _pickPhoto(context, ref),
+              child: Stack(clipBehavior: Clip.none, children: [
+                ProfileAvatar(profile: profile, size: 62),
+                Positioned(
+                  right: -2,
+                  bottom: -2,
+                  child: Container(
+                    width: 24,
+                    height: 24,
+                    decoration: BoxDecoration(
+                      color: OmegaPalette.primary,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white, width: 2),
+                    ),
+                    child: const Icon(Icons.photo_camera,
+                        size: 12, color: Colors.white),
+                  ),
+                ),
+              ]),
             ),
           ),
           const SizedBox(width: 14),

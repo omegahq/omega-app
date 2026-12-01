@@ -763,5 +763,7 @@
   "mpThinking": "Thinking...",
   "mpNextImage": "Next picture",
   "mpMicDenied": "Microphone permission is needed for the voice session.",
-  "mpConnectionClosed": "The session ended."
+  "mpConnectionClosed": "The session ended.",
+  "stChangePhoto": "Change profile photo",
+  "stPhotoSaved": "Profile photo updated"
 }

@@ -2048,4 +2048,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mpConnectionClosed => 'الجلسة خلصت.';
+
+  @override
+  String get stChangePhoto => 'تغيير صورة الملف الشخصي';
+
+  @override
+  String get stPhotoSaved => 'تم تحديث صورة الملف الشخصي';
 }

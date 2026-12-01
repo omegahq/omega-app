@@ -4057,6 +4057,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The session ended.'**
   String get mpConnectionClosed;
+
+  /// No description provided for @stChangePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change profile photo'**
+  String get stChangePhoto;
+
+  /// No description provided for @stPhotoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo updated'**
+  String get stPhotoSaved;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,7 +13,6 @@ import '../../../core/widgets/top_bar.dart';
 import '../../profile/data/profile_controller.dart';
 import '../../profile/domain/models.dart';
 
-/// Port of account-type.html (step 1 of 3).
 class AccountTypeScreen extends ConsumerStatefulWidget {
   const AccountTypeScreen({super.key});
 
@@ -34,10 +34,14 @@ class _AccountTypeScreenState extends ConsumerState<AccountTypeScreen> {
       context.go(sel == AccountType.myself
           ? Routes.profileSetup
           : Routes.careProfileSetup);
-    } catch (_) {
+    } catch (e) {
+      // Profile sync failures no longer block onboarding; in debug the real
+      // message is shown so a backend problem stays visible.
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context).genericError)),
+          SnackBar(
+              content: Text(
+                  kDebugMode ? '$e' : AppLocalizations.of(context).genericError)),
         );
       }
     } finally {

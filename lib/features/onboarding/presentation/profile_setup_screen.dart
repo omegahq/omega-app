@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -37,10 +38,14 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
             minutes: _minutes!,
           );
       if (mounted) context.go(Routes.home);
-    } catch (_) {
+    } catch (e) {
+      // Profile sync failures no longer block onboarding; in debug the real
+      // message is shown so a backend problem stays visible.
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context).genericError)),
+          SnackBar(
+              content: Text(
+                  kDebugMode ? '$e' : AppLocalizations.of(context).genericError)),
         );
       }
     } finally {

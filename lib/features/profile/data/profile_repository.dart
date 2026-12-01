@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -23,7 +25,7 @@ class ProfileRepository {
     final uid = _uid;
     if (c == null || uid == null) return null;
 
-    final p = await c.from('profiles').select().eq('id', uid).maybeSingle();
+    final p = await c.from('users').select().eq('id', uid).maybeSingle();
     if (p == null) return null;
     final persons = await c.from('care_persons').select().eq('owner_id', uid);
     final results = await c
@@ -53,6 +55,8 @@ class ProfileRepository {
               ? AccountType.myself
               : null,
       userName: (p['full_name'] as String?) ?? '',
+      email: (p['email'] as String?) ?? c.auth.currentUser?.email ?? '',
+      avatarPath: p['avatar_path'] as String?,
       age: (p['age'] as num?)?.toInt(),
       days: ((p['training_days'] as List?) ?? const []).cast<String>(),
       dailyMinutes: (p['daily_minutes'] as num?)?.toInt(),
@@ -64,19 +68,70 @@ class ProfileRepository {
     );
   }
 
+  /// Last profile sync error (debug-visible), so a failed write is not silent.
+  String? lastSaveError;
+
+  /// Writes the profile row. Local state is the source of truth for the UI, so
+  /// a remote hiccup must not break onboarding: failures are logged and the
+  /// local commit stands. Update-then-insert rather than upsert, so the
+  /// statement PostgREST runs matches the row that exists.
   Future<void> saveProfile(ProfileState s) async {
     final c = _client;
     final uid = _uid;
     if (c == null || uid == null) return;
-    await c.from('profiles').upsert({
-      'id': uid,
+    final row = {
       'full_name': s.userName,
+      'email': s.email.isNotEmpty ? s.email : _client?.auth.currentUser?.email,
       'account_type': s.accountType?.name,
       'age': s.age,
       'training_days': s.days,
       'daily_minutes': s.dailyMinutes,
       'onboarding_complete': s.onboardingComplete,
-    });
+      'avatar_path': s.avatarPath,
+    };
+    try {
+      final updated =
+          await c.from('users').update(row).eq('id', uid).select('id');
+      if ((updated as List).isEmpty) {
+        await c.from('users').insert({'id': uid, ...row});
+      }
+      lastSaveError = null;
+    } catch (e) {
+      debugPrint('users save failed: $e');
+      lastSaveError = '$e';
+    }
+  }
+
+  /// Uploads the profile photo to the private `avatars` bucket under
+  /// `<uid>/avatar.jpg` (RLS: each user writes only their own folder) and
+  /// returns the storage path, or null when not configured / on failure.
+  Future<String?> uploadAvatar(File file) async {
+    final c = _client;
+    final uid = _uid;
+    if (c == null || uid == null) return null;
+    final path = '$uid/avatar.jpg';
+    try {
+      await c.storage.from(Env.avatarBucket).upload(
+            path,
+            file,
+            fileOptions: const FileOptions(upsert: true),
+          );
+      return path;
+    } catch (e) {
+      debugPrint('avatar upload failed: $e');
+      return null;
+    }
+  }
+
+  /// Short-lived URL for the private avatar object.
+  Future<String?> signedAvatarUrl(String path) async {
+    final c = _client;
+    if (c == null) return null;
+    try {
+      return await c.storage.from(Env.avatarBucket).createSignedUrl(path, 3600);
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<CarePerson> addCarePerson(CarePerson p, {File? photo}) async {

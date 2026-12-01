@@ -77,6 +77,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
           password: _password.text,
         );
         await ref.read(profileProvider.notifier).setName(_name.text.trim());
+        await ref
+            .read(profileProvider.notifier)
+            .setEmail(_email.text.trim());
         if (out == SignUpOutcome.needsEmailConfirmation) {
           if (mounted) {
             _snack(l.checkEmailConfirm);
@@ -89,6 +92,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       } else {
         await repo.signIn(email: _email.text.trim(), password: _password.text);
         ref.read(authProvider.notifier).refresh();
+        await ref
+            .read(profileProvider.notifier)
+            .setEmail(_email.text.trim());
         await ref.read(profileProvider.notifier).syncFromRemote();
         if (!mounted) return;
         // Guard decides: onboarding incomplete -> account type, else home.

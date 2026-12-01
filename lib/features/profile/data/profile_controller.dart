@@ -47,6 +47,11 @@ class ProfileController extends Notifier<ProfileState> {
     _commit(state.copyWith(userName: name));
   }
 
+  /// Keeps the account email in state (and therefore on the users row).
+  Future<void> setEmail(String email) async {
+    _commit(state.copyWith(email: email));
+  }
+
   /// profile-settings.html admin rows. Email is local-only (Supabase Auth
   /// owns the canonical email); name/age also persist to `profiles`.
   Future<void> updateAdmin({String? name, String? email, int? age}) async {
@@ -79,6 +84,18 @@ class ProfileController extends Notifier<ProfileState> {
       clearCurrentPerson: wasCurrent && persons.isEmpty,
     ));
     await _repo.deleteCarePerson(id);
+  }
+
+  /// Profile photo: uploads to the avatars bucket when Supabase is
+  /// configured, and always keeps the picked file's device path so the photo
+  /// shows immediately (and offline).
+  Future<void> setAvatar(File file) async {
+    final path = await _repo.uploadAvatar(file);
+    _commit(state.copyWith(
+      avatarPath: path,
+      avatarLocalPath: file.path,
+    ));
+    if (path != null) await _repo.saveProfile(state);
   }
 
   Future<void> setAccountType(AccountType t) async {

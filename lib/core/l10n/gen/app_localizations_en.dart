@@ -2086,4 +2086,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mpConnectionClosed => 'The session ended.';
+
+  @override
+  String get stChangePhoto => 'Change profile photo';
+
+  @override
+  String get stPhotoSaved => 'Profile photo updated';
 }

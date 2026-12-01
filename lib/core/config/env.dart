@@ -24,6 +24,10 @@ class Env {
   /// Storage bucket for memory photos (created by the SQL migration).
   static const memoryBucket = 'memory-photos';
 
+  /// Storage bucket for profile photos (created by
+  /// 20261201000005_users_and_avatars.sql).
+  static const avatarBucket = 'avatars';
+
   /// Name of the Edge Function that mints Gemini Live ephemeral tokens.
   static const geminiTokenFunction = 'gemini-token';
 

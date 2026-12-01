@@ -669,5 +669,7 @@
   "mpThinking": "بيفكر...",
   "mpNextImage": "الصورة التالية",
   "mpMicDenied": "محتاجين إذن المايك لجلسة الصوت.",
-  "mpConnectionClosed": "الجلسة خلصت."
+  "mpConnectionClosed": "الجلسة خلصت.",
+  "stChangePhoto": "تغيير صورة الملف الشخصي",
+  "stPhotoSaved": "تم تحديث صورة الملف الشخصي"
 }

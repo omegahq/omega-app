@@ -21,13 +21,26 @@ import 'package:flutter/foundation.dart' show debugPrint;
 /// blocking write never touches the UI thread and short effects play in
 /// order instead of cutting each other off.
 class PulsePlayer {
-  PulsePlayer({this.sampleRate = 24000}) {
+  PulsePlayer({this.sampleRate = 24000, this.streaming = false}) {
     _rx.listen(_onMessage);
   }
 
   /// The rate the stream is opened at. Effects are synthesized at 24000, so a
   /// stream is ready before the first tap.
   final int sampleRate;
+
+  /// Streaming mode is for continuous speech (the voice session): chunks are
+  /// never dropped, the worker does not drain after each one, and [flush]
+  /// discards audio already written so an interruption cuts the voice off.
+  /// The default mode is for short effects.
+  final bool streaming;
+
+  /// Streaming only: chunks waiting to be handed to the isolate, and how many
+  /// the isolate has not finished writing. Capping the second keeps a flush
+  /// close behind the audio the listener is hearing.
+  final List<Uint8List> _pending = [];
+  int _inFlight = 0;
+  int _pendingRate = 24000;
 
   final ReceivePort _rx = ReceivePort();
   Isolate? _isolate;
@@ -54,7 +67,12 @@ class PulsePlayer {
       case 'ready':
         _ready?.complete(true);
       case 'done':
-        if (_queued > 0) _queued--;
+        if (streaming) {
+          if (_inFlight > 0) _inFlight--;
+          _pump();
+        } else if (_queued > 0) {
+          _queued--;
+        }
       case 'failed':
         lastError = message.length > 1 ? '${message[1]}' : 'unknown error';
         _broken = true;
@@ -74,7 +92,7 @@ class PulsePlayer {
     _ready = completer;
     try {
       _isolate ??=
-          await Isolate.spawn(_pulseWorker, [_rx.sendPort, sampleRate]);
+          await Isolate.spawn(_pulseWorker, [_rx.sendPort, sampleRate, streaming]);
     } catch (e) {
       lastError = '$e';
       _broken = true;
@@ -90,7 +108,7 @@ class PulsePlayer {
       },
     );
     _ready = null;
-    if (!ok) debugPrint('Omega sound effects disabled: ${lastError ?? 'no audio'}');
+    if (!ok) debugPrint('Omega ${streaming ? 'voice audio' : 'sound effects'} disabled: ${lastError ?? 'no audio'}');
     return ok;
   }
 
@@ -99,9 +117,33 @@ class PulsePlayer {
   void play(Uint8List pcm16, int sampleRate) {
     final tx = _tx;
     if (tx == null || _broken || pcm16.isEmpty) return;
+    if (streaming) {
+      _pendingRate = sampleRate;
+      _pending.add(pcm16);
+      _pump();
+      return;
+    }
     if (_queued >= 3) return;
     _queued++;
     tx.send([sampleRate, TransferableTypedData.fromList([pcm16])]);
+  }
+
+  void _pump() {
+    final tx = _tx;
+    if (tx == null || _broken) return;
+    while (_inFlight < 2 && _pending.isNotEmpty) {
+      _inFlight++;
+      tx.send([
+        _pendingRate,
+        TransferableTypedData.fromList([_pending.removeAt(0)]),
+      ]);
+    }
+  }
+
+  /// Drops queued audio and whatever the sound server has not played yet.
+  void flush() {
+    _pending.clear();
+    _tx?.send('flush');
   }
 
   Future<void> dispose() async {
@@ -169,6 +211,7 @@ void _pulseWorker(Object? args) {
   final list = args as List;
   final toMain = list[0] as SendPort;
   final initialRate = list[1] as int;
+  final streaming = list.length > 2 && list[2] == true;
   final rx = ReceivePort();
   toMain.send(rx.sendPort);
 
@@ -185,7 +228,7 @@ void _pulseWorker(Object? args) {
 
   // Open the stream now, not on the first sound, so a machine with no sound
   // server says so once instead of swallowing every effect.
-  stream = lib.openStream(initialRate, 1);
+  stream = lib.openStream(initialRate, 1, streaming: streaming);
   if (stream == null) {
     toMain.send(['failed', lib.lastError ?? 'cannot open a playback stream']);
     rx.close();
@@ -206,6 +249,10 @@ void _pulseWorker(Object? args) {
       rx.close();
       return;
     }
+    if (message == 'flush') {
+      if (stream != null && !failed) lib.flush(stream!);
+      return;
+    }
     if (message is! List || message.length < 2) return;
     final sampleRate = message[0] as int;
     final data = (message[1] as TransferableTypedData).materialize().asUint8List();
@@ -213,7 +260,7 @@ void _pulseWorker(Object? args) {
 
     if (streamRate != sampleRate) {
       lib.free(stream!);
-      stream = lib.openStream(sampleRate, 1);
+      stream = lib.openStream(sampleRate, 1, streaming: streaming);
       streamRate = sampleRate;
       if (stream == null) {
         fail(lib.lastError ?? 'cannot open a playback stream');
@@ -226,7 +273,7 @@ void _pulseWorker(Object? args) {
     }
     // Wait for the tone to finish before taking the next one, so effects
     // queue in order instead of overlapping.
-    lib.drain(stream!);
+    if (!streaming) lib.drain(stream!);
     toMain.send(['done']);
   });
 }
@@ -262,16 +309,19 @@ class PulseLib {
       _lib.lookupFunction<_WriteNative, _WriteDart>('pa_simple_write');
   late final _drain =
       _lib.lookupFunction<_DrainNative, _DrainDart>('pa_simple_drain');
+  late final _flush =
+      _lib.lookupFunction<_DrainNative, _DrainDart>('pa_simple_flush');
   late final _free = _lib.lookupFunction<_FreeNative, _FreeDart>('pa_simple_free');
 
   /// pa_simple_new(server, name, dir, dev, streamName, &spec, map, attr, &error)
-  ffi.Pointer<ffi.Void>? openStream(int rate, int channels) {
+  ffi.Pointer<ffi.Void>? openStream(int rate, int channels,
+      {bool streaming = false}) {
     final name = 'Omega'.toNativeUtf8().cast<ffi.Char>();
-    final streamName = 'Omega sound effects'.toNativeUtf8().cast<ffi.Char>();
+    final streamName = (streaming ? 'Omega voice' : 'Omega sound effects').toNativeUtf8().cast<ffi.Char>();
     final spec = malloc.allocate<ffi.Uint8>(12);
     spec.asTypedList(12).setAll(0, pulseSampleSpec(rate, channels));
     final attr = malloc.allocate<ffi.Uint8>(20);
-    attr.asTypedList(20).setAll(0, pulseBufferAttr(rate: rate));
+    attr.asTypedList(20).setAll(0, pulseBufferAttr(rate: rate, tlengthMs: streaming ? 200 : 100));
     final error = malloc.allocate<ffi.Int32>(1);
     try {
       final handle = _new(
@@ -319,6 +369,15 @@ class PulseLib {
     final error = malloc.allocate<ffi.Int32>(1);
     try {
       _drain(stream, error);
+    } finally {
+      malloc.free(error);
+    }
+  }
+
+  void flush(ffi.Pointer<ffi.Void> stream) {
+    final error = malloc.allocate<ffi.Int32>(1);
+    try {
+      _flush(stream, error);
     } finally {
       malloc.free(error);
     }

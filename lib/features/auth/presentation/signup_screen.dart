@@ -109,6 +109,42 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     }
   }
 
+  Future<void> _google() async {
+    final l = AppLocalizations.of(context);
+    final repo = ref.read(authRepositoryProvider);
+    if (repo.isLocalMode) {
+      _snack(l.googleNeedsSupabase);
+      return;
+    }
+    setState(() => _loading = true);
+    try {
+      _googlePending = true;
+      final established = await repo.signInWithGoogle();
+      if (established) await _afterOAuth();
+      // Otherwise the session arrives via the auth listener in build().
+    } on AuthException catch (e) {
+      _googlePending = false;
+      if (mounted) _snack(e.message);
+    } catch (_) {
+      _googlePending = false;
+      if (mounted) _snack(l.genericError);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  bool _handedOff = false;
+  bool _googlePending = false;
+
+  Future<void> _afterOAuth() async {
+    if (_handedOff) return;
+    _handedOff = true;
+    ref.read(authProvider.notifier).refresh();
+    await ref.read(profileProvider.notifier).syncFromRemote();
+    // The router guard sends a new user to onboarding and a returning one home.
+    if (mounted) context.go(Routes.home);
+  }
+
   Future<void> _forgot() async {
     final l = AppLocalizations.of(context);
     if (!_emailRe.hasMatch(_email.text.trim())) {
@@ -127,11 +163,18 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final t = context.tokens;
+    // Web and mobile Google sign-in return through a deep link: the session
+    // lands after this screen launched the browser.
+    ref.listen<bool>(authProvider, (prev, next) {
+      if (next && prev != true && _googlePending) _afterOAuth();
+    });
 
     return OmegaScaffold(
       body: Column(
         children: [
-          OmegaTopBar(onBack: () => context.canPop() ? context.pop() : null),
+          // No back arrow: the prototype's onboarding welcome screen was folded
+          // into this screen, so there is nothing to go back to.
+          const OmegaTopBar(showBack: false),
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(22, 20, 22, 40),
@@ -251,24 +294,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     ],
                   ),
                   const SizedBox(height: 20),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _SocialButton(
-                          label: 'Google',
-                          icon: Icons.g_mobiledata,
-                          onTap: () => _snack(l.socialStub),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _SocialButton(
-                          label: 'Apple',
-                          icon: Icons.apple,
-                          onTap: () => _snack(l.socialStub),
-                        ),
-                      ),
-                    ],
+                  _SocialButton(
+                    label: l.continueWithGoogle,
+                    icon: Icons.g_mobiledata,
+                    onTap: _loading ? () {} : _google,
                   ),
                   const SizedBox(height: 20),
                   Row(
@@ -441,9 +470,15 @@ class _SocialButton extends StatelessWidget {
             children: [
               Icon(icon, size: 22, color: OmegaPalette.navy),
               const SizedBox(width: 6),
-              Text(label,
-                  style: const TextStyle(
-                      fontSize: 13.5, fontWeight: FontWeight.w600, color: OmegaPalette.navy)),
+              Flexible(
+                child: Text(label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w600,
+                        color: OmegaPalette.navy)),
+              ),
             ],
           ),
         ),

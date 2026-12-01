@@ -2060,4 +2060,62 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stLabelSoundValue => 'أصوات للتقييمات والألعاب';
+
+  @override
+  String get aqFilterAll => 'الكل';
+
+  @override
+  String get aqNeedsReview => 'يحتاج مراجعة';
+
+  @override
+  String get aqRepaired => 'تم إصلاحه';
+
+  @override
+  String get aqKind => 'النوع';
+
+  @override
+  String get aqAge => 'الفئة العمرية';
+
+  @override
+  String get aqDifficulty => 'الصعوبة';
+
+  @override
+  String get aqPoints => 'النقاط';
+
+  @override
+  String get aqExposure => 'العرض (ث)';
+
+  @override
+  String get aqTimeLimit => 'الوقت (ث)';
+
+  @override
+  String get aqHint => 'تلميح';
+
+  @override
+  String get aqHintAr => 'تلميح (عربي)';
+
+  @override
+  String get aqExplanation => 'الشرح';
+
+  @override
+  String get aqExplanationAr => 'الشرح (عربي)';
+
+  @override
+  String get aqStory => 'القصة';
+
+  @override
+  String get aqStoryAr => 'القصة (عربي)';
+
+  @override
+  String get aqImageUrl => 'رابط الصورة';
+
+  @override
+  String get aqImageId => 'معرّف الصورة';
+
+  @override
+  String get continueWithGoogle => 'المتابعة باستخدام Google';
+
+  @override
+  String get googleNeedsSupabase =>
+      'تسجيل الدخول عبر Google يحتاج مشروع Supabase. شغّل التطبيق مع SUPABASE_URL و SUPABASE_ANON_KEY.';
 }

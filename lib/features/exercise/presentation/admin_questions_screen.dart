@@ -8,12 +8,16 @@ import '../../../core/widgets/top_bar.dart';
 import '../../ai_analysis/presentation/widgets/flow_bits.dart';
 import '../../profile/data/profile_controller.dart';
 import '../data/admin_questions_controller.dart';
-import '../domain/reasoning_question.dart';
+import '../domain/bank_question.dart';
 
-/// Admin-only question bank editor (kind reasoning-logic). Rows are written
+/// Admin-only question bank editor (every kind in the bank). Rows are written
 /// to the `questions` table; RLS allows writes only for is_admin(). The app
 /// reads active rows and falls back to the built-in pool, so an edit lands in
 /// the next game session.
+/// Short label for a bank kind ('assessment-memory' -> 'memory').
+String kindLabel(String k) =>
+    k.startsWith('assessment-') ? k.substring(11) : k;
+
 class AdminQuestionsScreen extends ConsumerWidget {
   const AdminQuestionsScreen({super.key});
 
@@ -59,7 +63,7 @@ class AdminQuestionsScreen extends ConsumerWidget {
   }
 
   Widget _list(BuildContext context, WidgetRef ref, AppLocalizations l,
-      List<ReasoningQuestion> rows) {
+      List<BankQuestion> rows) {
     final active = rows.where((r) => r.active).length;
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
@@ -85,7 +89,9 @@ class AdminQuestionsScreen extends ConsumerWidget {
           delayMs: 60,
           onPressed: () => _edit(context, ref, null),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
+        _kindChips(context, ref, l),
+        const SizedBox(height: 12),
         if (rows.isEmpty)
           FadeUp(
             delayMs: 100,
@@ -114,8 +120,28 @@ class AdminQuestionsScreen extends ConsumerWidget {
     );
   }
 
+  Widget _kindChips(BuildContext context, WidgetRef ref, AppLocalizations l) {
+    final sel = ref.watch(adminKindFilterProvider);
+    Widget chip(String? kind, String label) => Padding(
+          padding: const EdgeInsets.only(right: 6),
+          child: ChoiceChip(
+            label: Text(label),
+            selected: sel == kind,
+            onSelected: (_) =>
+                ref.read(adminKindFilterProvider.notifier).set(kind),
+          ),
+        );
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(children: [
+        chip(null, l.aqFilterAll),
+        for (final k in bankKinds) chip(k, kindLabel(k)),
+      ]),
+    );
+  }
+
   Widget _rowCard(BuildContext context, WidgetRef ref, AppLocalizations l,
-      ReasoningQuestion q) {
+      BankQuestion q) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
@@ -153,6 +179,13 @@ class AdminQuestionsScreen extends ConsumerWidget {
           ),
         ]),
         const SizedBox(height: 6),
+        Wrap(spacing: 6, runSpacing: 4, children: [
+          _pill(context, kindLabel(q.kind), OmegaPalette.primary),
+          if (q.needsReview)
+            _pill(context, l.aqNeedsReview, OmegaPalette.error),
+          if (q.repaired) _pill(context, l.aqRepaired, OmegaPalette.slate),
+        ]),
+        const SizedBox(height: 6),
         Text(
           q.options.asMap().entries
               .map((e) =>
@@ -188,8 +221,19 @@ class AdminQuestionsScreen extends ConsumerWidget {
     );
   }
 
+  Widget _pill(BuildContext context, String text, Color color) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.12),
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Text(text,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: color, fontWeight: FontWeight.w800)),
+      );
+
   Future<void> _confirmDelete(BuildContext context, WidgetRef ref,
-      AppLocalizations l, ReasoningQuestion q) async {
+      AppLocalizations l, BankQuestion q) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -211,7 +255,7 @@ class AdminQuestionsScreen extends ConsumerWidget {
   }
 
   Future<void> _edit(
-      BuildContext context, WidgetRef ref, ReasoningQuestion? existing) async {
+      BuildContext context, WidgetRef ref, BankQuestion? existing) async {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -225,7 +269,7 @@ class AdminQuestionsScreen extends ConsumerWidget {
 
 class _QuestionEditor extends ConsumerStatefulWidget {
   const _QuestionEditor({this.existing});
-  final ReasoningQuestion? existing;
+  final BankQuestion? existing;
 
   @override
   ConsumerState<_QuestionEditor> createState() => _QuestionEditorState();
@@ -244,6 +288,27 @@ class _QuestionEditorState extends ConsumerState<_QuestionEditor> {
       TextEditingController(text: o),
   ];
   late int _answer = widget.existing?.answer ?? 0;
+  late String _kind = widget.existing?.kind ??
+      ref.read(adminKindFilterProvider) ??
+      'reasoning-logic';
+  late String _age = widget.existing?.ageGroup ?? '';
+  late String _diff = widget.existing?.difficulty ?? '';
+  late final _more = <String, TextEditingController>{
+    for (final e in {
+      'hint': widget.existing?.hint,
+      'hintAr': widget.existing?.hintAr,
+      'explanation': widget.existing?.explanation,
+      'explanationAr': widget.existing?.explanationAr,
+      'story': widget.existing?.story,
+      'storyAr': widget.existing?.storyAr,
+      'imageUrl': widget.existing?.imageUrl,
+      'imageId': widget.existing?.imageId,
+      'points': widget.existing?.points?.toString(),
+      'exposure': widget.existing?.exposureSeconds?.toString(),
+      'timeLimit': widget.existing?.timeLimitSeconds?.toString(),
+    }.entries)
+      e.key: TextEditingController(text: e.value ?? ''),
+  };
   String? _error;
   bool _saving = false;
 
@@ -257,12 +322,15 @@ class _QuestionEditorState extends ConsumerState<_QuestionEditor> {
     for (final c in _optionsAr) {
       c.dispose();
     }
+    for (final c in _more.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
   Future<void> _save() async {
     final l = AppLocalizations.of(context);
-    final q = ReasoningQuestion(
+    final q = BankQuestion(
       id: widget.existing?.id,
       active: widget.existing?.active ?? true,
       text: _text.text,
@@ -270,6 +338,24 @@ class _QuestionEditorState extends ConsumerState<_QuestionEditor> {
       options: [for (final c in _options) c.text],
       optionsAr: [for (final c in _optionsAr) c.text],
       answer: _answer,
+      kind: _kind,
+      ageGroup: _age,
+      difficulty: _diff,
+      hint: _more['hint']!.text,
+      hintAr: _more['hintAr']!.text,
+      explanation: _more['explanation']!.text,
+      explanationAr: _more['explanationAr']!.text,
+      story: _more['story']!.text,
+      storyAr: _more['storyAr']!.text,
+      imageUrl: _more['imageUrl']!.text.trim(),
+      imageId: _more['imageId']!.text.trim(),
+      points: int.tryParse(_more['points']!.text.trim()),
+      exposureSeconds: int.tryParse(_more['exposure']!.text.trim()),
+      timeLimitSeconds: int.tryParse(_more['timeLimit']!.text.trim()),
+      bankId: widget.existing?.bankId,
+      repaired: widget.existing?.repaired ?? false,
+      needsReview: widget.existing?.needsReview ?? false,
+      extra: widget.existing?.extra ?? const {},
     );
     final problem = q.validate();
     if (problem != null) {
@@ -305,6 +391,17 @@ class _QuestionEditorState extends ConsumerState<_QuestionEditor> {
                       .titleLarge
                       ?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 12),
+              _label(l.aqKind),
+              DropdownButton<String>(
+                isExpanded: true,
+                value: bankKinds.contains(_kind) ? _kind : null,
+                items: [
+                  for (final k in bankKinds)
+                    DropdownMenuItem(value: k, child: Text(k)),
+                ],
+                onChanged: (v) => setState(() => _kind = v ?? _kind),
+              ),
+              const SizedBox(height: 10),
               _label(l.aqFieldQuestion),
               TextField(
                   controller: _text,
@@ -354,6 +451,29 @@ class _QuestionEditorState extends ConsumerState<_QuestionEditor> {
                       .textTheme
                       .labelSmall
                       ?.copyWith(color: OmegaPalette.slate)),
+              const SizedBox(height: 10),
+              Row(children: [
+                Expanded(child: _pick(l.aqAge, _age, bankAgeGroups,
+                    (v) => setState(() => _age = v))),
+                const SizedBox(width: 8),
+                Expanded(child: _pick(l.aqDifficulty, _diff, bankDifficulties,
+                    (v) => setState(() => _diff = v))),
+              ]),
+              Row(children: [
+                Expanded(child: _field(l.aqPoints, 'points', num: true)),
+                const SizedBox(width: 8),
+                Expanded(child: _field(l.aqExposure, 'exposure', num: true)),
+                const SizedBox(width: 8),
+                Expanded(child: _field(l.aqTimeLimit, 'timeLimit', num: true)),
+              ]),
+              _field(l.aqHint, 'hint'),
+              _field(l.aqHintAr, 'hintAr'),
+              _field(l.aqExplanation, 'explanation', lines: 2),
+              _field(l.aqExplanationAr, 'explanationAr', lines: 2),
+              _field(l.aqStory, 'story', lines: 3),
+              _field(l.aqStoryAr, 'storyAr', lines: 3),
+              _field(l.aqImageUrl, 'imageUrl'),
+              _field(l.aqImageId, 'imageId'),
               if (_error != null) ...[
                 const SizedBox(height: 8),
                 Text(_error!,
@@ -381,6 +501,33 @@ class _QuestionEditorState extends ConsumerState<_QuestionEditor> {
       ),
     );
   }
+
+  Widget _field(String label, String key,
+          {int lines = 1, bool num = false}) =>
+      Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: TextField(
+          controller: _more[key],
+          maxLines: lines,
+          keyboardType: num ? TextInputType.number : null,
+          decoration: InputDecoration(labelText: label),
+        ),
+      );
+
+  Widget _pick(String label, String value, List<String> opts,
+          void Function(String) set) =>
+      Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: DropdownButtonFormField<String>(
+          initialValue: opts.contains(value) ? value : '',
+          decoration: InputDecoration(labelText: label),
+          items: [
+            const DropdownMenuItem(value: '', child: Text('-')),
+            for (final o in opts) DropdownMenuItem(value: o, child: Text(o)),
+          ],
+          onChanged: (v) => set(v ?? ''),
+        ),
+      );
 
   Widget _label(String text) => Padding(
         padding: const EdgeInsets.only(bottom: 4),

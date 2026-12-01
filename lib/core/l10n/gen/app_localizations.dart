@@ -4081,6 +4081,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tones for assessments and games'**
   String get stLabelSoundValue;
+
+  /// No description provided for @aqFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get aqFilterAll;
+
+  /// No description provided for @aqNeedsReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get aqNeedsReview;
+
+  /// No description provided for @aqRepaired.
+  ///
+  /// In en, this message translates to:
+  /// **'Repaired'**
+  String get aqRepaired;
+
+  /// No description provided for @aqKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get aqKind;
+
+  /// No description provided for @aqAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age group'**
+  String get aqAge;
+
+  /// No description provided for @aqDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get aqDifficulty;
+
+  /// No description provided for @aqPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get aqPoints;
+
+  /// No description provided for @aqExposure.
+  ///
+  /// In en, this message translates to:
+  /// **'Show (s)'**
+  String get aqExposure;
+
+  /// No description provided for @aqTimeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Time (s)'**
+  String get aqTimeLimit;
+
+  /// No description provided for @aqHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get aqHint;
+
+  /// No description provided for @aqHintAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint (AR)'**
+  String get aqHintAr;
+
+  /// No description provided for @aqExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get aqExplanation;
+
+  /// No description provided for @aqExplanationAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation (AR)'**
+  String get aqExplanationAr;
+
+  /// No description provided for @aqStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get aqStory;
+
+  /// No description provided for @aqStoryAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Story (AR)'**
+  String get aqStoryAr;
+
+  /// No description provided for @aqImageUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Image URL'**
+  String get aqImageUrl;
+
+  /// No description provided for @aqImageId.
+  ///
+  /// In en, this message translates to:
+  /// **'Image id'**
+  String get aqImageId;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @googleNeedsSupabase.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in needs a Supabase project. Run with SUPABASE_URL and SUPABASE_ANON_KEY.'**
+  String get googleNeedsSupabase;
 }
 
 class _AppLocalizationsDelegate

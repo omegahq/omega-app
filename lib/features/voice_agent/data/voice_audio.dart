@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show debugPrint;
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:flutter_pcm_sound/flutter_pcm_sound.dart';
+import '../../../core/audio/pulse_audio.dart';
 import 'package:record/record.dart';
 
 /// Microphone capture as raw PCM16 mono, 16kHz (Gemini Live input format).
@@ -45,17 +47,29 @@ class MicCapture {
 /// drops the queue on an interruption, matching the prototype's
 /// `nextPlayTime` reset.
 ///
-/// flutter_pcm_sound ships Android, iOS and macOS implementations only, so on
-/// Linux and Windows there is no playback: the setup call is caught, logged
-/// once, and [feed] becomes a no-op instead of throwing on every chunk.
+/// flutter_pcm_sound ships Android, iOS and macOS implementations only. On
+/// Linux the voice goes through libpulse-simple (same path as the sound
+/// effects, streaming mode, PulseAudio or PipeWire). On Windows there is no
+/// playback: the setup call is caught, logged once, and [feed] becomes a
+/// no-op instead of throwing on every chunk.
 class PcmPlayer {
   PcmPlayer({this.sampleRate = 24000});
   final int sampleRate;
   bool _ready = false;
   bool _unsupported = false;
+  PulsePlayer? _pulse;
 
   Future<void> ensureReady() async {
     if (_ready || _unsupported) return;
+    if (!kIsWeb && Platform.isLinux) {
+      final p = _pulse ??= PulsePlayer(sampleRate: sampleRate, streaming: true);
+      if (await p.ensureStarted()) {
+        _ready = true;
+      } else {
+        _unsupported = true;
+      }
+      return;
+    }
     try {
       await FlutterPcmSound.setup(sampleRate: sampleRate, channelCount: 1);
       FlutterPcmSound.start();
@@ -70,6 +84,11 @@ class PcmPlayer {
     if (pcm16.isEmpty) return;
     await ensureReady();
     if (!_ready) return;
+    final pulse = _pulse;
+    if (pulse != null) {
+      pulse.play(pcm16, sampleRate);
+      return;
+    }
     // ByteData view over the same bytes (little endian PCM16).
     final data = ByteData.view(pcm16.buffer, pcm16.offsetInBytes, pcm16.length);
     await FlutterPcmSound.feed(PcmArrayInt16(bytes: data));
@@ -77,12 +96,21 @@ class PcmPlayer {
 
   Future<void> reset() async {
     if (!_ready) return;
+    if (_pulse != null) {
+      _pulse!.flush();
+      return;
+    }
     await FlutterPcmSound.release();
     _ready = false;
   }
 
   Future<void> dispose() async {
-    if (_ready) await FlutterPcmSound.release();
+    if (_pulse != null) {
+      await _pulse!.dispose();
+      _pulse = null;
+    } else if (_ready) {
+      await FlutterPcmSound.release();
+    }
     _ready = false;
   }
 }

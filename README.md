@@ -55,6 +55,25 @@ docker/          Dockerfiles for the submodules; docker-compose.yml at root
    pulling the patches so it applies in order.
 3. Auth: for quick testing turn off "Confirm email" (Auth > Providers > Email);
    otherwise signup shows "check your email" and you log in afterwards.
+   **Google sign-in** (the only social login; Apple was removed). Code is done;
+   you configure these yourself:
+   - Google Cloud Console > APIs & Services > OAuth consent screen: set it up
+     (External is fine for testing, add yourself as a test user).
+   - Credentials > Create OAuth client ID > **Web application**. Authorized
+     redirect URI: `https://<ref>.supabase.co/auth/v1/callback`. Copy the
+     client ID and secret. Supabase's browser flow needs only this one web
+     client; no Android, iOS or desktop client IDs and no SHA-1 are needed.
+   - Supabase > Authentication > Providers > Google: enable, paste the client
+     ID and secret, save.
+   - Supabase > Authentication > URL Configuration > Redirect URLs, add:
+     `com.omega.omegaapp://login-callback/` (Android, iOS),
+     `http://127.0.0.1:53682/**` (Linux and Windows desktop loopback),
+     and your web origin, e.g. `http://localhost:3000/**` (web).
+     Site URL can stay as is.
+   - Android and iOS need no further setup: the scheme
+     `com.omega.omegaapp` is already in AndroidManifest.xml and Info.plist.
+     If you change the application id, change the scheme in both files and
+     `AuthRepository.mobileRedirect`.
 4. Edge Function (voice token):
    ```
    supabase secrets set GEMINI_API_KEY=<your key>

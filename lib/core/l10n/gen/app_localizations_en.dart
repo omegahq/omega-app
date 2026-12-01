@@ -2098,4 +2098,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stLabelSoundValue => 'Tones for assessments and games';
+
+  @override
+  String get aqFilterAll => 'All';
+
+  @override
+  String get aqNeedsReview => 'Needs review';
+
+  @override
+  String get aqRepaired => 'Repaired';
+
+  @override
+  String get aqKind => 'Kind';
+
+  @override
+  String get aqAge => 'Age group';
+
+  @override
+  String get aqDifficulty => 'Difficulty';
+
+  @override
+  String get aqPoints => 'Points';
+
+  @override
+  String get aqExposure => 'Show (s)';
+
+  @override
+  String get aqTimeLimit => 'Time (s)';
+
+  @override
+  String get aqHint => 'Hint';
+
+  @override
+  String get aqHintAr => 'Hint (AR)';
+
+  @override
+  String get aqExplanation => 'Explanation';
+
+  @override
+  String get aqExplanationAr => 'Explanation (AR)';
+
+  @override
+  String get aqStory => 'Story';
+
+  @override
+  String get aqStoryAr => 'Story (AR)';
+
+  @override
+  String get aqImageUrl => 'Image URL';
+
+  @override
+  String get aqImageId => 'Image id';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get googleNeedsSupabase =>
+      'Google sign-in needs a Supabase project. Run with SUPABASE_URL and SUPABASE_ANON_KEY.';
 }

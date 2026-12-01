@@ -29,6 +29,19 @@ List<int> _generateOptions(Random r, int correct, int spread) {
   return opts.toList()..shuffle(r);
 }
 
+String? _nonEmpty(Object? v) => v is String && v.trim().isNotEmpty ? v : null;
+
+List<String> _optionsAr(Map<String, dynamic> r) {
+  final en = (r['options'] as List).map((e) => '$e').toList();
+  final ar = r['optionsAR'];
+  if (ar is List && ar.length == en.length) {
+    return [
+      for (var i = 0; i < en.length; i++) _nonEmpty(ar[i]) ?? en[i],
+    ];
+  }
+  return en;
+}
+
 class _Question {
   _Question(this.type, this.text, this.textAr, this.options, this.optionsAr,
       this.answerIdx, this.answerIdxAr);
@@ -69,22 +82,27 @@ class _ReasoningGameState extends ConsumerState<ReasoningGame> {
     q = _gen();
     if (!_remoteLoaded) {
       _remoteLoaded = true;
-      ref
-          .read(questionsRepositoryProvider)
-          .active('reasoning-logic')
-          .then((rows) {
+      final repo = ref.read(questionsRepositoryProvider);
+      Future.wait([
+        repo.active('reasoning-logic'),
+        repo.active('assessment-reasoning'),
+      ]).then((lists) {
+        // Admin-authored logic rows plus the imported bank's reasoning rows.
+        // Rows the bank flagged needsReview are never served.
         _remoteLogic = [
-          for (final r in rows)
+          for (final r in [...lists[0], ...lists[1]])
             if (r['text'] is String &&
                 r['options'] is List &&
-                r['answer'] is int)
+                r['answer'] is int &&
+                r['needsReview'] != true &&
+                (r['answer'] as int) >= 0 &&
+                (r['answer'] as int) < (r['options'] as List).length)
               _Question(
                 'logic',
                 r['text'] as String,
-                (r['textAR'] as String?) ?? r['text'] as String,
-                (r['options'] as List).cast<String>(),
-                ((r['optionsAR'] as List?) ?? r['options'] as List)
-                    .cast<String>(),
+                _nonEmpty(r['textAR']) ?? r['text'] as String,
+                (r['options'] as List).map((e) => '$e').toList(),
+                _optionsAr(r),
                 r['answer'] as int,
                 r['answer'] as int,
               ),

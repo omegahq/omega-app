@@ -2,15 +2,26 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../profile/data/profile_controller.dart';
 import '../data/questions_repository.dart';
-import '../domain/reasoning_question.dart';
+import '../domain/bank_question.dart';
 
-/// All reasoning-logic rows (active and inactive) for the admin editor.
+/// Kind filter for the admin editor; null shows every kind.
+class AdminKindFilter extends Notifier<String?> {
+  @override
+  String? build() => null;
+  void set(String? kind) => state = kind;
+}
+
+final adminKindFilterProvider =
+    NotifierProvider<AdminKindFilter, String?>(AdminKindFilter.new);
+
+/// Bank rows (active and inactive) for the admin editor, optionally one kind.
 /// Read-only for non-admins; writes are rejected by RLS anyway.
 final adminQuestionsProvider =
-    FutureProvider<List<ReasoningQuestion>>((ref) async {
+    FutureProvider<List<BankQuestion>>((ref) async {
   final repo = ref.read(questionsRepositoryProvider);
-  final rows = await repo.listAll(kind: 'reasoning-logic');
-  return [for (final r in rows) ReasoningQuestion.fromRow(r)];
+  final kind = ref.watch(adminKindFilterProvider);
+  final rows = await repo.listAll(kind: kind);
+  return [for (final r in rows) BankQuestion.fromRow(r)];
 });
 
 final adminQuestionActionsProvider =
@@ -22,7 +33,7 @@ class AdminQuestionActions {
 
   QuestionsRepository get _repo => _ref.read(questionsRepositoryProvider);
 
-  Future<void> save(ReasoningQuestion q) async {
+  Future<void> save(BankQuestion q) async {
     if (q.id == null) {
       await _repo.insert(kind: q.kind, payload: q.toPayload(), active: q.active);
     } else {
@@ -32,12 +43,12 @@ class AdminQuestionActions {
     _ref.invalidate(adminQuestionsProvider);
   }
 
-  Future<void> toggleActive(ReasoningQuestion q) async {
+  Future<void> toggleActive(BankQuestion q) async {
     await _repo.updateRow(q.id!, active: !q.active);
     _ref.invalidate(adminQuestionsProvider);
   }
 
-  Future<void> delete(ReasoningQuestion q) async {
+  Future<void> delete(BankQuestion q) async {
     await _repo.deleteRow(q.id!);
     _ref.invalidate(adminQuestionsProvider);
   }

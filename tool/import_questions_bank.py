@@ -182,19 +182,19 @@ def render(rows):
         -- Omega question bank seed.
         --
         -- Generated from the product workbook by
-        -- tool/import_questions_bank.py; re-run that script against an updated
+        -- tool/import_questions_bank.py, so re-run that script against an updated
         -- sheet instead of editing this file by hand.
         --
-        -- One row per question. kind is assessment-<skill>; the payload keeps
+        -- One row per question. kind is assessment-<skill>, and the payload keeps
         -- the keys the reasoning game already reads (text, textAR, options,
         -- optionsAR, answer) plus the bank metadata (age group, difficulty,
         -- points, exposure and time limits, hint, explanation, story, image).
         --
         -- active = false means the row is stored but not served to the app:
         -- either it needs an image that is not hosted yet (imageUrl points at
-        -- the workbook's Drive link) or the sheet did not say which option is
+        -- the workbook Drive link) or the sheet did not say which option is
         -- correct (needsReview + answerRaw). Admins fix and activate those in
-        -- the app's question bank editor.
+        -- the question bank editor in the app.
         --
         -- Idempotent: bank_id is unique, so re-running the push does nothing.
         -- To re-seed a row after the sheet changes, delete it by bank_id first.
@@ -204,20 +204,27 @@ def render(rows):
         create unique index if not exists questions_bank_id_key
           on public.questions (bank_id);
 
-        insert into public.questions (kind, payload, active, bank_id) values
+        -- One complete insert per row. The Supabase CLI splits a migration
+        -- on semicolons and has a size limit per statement, so a single
+        -- 600 KB insert (or a conflict clause split from its insert) fails.
         ''')
     body = []
     for kind, payload, active, bank_id in rows:
-        body.append('  ({}, {}::jsonb, {}, {})'.format(
-            sql_literal(kind),
-            sql_literal(json.dumps(payload, ensure_ascii=False)),
-            'true' if active else 'false',
-            sql_literal(bank_id),
-        ))
-    tail = textwrap.dedent('''
-        on conflict (bank_id) do nothing;
-        ''')
-    return head + ',\n'.join(body) + ';\n' + tail.lstrip('\n')
+        # A literal semicolon in question text is written as the JSON escape
+        # \u003b, which jsonb reads back as ';'. Then the only semicolons in
+        # the file are statement terminators, so even a splitter that ignores
+        # quotes cuts in the right places.
+        lit = sql_literal(
+            json.dumps(payload, ensure_ascii=False).replace(';', '\\u003b'))
+        # A semicolon outside a string would split the statement early; the
+        # only ones allowed are the terminators below (checked by the test).
+        body.append(
+            'insert into public.questions (kind, payload, active, bank_id)\n'
+            'values ({}, {}::jsonb, {}, {})\n'
+            'on conflict (bank_id) do nothing;\n'.format(
+                sql_literal(kind), lit,
+                'true' if active else 'false', sql_literal(bank_id)))
+    return head + '\n'.join(body)
 
 
 def main():

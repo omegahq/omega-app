@@ -2202,4 +2202,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startAnyway => 'Start Anyway';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileCardHint => 'View and edit your profile';
 }

@@ -807,5 +807,7 @@
   "aqImageBadType": "Use a JPEG, PNG or WebP picture.",
   "aqImageUploadFailed": "Could not upload the picture. Check you are signed in as an admin.",
   "aqImageNeedsBackend": "Uploading pictures needs a Supabase project.",
-  "startAnyway": "Start Anyway"
+  "startAnyway": "Start Anyway",
+  "profileTitle": "Profile",
+  "profileCardHint": "View and edit your profile"
 }

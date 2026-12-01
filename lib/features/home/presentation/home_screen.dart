@@ -48,13 +48,18 @@ class HomeScreen extends ConsumerWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: InkWell(
-                    borderRadius: t.rMd,
-                    onTap: profile.isCaregiver
-                        ? () => showPersonSwitcher(context)
-                        : null,
-                    child: Row(
-                      children: [
+                  child: Row(
+                    children: [
+                      // Picture: opens the profile screen.
+                      Semantics(
+                        button: true,
+                        label: l.profileTitle,
+                        child: InkWell(
+                          customBorder: const CircleBorder(),
+                          onTap: () => context.push(Routes.profile),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
                         // The owner's photo when set; otherwise the initial on
                         // the mode's accent gradient.
                         profile.avatarPath == null &&
@@ -86,8 +91,18 @@ class HomeScreen extends ConsumerWidget {
                                 ),
                               )
                             : ProfileAvatar(profile: profile, size: 46),
-                        const SizedBox(width: 10),
-                        Expanded(
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      // Name: opens the person switcher for caregivers.
+                      Expanded(
+                        child: InkWell(
+                          borderRadius: t.rMd,
+                          onTap: profile.isCaregiver
+                              ? () => showPersonSwitcher(context)
+                              : null,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -114,8 +129,8 @@ class HomeScreen extends ConsumerWidget {
                             ],
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
                 if (profile.isCaregiver) ...[

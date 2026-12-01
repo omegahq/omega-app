@@ -706,5 +706,7 @@
   "aqImageBadType": "استخدم صورة بصيغة JPEG أو PNG أو WebP.",
   "aqImageUploadFailed": "تعذر رفع الصورة. تأكد أنك مسجل كمشرف.",
   "aqImageNeedsBackend": "رفع الصور يحتاج مشروع Supabase.",
-  "startAnyway": "ابدأ على أي حال"
+  "startAnyway": "ابدأ على أي حال",
+  "profileTitle": "الملف الشخصي",
+  "profileCardHint": "عرض وتعديل ملفك الشخصي"
 }

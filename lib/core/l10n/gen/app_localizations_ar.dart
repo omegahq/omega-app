@@ -2162,4 +2162,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get startAnyway => 'ابدأ على أي حال';
+
+  @override
+  String get profileTitle => 'الملف الشخصي';
+
+  @override
+  String get profileCardHint => 'عرض وتعديل ملفك الشخصي';
 }

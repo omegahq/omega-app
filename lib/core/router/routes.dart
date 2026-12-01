@@ -7,6 +7,7 @@ class Routes {
   static const addPerson = '/care-profile-setup/add';
   static const editPerson = '/care-profile-setup/edit';
   static const settings = '/settings';
+  static const profile = '/profile';
   static const home = '/home';
   static const assessmentIntro = '/assessment';
   static const assessmentMemory = '/assessment/memory';

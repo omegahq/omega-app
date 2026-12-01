@@ -4279,6 +4279,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start Anyway'**
   String get startAnyway;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileCardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'View and edit your profile'**
+  String get profileCardHint;
 }
 
 class _AppLocalizationsDelegate

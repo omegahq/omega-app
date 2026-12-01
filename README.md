@@ -36,6 +36,7 @@ lib/
     voice_agent/ ephemeral-token fetch (no live audio yet)
 supabase/
   migrations/20261201000000_init.sql
+  migrations/20261201000001_backend_round2.sql
   functions/gemini-token/index.ts
   functions/ai-analysis/index.ts
 services/        git submodules: omega-ai, sleep-stress-ai
@@ -151,6 +152,27 @@ Stubbed / not done (snackbar "not ported yet" or absent)
   weekly-schedule, progress, payment, profile-settings, add-person (place/event).
 - Per-person assessment scores are not cached locally; switching person clears
   the displayed scores (remote load covers the owner only so far).
-- `session_memories`, `schedules`, `daily_checkins` tables exist but no client code writes them yet.
+- `session_memories` and `daily_checkins` tables exist but no client code writes them yet.
+  `schedules` is written by the weekly-schedule screen; `exercise_sessions`
+  (migration 0002) is written at each exercise's game-over.
 - Logo sprout sway animation; hover/press animations are simplified.
 - Not verified on a device or emulator; not run against a real Supabase project.
+
+## User roles and the question bank (migration 20261201000001)
+
+`profiles.role` is `'user'` (default) or `'admin'`. Users cannot change their
+own role: the `profiles` update policy pins `role` to its stored value, so
+grants happen only through the SQL editor or the service role:
+
+```sql
+update public.profiles set role = 'admin' where id = '<user uuid>';
+```
+
+Admins manage the shared `questions` table (RLS: everyone reads `active`
+rows, only `public.is_admin()` writes). Today the app consumes kind
+`reasoning-logic` (payload `{text, textAR, options, optionsAR, answer}`);
+the reasoning game mixes remote rows 50/50 with its built-in pool and falls
+back to built-ins when the bank is empty. More kinds
+(`reasoning-math|pattern|compare`, `assessment-<skill>`) are reserved for
+later drops. Admin screens are not part of this drop; the role is exposed in
+app state as `ProfileState.isAdmin`.

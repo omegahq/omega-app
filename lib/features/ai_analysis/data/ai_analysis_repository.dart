@@ -8,6 +8,7 @@ import '../../../core/network/supabase_client.dart';
 import '../../../core/state/prefs.dart';
 import '../../assessment/domain/response_log.dart';
 import '../../profile/data/profile_controller.dart';
+import '../../profile/data/profile_repository.dart';
 import '../domain/analysis.dart';
 
 /// Builds an [OmegaReport] for the current scores.
@@ -101,9 +102,16 @@ class AnalysisController extends Notifier<OmegaReport?> {
 
   Future<OmegaReport> refresh() async {
     final p = ref.read(profileProvider);
-    final r = await ref
-        .read(aiAnalysisRepositoryProvider)
-        .analyze(p.skillScores, responses: p.skillResponses);
+    // Previous run's scores power the before/after comparison; empty when
+    // this is the subject's first assessment.
+    final prev = await ref
+        .read(profileRepositoryProvider)
+        .previousScores(personId: p.currentPerson?.id)
+        .catchError((_) => <String, int>{});
+    final r = await ref.read(aiAnalysisRepositoryProvider).analyze(
+        p.skillScores,
+        responses: p.skillResponses,
+        previous: prev.isEmpty ? null : prev);
     state = r;
     await ref.read(sharedPrefsProvider).setString(_key, jsonEncode(r.toJson()));
     return r;

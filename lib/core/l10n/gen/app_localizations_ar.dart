@@ -957,4 +957,926 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wsPaymentStub => 'شاشة الدفع غير متاحة في هذه النسخة بعد.';
+
+  @override
+  String get stSectionAdmin => 'بيانات المسؤول';
+
+  @override
+  String get stSectionPeople => 'الأشخاص الذين أعتني بهم';
+
+  @override
+  String get stSectionApp => 'إعدادات التطبيق';
+
+  @override
+  String get stSectionAccount => 'الحساب';
+
+  @override
+  String get stLabelName => 'الاسم';
+
+  @override
+  String get stLabelAge => 'العمر';
+
+  @override
+  String get stNotSet => 'غير محدد';
+
+  @override
+  String get stNoPeople => 'لم تتم إضافة أشخاص بعد';
+
+  @override
+  String get stNoPeopleHint => 'أضف شخصًا تعتني به للبدء.';
+
+  @override
+  String get stAddPersonBtn => 'إضافة شخص آخر';
+
+  @override
+  String get stLabelLanguage => 'لغة التطبيق';
+
+  @override
+  String get stLabelVoice => 'وضع الصوت';
+
+  @override
+  String get stLabelVoiceValue => 'قراءة الذاكرة الشخصية بصوت';
+
+  @override
+  String get stLabelFont => 'حجم الخط';
+
+  @override
+  String get stLabelFontValue => 'ضبط حجم النص';
+
+  @override
+  String get stLabelNotif => 'الإشعارات';
+
+  @override
+  String get stLabelNotifValue => 'تذكيرات وتقارير يومية';
+
+  @override
+  String get stLabelLogout => 'تسجيل الخروج';
+
+  @override
+  String get stLabelLogoutValue => 'تسجيل الخروج من حسابك';
+
+  @override
+  String get stLabelDelete => 'حذف الحساب';
+
+  @override
+  String get stLabelDeleteValue => 'حذف كل البيانات نهائيًا';
+
+  @override
+  String get stEditNameTitle => 'تعديل الاسم';
+
+  @override
+  String get stEditNameText => 'أدخل اسمك الجديد.';
+
+  @override
+  String get stEditEmailTitle => 'تعديل البريد';
+
+  @override
+  String get stEditEmailText => 'أدخل بريدك الإلكتروني الجديد.';
+
+  @override
+  String get stEditAgeTitle => 'تعديل العمر';
+
+  @override
+  String get stEditAgeText => 'أدخل عمرك (6-120).';
+
+  @override
+  String get stSave => 'حفظ';
+
+  @override
+  String get stCancel => 'إلغاء';
+
+  @override
+  String get stConfirmDeletePersonTitle => 'حذف هذا الشخص؟';
+
+  @override
+  String get stConfirmDeletePersonText =>
+      'سيتم حذف كل بياناتهم وبنك ذكرياتهم وخطة تدريبهم نهائيًا.';
+
+  @override
+  String get stConfirmDeletePersonConfirm => 'حذف';
+
+  @override
+  String get stConfirmLogoutTitle => 'تسجيل الخروج؟';
+
+  @override
+  String get stConfirmLogoutText => 'يمكنك الدخول مرة أخرى في أي وقت.';
+
+  @override
+  String get stConfirmLogoutConfirm => 'خروج';
+
+  @override
+  String get stConfirmDeleteAccountTitle => 'حذف الحساب؟';
+
+  @override
+  String get stConfirmDeleteAccountText =>
+      'سيتم حذف حسابك وكل بياناتك نهائيًا. لا يمكن التراجع.';
+
+  @override
+  String get stConfirmDeleteAccountConfirm => 'حذف';
+
+  @override
+  String get stSaved => 'تم الحفظ';
+
+  @override
+  String get stLanguageChanged => 'تم تغيير اللغة';
+
+  @override
+  String get stPersonDeleted => 'تم حذف الشخص';
+
+  @override
+  String get stInvalidEmail => 'بريد إلكتروني غير صحيح';
+
+  @override
+  String get stInvalidAge => 'العمر يجب أن يكون بين 6 و 120';
+
+  @override
+  String cpHeadingEdit(String name) {
+    return 'تعديل $name';
+  }
+
+  @override
+  String get cpSubEdit => 'حدّث بياناتهم للحفاظ على تخصيص تدريبهم.';
+
+  @override
+  String get ixSectionTitle => 'كيف تلعب';
+
+  @override
+  String get ixTipLabel => 'نصيحة سريعة';
+
+  @override
+  String get ixStartLabel => 'ابدأ التمرين';
+
+  @override
+  String get ixDuration => 'المدة';
+
+  @override
+  String get ixRounds => 'الجولات';
+
+  @override
+  String get ixMode => 'الوضع';
+
+  @override
+  String get ixDifficulty => 'الصعوبة';
+
+  @override
+  String get ixLevel => 'المستوى';
+
+  @override
+  String get ixMin => 'دقيقة';
+
+  @override
+  String get ixAdaptive => 'تكيفي';
+
+  @override
+  String get ixLoadingText => 'اكتمل كل شيء! جاري تحويلك للملخص...';
+
+  @override
+  String get ixMemoryBadge => 'مسار الذاكرة';
+
+  @override
+  String get ixMemoryTitle => 'ذاكرة التسلسل';
+
+  @override
+  String get ixMemorySub => 'تذكر ترتيب العناصر بالشكل الصحيح.';
+
+  @override
+  String get ixMemoryRounds => '8 جولات';
+
+  @override
+  String get ixMemoryTip => 'خذ وقتك. الدقة أهم من السرعة هنا.';
+
+  @override
+  String get ixMemoryStep1Title => 'شاهد التسلسل';
+
+  @override
+  String get ixMemoryStep1Hint => 'ستظهر سلسلة من العناصر واحدًا تلو الآخر.';
+
+  @override
+  String get ixMemoryStep2Title => 'كرر الترتيب';
+
+  @override
+  String get ixMemoryStep2Hint => 'اضغط على العناصر بنفس الترتيب.';
+
+  @override
+  String get ixMemoryStep3Title => 'ارتفع مستواك';
+
+  @override
+  String get ixMemoryStep3Hint => 'إذا أصبت، يطول التسلسل.';
+
+  @override
+  String get ixAttentionBadge => 'مسار الانتباه';
+
+  @override
+  String get ixAttentionTitle => 'التركيز واللمس';
+
+  @override
+  String get ixAttentionSub => 'اضغط على الأهداف الصحيحة بسرعة.';
+
+  @override
+  String get ixAttentionRounds => '8 جولات';
+
+  @override
+  String get ixAttentionTip => 'حرّك عينيك باستمرار.';
+
+  @override
+  String get ixAttentionStep1Title => 'انظر للشاشة';
+
+  @override
+  String get ixAttentionStep1Hint => 'ستظهر أشكال بأماكن وألوان مختلفة.';
+
+  @override
+  String get ixAttentionStep2Title => 'اضغط الهدف فقط';
+
+  @override
+  String get ixAttentionStep2Hint => 'تجاهل باقي الأشكال.';
+
+  @override
+  String get ixAttentionStep3Title => 'ابقَ مركزًا';
+
+  @override
+  String get ixAttentionStep3Hint => 'السرعة مهمة، لكن الدقة أهم.';
+
+  @override
+  String get ixProblemBadge => 'حل المشكلات';
+
+  @override
+  String get ixProblemTitle => 'فكّر جيدًا';
+
+  @override
+  String get ixProblemSub => 'حل الألغاز والأنماط.';
+
+  @override
+  String get ixProblemRounds => '8 جولات';
+
+  @override
+  String get ixProblemTip => 'فكّر قبل أن تضغط.';
+
+  @override
+  String get ixProblemStep1Title => 'اقرأ اللغز';
+
+  @override
+  String get ixProblemStep1Hint => 'ستظهر أنماط وألغاز منطقية.';
+
+  @override
+  String get ixProblemStep2Title => 'جرّب إجابتك';
+
+  @override
+  String get ixProblemStep2Hint => 'لو أخطأت، تقدر تجرب تاني.';
+
+  @override
+  String get ixProblemStep3Title => 'تعلم من التلميحات';
+
+  @override
+  String get ixProblemStep3Hint => 'تلميحان متاحان.';
+
+  @override
+  String get ixVisualBadge => 'المسار البصري';
+
+  @override
+  String get ixVisualTitle => 'طابق الشكل';
+
+  @override
+  String get ixVisualSub => 'حدد الشكل المطابق للهدف.';
+
+  @override
+  String get ixVisualRounds => '8 جولات';
+
+  @override
+  String get ixVisualTip => 'قارن ذهنيًا.';
+
+  @override
+  String get ixVisualStep1Title => 'انظر للهدف';
+
+  @override
+  String get ixVisualStep1Hint => 'يظهر شكل في أعلى الشاشة.';
+
+  @override
+  String get ixVisualStep2Title => 'ابحث عن المطابق';
+
+  @override
+  String get ixVisualStep2Hint => 'اختر الخيار المطابق.';
+
+  @override
+  String get ixVisualStep3Title => 'احترس من الحيل';
+
+  @override
+  String get ixVisualStep3Hint => 'بعض الخيارات مدوّرة.';
+
+  @override
+  String get ixReasoningBadge => 'مسار الاستدلال';
+
+  @override
+  String get ixReasoningTitle => 'فكّر واستنتج';
+
+  @override
+  String get ixReasoningSub => 'مزيج من التفكير الرقمي واللغوي والمفاهيمي.';
+
+  @override
+  String get ixReasoningRounds => '8 جولات';
+
+  @override
+  String get ixReasoningTip =>
+      'اقرأ بعناية. للأنماط، انظر للفرق بين الأرقام أولًا.';
+
+  @override
+  String get ixReasoningStep1Title => 'حل مسائل سريعة';
+
+  @override
+  String get ixReasoningStep1Hint => 'سترى حسابات وأنماط ومسائل كلامية.';
+
+  @override
+  String get ixReasoningStep2Title => 'اقرأ وتذكر';
+
+  @override
+  String get ixReasoningStep2Hint => 'أحيانًا ستقرأ قصة وتجيب أسئلة عنها.';
+
+  @override
+  String get ixReasoningStep3Title => 'فكّر بعمق';
+
+  @override
+  String get ixReasoningStep3Hint => 'ألغاز منطقية ستختبر استدلالك.';
+
+  @override
+  String get plGetReady => 'استعد...';
+
+  @override
+  String get plYourTurn => 'دورك!';
+
+  @override
+  String get plCorrect => 'صحيح!';
+
+  @override
+  String get plWrong => 'خطأ';
+
+  @override
+  String get plPickMissing => 'اختر الناقص';
+
+  @override
+  String get plSelectedLabel => 'المحدد:';
+
+  @override
+  String get plWatch => 'شاهد بعناية...';
+
+  @override
+  String get plCountdownLabel => 'استعد للبدء';
+
+  @override
+  String get plLevelUpTitle => 'صحيح!';
+
+  @override
+  String get plLevelUpSub => 'السؤال التالي قادم...';
+
+  @override
+  String get plGameOverTitle => 'مجهود رائع!';
+
+  @override
+  String get plGameOverSub => 'أتممت التمرين.';
+
+  @override
+  String get plScore => 'النقاط';
+
+  @override
+  String get plCorrectCount => 'صحيح';
+
+  @override
+  String get plFinishExercise => 'إنهاء التمرين';
+
+  @override
+  String get plVsLastTime => 'مقارنة بآخر مرة:';
+
+  @override
+  String get plNoRecord => 'أول مرة!';
+
+  @override
+  String get plQNumber => 'سؤال';
+
+  @override
+  String get plMins => 'دقيقة';
+
+  @override
+  String get plRedCircles => 'الدوائر الحمراء';
+
+  @override
+  String get plBlueSquares => 'المربعات الزرقاء';
+
+  @override
+  String get plGreenTriangles => 'المثلثات الخضراء';
+
+  @override
+  String get plYellowCircles => 'الدوائر الصفراء';
+
+  @override
+  String get plPurpleSquares => 'المربعات البنفسجية';
+
+  @override
+  String get plTypeMath => 'حساب';
+
+  @override
+  String get plTypePattern => 'نمط';
+
+  @override
+  String get plTypeCompare => 'مقارنة';
+
+  @override
+  String get plTypeLogic => 'منطق';
+
+  @override
+  String get scHeroTitle => 'اكتملت الجلسة!';
+
+  @override
+  String get scHeroDesc => 'أتممت كل تمارينك لهذا اليوم. عمل رائع!';
+
+  @override
+  String get scStatScoreLabel => 'النقاط';
+
+  @override
+  String get scStatExercisesLabel => 'التمارين';
+
+  @override
+  String get scStatAccuracyLabel => 'الدقة';
+
+  @override
+  String get scStatTimeLabel => 'الوقت';
+
+  @override
+  String get scStatTimeUnit => 'دقيقة';
+
+  @override
+  String get scSessionCompareTitle => 'تحسن الجلسة';
+
+  @override
+  String get scWeeklyCompareTitle => 'مقارنة بالأسبوع الماضي';
+
+  @override
+  String get scOverallCompareTitle => 'التقدم الكلي';
+
+  @override
+  String get scExercisesSectionTitle => 'تمارين اليوم';
+
+  @override
+  String get scSessBeforeLabel => 'قبل الجلسة';
+
+  @override
+  String get scSessAfterLabel => 'بعد الجلسة';
+
+  @override
+  String get scWeekLastLabel => 'الأسبوع الماضي';
+
+  @override
+  String get scWeekThisLabel => 'هذا الأسبوع';
+
+  @override
+  String get scOverallStartLabel => 'البداية';
+
+  @override
+  String get scOverallNowLabel => 'الآن';
+
+  @override
+  String get scAiLabel => 'رؤية الذكاء الاصطناعي';
+
+  @override
+  String get scHomeLabel => 'العودة للرئيسية';
+
+  @override
+  String get scMins => 'دقيقة';
+
+  @override
+  String get scInsightGreat =>
+      'جلسة ممتازة! دقتك كانت قوية في كل التمارين. حافظ على هذا الإيقاع.';
+
+  @override
+  String get scInsightGood =>
+      'عمل جيد اليوم. تقدمك مطرد — الاستمرارية هي المفتاح.';
+
+  @override
+  String get scInsightLow =>
+      'كل جلسة مهمة. ركز على الدقة أكثر من السرعة وسترى تحسنًا قريبًا.';
+
+  @override
+  String get scInsightImproved => 'تحسن رائع عن جلستك السابقة! واصل.';
+
+  @override
+  String get scInsightSame => 'أداء ثابت — هذه علامة جيدة.';
+
+  @override
+  String scInsightNeedFocus(String skill) {
+    return '$skill يحتاج مزيدًا من التدريب. سنمنحه الأولوية في المرة القادمة.';
+  }
+
+  @override
+  String get plExitConfirm => 'هل تريد الخروج من التمرين؟ ستفقد تقدمك.';
+
+  @override
+  String get pgPageTitle => 'تقدمك';
+
+  @override
+  String get pgPageSub => 'تابع كيف تتطور مهاراتك الذهنية مع الوقت.';
+
+  @override
+  String get pgTab4w => '4 أسابيع';
+
+  @override
+  String get pgTab8w => '8 أسابيع';
+
+  @override
+  String get pgTabAll => 'كل الوقت';
+
+  @override
+  String get pgStatSessionsLabel => 'الجلسات';
+
+  @override
+  String get pgStatTimeLabel => 'الوقت الإجمالي';
+
+  @override
+  String get pgStatImproveLabel => 'التحسن';
+
+  @override
+  String get pgStatStreakLabel => 'أيام متتالية';
+
+  @override
+  String get pgStatTimeUnit => 'دقيقة';
+
+  @override
+  String get pgChartSectionTitle => 'التقدم الأسبوعي';
+
+  @override
+  String get pgInsightsSectionTitle => 'رؤى';
+
+  @override
+  String get pgSkillsSectionTitle => 'تفصيل المهارات';
+
+  @override
+  String get pgHistorySectionTitle => 'الجلسات الأخيرة';
+
+  @override
+  String get pgReassessTitle => 'وقت إعادة التقييم';
+
+  @override
+  String get pgReassessSub => 'هيا نرى كيف تغير أدائك الذهني.';
+
+  @override
+  String get pgReassessBtn => 'أعد التقييم';
+
+  @override
+  String get pgWeekLabel => 'أسبوع';
+
+  @override
+  String get pgFirstLabel => 'البداية';
+
+  @override
+  String get pgCurrentLabel => 'الآن';
+
+  @override
+  String get pgNoHistory => 'لا توجد جلسات بعد';
+
+  @override
+  String get pgToday => 'اليوم';
+
+  @override
+  String get pgYesterday => 'أمس';
+
+  @override
+  String get pgDaysAgo => 'أيام مضت';
+
+  @override
+  String get pgExercises => 'تمرين';
+
+  @override
+  String get pgInsStreak => 'أيام متتالية';
+
+  @override
+  String get pgInsBest => 'أفضل أسبوع';
+
+  @override
+  String get pgInsWeak => 'تحتاج تركيز';
+
+  @override
+  String get pgInsImproved => 'الأكثر تحسنًا';
+
+  @override
+  String get pdParentBadge => 'لوحة ولي الأمر';
+
+  @override
+  String get pdSkillsSectionTitle => 'المهارات الذهنية';
+
+  @override
+  String get pdScheduleSectionTitle => 'هذا الأسبوع';
+
+  @override
+  String get pdStatCompletedLabel => 'مكتملة';
+
+  @override
+  String get pdStatMissedLabel => 'مفقودة';
+
+  @override
+  String get pdStatStreakLabel => 'السلسلة';
+
+  @override
+  String get pdStatAccuracyLabel => 'الدقة';
+
+  @override
+  String get pdStatStreakUnit => 'أيام';
+
+  @override
+  String get pdAiLabel => 'رؤية الذكاء الاصطناعي للوالدين';
+
+  @override
+  String get pdYears => 'سنة';
+
+  @override
+  String get pdLevel => 'المستوى';
+
+  @override
+  String get pdToday => 'اليوم';
+
+  @override
+  String get pdDone => 'مكتمل';
+
+  @override
+  String get pdMissed => 'مفقود';
+
+  @override
+  String get pdUpcoming => 'قادم';
+
+  @override
+  String get pdRest => 'راحة';
+
+  @override
+  String get pdNoChild => 'لا يوجد ملف طفل';
+
+  @override
+  String get pdInsightHigh =>
+      'طفلك يؤدي بشكل رائع! استمر في دعم الروتين اليومي.';
+
+  @override
+  String get pdInsightMid =>
+      'طفلك يحرز تقدمًا مطردًا. القليل من التشجيع يساعد كثيرًا.';
+
+  @override
+  String get pdInsightLow =>
+      'طفلك في البداية. الجلسات القصيرة المنتظمة ستساعد في بناء العادة.';
+
+  @override
+  String get pdDay0 => 'أحد';
+
+  @override
+  String get pdDay1 => 'اثنين';
+
+  @override
+  String get pdDay2 => 'ثلاثاء';
+
+  @override
+  String get pdDay3 => 'أربعاء';
+
+  @override
+  String get pdDay4 => 'خميس';
+
+  @override
+  String get pdDay5 => 'جمعة';
+
+  @override
+  String get pdDay6 => 'سبت';
+
+  @override
+  String get mbBadgeText => 'بنك الذكريات الشخصي';
+
+  @override
+  String get mbHeaderTitle => 'ابنِ بنك ذكرياتهم';
+
+  @override
+  String get mbHeaderSub =>
+      'أضف أشخاصًا وأماكن ولحظات مهمة. سيستخدم الذكاء الاصطناعي هذه البيانات لإنشاء تمارين ذاكرة مخصصة.';
+
+  @override
+  String get mbProgressLabel => 'نسبة الامتلاء';
+
+  @override
+  String get mbProgressHint =>
+      'أضف عنصرين على الأقل في كل فئة للحصول على أفضل النتائج.';
+
+  @override
+  String get mbCatPeople => 'أشخاص مهمون';
+
+  @override
+  String get mbCatPlaces => 'أماكن مهمة';
+
+  @override
+  String get mbCatEvents => 'مناسبات مهمة';
+
+  @override
+  String get mbCatThings => 'أشياء مفضلة';
+
+  @override
+  String get mbCatDates => 'تواريخ مهمة';
+
+  @override
+  String get mbAddPerson => 'إضافة شخص';
+
+  @override
+  String get mbAddPlace => 'إضافة مكان';
+
+  @override
+  String get mbAddEvent => 'إضافة مناسبة';
+
+  @override
+  String get mbAddThing => 'إضافة مفضل';
+
+  @override
+  String get mbAddDate => 'إضافة تاريخ';
+
+  @override
+  String get mbEmpty => 'فارغ';
+
+  @override
+  String get mbItemsCount => 'عناصر';
+
+  @override
+  String get mbItemCount => 'عنصر';
+
+  @override
+  String get mbInfoText =>
+      'يتم تخزين هذه المعلومات بشكل آمن وتُستخدم فقط لإنشاء تمارين ذاكرة مخصصة.';
+
+  @override
+  String get mbContinue => 'متابعة';
+
+  @override
+  String get mbSkip => 'تخطي الآن';
+
+  @override
+  String get amBadgePerson => 'إضافة شخص';
+
+  @override
+  String get amTitlePerson => 'شخص جديد';
+
+  @override
+  String get amSubPerson => 'أضف شخصًا مهمًا إلى بنك ذكرياتهم.';
+
+  @override
+  String get amBadgePlace => 'إضافة مكان';
+
+  @override
+  String get amTitlePlace => 'مكان جديد';
+
+  @override
+  String get amSubPlace => 'أضف مكانًا مهمًا يعرفونه ويحبونه.';
+
+  @override
+  String get amBadgeEvent => 'إضافة مناسبة';
+
+  @override
+  String get amTitleEvent => 'مناسبة جديدة';
+
+  @override
+  String get amSubEvent => 'أضف لحظة مهمة في حياتهم.';
+
+  @override
+  String get amBadgeThing => 'إضافة مفضل';
+
+  @override
+  String get amTitleThing => 'مفضل جديد';
+
+  @override
+  String get amSubThing => 'أضف شيئًا يحبونه.';
+
+  @override
+  String get amBadgeDate => 'إضافة تاريخ';
+
+  @override
+  String get amTitleDate => 'تاريخ جديد';
+
+  @override
+  String get amSubDate => 'أضف تاريخًا مهمًا للتذكر.';
+
+  @override
+  String get amPhotoText => 'إضافة صورة';
+
+  @override
+  String get amPhotoHint => 'اختياري، الصورة تجعله لا يُنسى';
+
+  @override
+  String get amLabelName => 'الاسم';
+
+  @override
+  String get amLabelRelationship => 'العلاقة بك';
+
+  @override
+  String get amLabelDate => 'التاريخ';
+
+  @override
+  String get amLabelDescription => 'الوصف';
+
+  @override
+  String get amOptional => '(اختياري)';
+
+  @override
+  String get amRelParent => 'والد/والدة';
+
+  @override
+  String get amRelGrandparent => 'جد/جدة';
+
+  @override
+  String get amRelChild => 'ابن/ابنة';
+
+  @override
+  String get amRelSibling => 'أخ/أخت';
+
+  @override
+  String get amRelSpouse => 'زوج/زوجة';
+
+  @override
+  String get amRelFriend => 'صديق';
+
+  @override
+  String get amRelOther => 'أخرى';
+
+  @override
+  String get amSave => 'حفظ';
+
+  @override
+  String get amCancel => 'إلغاء';
+
+  @override
+  String get amSaved => 'تم الحفظ بنجاح!';
+
+  @override
+  String get amErrName => 'الرجاء إدخال الاسم';
+
+  @override
+  String get amErrRelationship => 'الرجاء اختيار العلاقة';
+
+  @override
+  String get amPhotoTooLarge => 'الصورة كبيرة. الحد الأقصى 2 ميجا.';
+
+  @override
+  String get payHeaderTitle => 'أكمل الدفع';
+
+  @override
+  String get payHeaderDesc => 'أنت على بعد خطوة واحدة من فتح جدولك الأسبوعي.';
+
+  @override
+  String get paySummaryProductLabel => 'المنتج';
+
+  @override
+  String get paySummaryProductValue => 'الجدول الأسبوعي';
+
+  @override
+  String get paySummaryTypeLabel => 'النوع';
+
+  @override
+  String get paySummaryTypeValue => 'دفعة واحدة';
+
+  @override
+  String get paySummaryTotalLabel => 'الإجمالي';
+
+  @override
+  String get payMethodsLabel => 'طريقة الدفع';
+
+  @override
+  String get payMethodCardName => 'بطاقة ائتمان / خصم';
+
+  @override
+  String get payMethodCardDesc => 'فيزا، ماستركارد، إلخ.';
+
+  @override
+  String get payMethodAppleName => 'Apple Pay';
+
+  @override
+  String get payMethodAppleDesc => 'سريع وآمن';
+
+  @override
+  String get payMethodPaypalName => 'PayPal';
+
+  @override
+  String get payMethodPaypalDesc => 'استخدم حساب PayPal';
+
+  @override
+  String get payLabelCardNumber => 'رقم البطاقة';
+
+  @override
+  String get payLabelCardName => 'اسم حامل البطاقة';
+
+  @override
+  String get payLabelExpiry => 'تاريخ الانتهاء';
+
+  @override
+  String get payLabelCvc => 'CVC';
+
+  @override
+  String get paySecurityText => 'معلومات الدفع الخاصة بك مشفرة وآمنة';
+
+  @override
+  String get payPayLabel => 'ادفع \$4.99';
+
+  @override
+  String get payCancelLabel => 'إلغاء';
+
+  @override
+  String get paySkipLabel => 'تخطي الآن';
+
+  @override
+  String get paySuccessTitle => 'تم الدفع بنجاح!';
+
+  @override
+  String get paySuccessDesc => 'تم فتح جدولك الأسبوعي. جاري تحويلك للرئيسية...';
 }

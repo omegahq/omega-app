@@ -11,7 +11,6 @@ import '../../../core/network/supabase_client.dart';
 /// `GET /api/memories`: photos go to the `memory-photos` Storage bucket under
 /// `<owner uid>/memories/<id>.jpg`, metadata to the `memory_items` table.
 ///
-/// No UI uses this yet (personal-memory-bank.html is not ported).
 class MemoryRepository {
   MemoryRepository(this._client);
   final SupabaseClient? _client;
@@ -24,31 +23,62 @@ class MemoryRepository {
     return List<Map<String, dynamic>>.from(await q.order('created_at'));
   }
 
+  bool get isConfigured => _client != null;
+
   Future<void> add({
-    required String category, // person | place | event
+    String? id,
+    required String category, // person | place | event | thing | date
     required String title,
     String? description,
+    String? relationship,
+    String? itemDate, // ISO yyyy-mm-dd
     String? personId,
     File? photo,
   }) async {
     final c = _client;
     final uid = c?.auth.currentUser?.id;
     if (c == null || uid == null) return;
-    final id = const Uuid().v4();
+    final itemId = id ?? const Uuid().v4();
     String? path;
     if (photo != null) {
-      path = '$uid/memories/$id.jpg';
+      path = '$uid/memories/$itemId.jpg';
       await c.storage.from(Env.memoryBucket).upload(path, photo);
     }
     await c.from('memory_items').insert({
-      'id': id,
+      'id': itemId,
       'owner_id': uid,
       'person_id': personId,
       'category': category,
       'title': title,
       'description': description,
+      'relationship': relationship,
+      'item_date': itemDate,
       'photo_path': path,
     });
+  }
+
+  Future<void> update({
+    required String id,
+    String? title,
+    String? description,
+  }) async {
+    final c = _client;
+    final uid = c?.auth.currentUser?.id;
+    if (c == null || uid == null) return;
+    await c.from('memory_items').update({
+      if (title != null) 'title': title,
+      if (description != null) 'description': description,
+    }).eq('id', id).eq('owner_id', uid);
+  }
+
+  Future<void> remove(String id, {String? photoPath}) async {
+    final c = _client;
+    final uid = c?.auth.currentUser?.id;
+    if (c == null || uid == null) return;
+    await c.from('memory_items').delete().eq('id', id).eq('owner_id', uid);
+    if (photoPath != null) {
+      await c.storage.from(Env.memoryBucket).remove([photoPath]);
+    }
   }
 
   /// Short-lived URL for a private photo.

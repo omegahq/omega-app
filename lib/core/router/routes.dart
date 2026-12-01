@@ -5,6 +5,8 @@ class Routes {
   static const profileSetup = '/profile-setup';
   static const careProfileSetup = '/care-profile-setup';
   static const addPerson = '/care-profile-setup/add';
+  static const editPerson = '/care-profile-setup/edit';
+  static const settings = '/settings';
   static const home = '/home';
   static const assessmentIntro = '/assessment';
   static const assessmentMemory = '/assessment/memory';
@@ -17,10 +19,14 @@ class Routes {
   static const cognitiveProfile = '/cognitive-profile';
   static const personalizedPlan = '/personalized-plan';
   static const weeklySchedule = '/weekly-schedule';
-
-  /// Set to the payment screen's path once it exists (payment UI is a later
-  /// drop; the app has no payment logic).
-  static const String? payment = null;
+  static const progress = '/progress';
+  static const parentDashboard = '/parent-dashboard';
+  static const memoryBank = '/memory-bank';
+  static const memoryBankAdd = '/memory-bank/add';
+  static const exerciseInstructions = '/exercise-instructions';
+  static const exercisePlay = '/exercise-play';
+  static const sessionComplete = '/session-complete';
+  static const payment = '/payment';
 
   /// Reachable only when signed out.
   static const publicRoutes = {signup};

@@ -21,8 +21,12 @@ import 'widgets/setup_widgets.dart';
 /// Port of care-profile-setup.html (caregiver flow). Also used with
 /// `?add=1` to add another person after onboarding (heading changes).
 class CareProfileSetupScreen extends ConsumerStatefulWidget {
-  const CareProfileSetupScreen({super.key, this.addingAnother = false});
+  const CareProfileSetupScreen(
+      {super.key, this.addingAnother = false, this.editing});
   final bool addingAnother;
+
+  /// Edit mode (prototype `omega_edit_care_person`): prefill and update.
+  final CarePerson? editing;
 
   @override
   ConsumerState<CareProfileSetupScreen> createState() =>
@@ -41,6 +45,23 @@ class _CareProfileSetupScreenState
   File? _photo;
   bool _busy = false;
   bool _submitted = false;
+
+  bool get _editing => widget.editing != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final e = widget.editing;
+    if (e != null) {
+      _name.text = e.name;
+      _relation = e.relation.isEmpty ? null : e.relation;
+      _age = e.age;
+      _gender = e.gender;
+      _goal = e.careMode;
+      _days.addAll(e.days);
+      _minutes = e.dailyMinutes;
+    }
+  }
 
   @override
   void dispose() {
@@ -66,7 +87,7 @@ class _CareProfileSetupScreenState
     setState(() => _busy = true);
     try {
       final person = CarePerson(
-        id: const Uuid().v4(),
+        id: widget.editing?.id ?? const Uuid().v4(),
         name: _name.text.trim(),
         relation: _relation!,
         age: _age,
@@ -75,8 +96,13 @@ class _CareProfileSetupScreenState
         days: dayKeys.where(_days.contains).toList(),
         dailyMinutes: _minutes ?? 30,
       );
-      await ref.read(profileProvider.notifier).addCarePerson(person, photo: _photo);
-      if (mounted) context.go(Routes.home);
+      final notifier = ref.read(profileProvider.notifier);
+      if (_editing) {
+        await notifier.updateCarePerson(person, photo: _photo);
+      } else {
+        await notifier.addCarePerson(person, photo: _photo);
+      }
+      if (mounted) context.go(_editing ? Routes.settings : Routes.home);
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -105,7 +131,11 @@ class _CareProfileSetupScreenState
       bottom: Padding(
         padding: const EdgeInsets.fromLTRB(22, 8, 22, 20),
         child: GradientButton(
-          label: widget.addingAnother ? l.cpContinueAdd : l.cpContinueFirst,
+          label: _editing
+              ? l.stSave
+              : widget.addingAnother
+                  ? l.cpContinueAdd
+                  : l.cpContinueFirst,
           loading: _busy,
           onPressed: _save,
         ),
@@ -113,9 +143,11 @@ class _CareProfileSetupScreenState
       body: Column(
         children: [
           OmegaTopBar(
-            onBack: () => widget.addingAnother
-                ? context.go(Routes.home)
-                : context.go(Routes.accountType),
+            onBack: () => _editing
+                ? context.go(Routes.settings)
+                : widget.addingAnother
+                    ? context.go(Routes.home)
+                    : context.go(Routes.accountType),
           ),
           Expanded(
             child: SingleChildScrollView(
@@ -123,7 +155,7 @@ class _CareProfileSetupScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (!widget.addingAnother) ...[
+                  if (!widget.addingAnother && !_editing) ...[
                     const StepProgress(step: 2),
                     const SizedBox(height: 14),
                   ],
@@ -145,11 +177,20 @@ class _CareProfileSetupScreenState
                   ),
                   const SizedBox(height: 14),
                   Text(
-                      widget.addingAnother ? l.cpHeadingAdd : l.cpHeadingFirst,
+                      _editing
+                          ? l.cpHeadingEdit(_name.text.trim())
+                          : widget.addingAnother
+                              ? l.cpHeadingAdd
+                              : l.cpHeadingFirst,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineMedium),
                   const SizedBox(height: 6),
-                  Text(widget.addingAnother ? l.cpSubAdd : l.cpSubFirst,
+                  Text(
+                      _editing
+                          ? l.cpSubEdit
+                          : widget.addingAnother
+                              ? l.cpSubAdd
+                              : l.cpSubFirst,
                       textAlign: TextAlign.center,
                       style: Theme.of(context)
                           .textTheme

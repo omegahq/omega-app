@@ -57,6 +57,7 @@ class ProfileRepository {
       days: ((p['training_days'] as List?) ?? const []).cast<String>(),
       dailyMinutes: (p['daily_minutes'] as num?)?.toInt(),
       onboardingComplete: (p['onboarding_complete'] as bool?) ?? false,
+      role: (p['role'] as String?) ?? 'user',
       persons: persons.map((e) => CarePerson.fromJson(e)).toList(),
       skillScores: scores,
       skillResponses: responses,
@@ -94,6 +95,41 @@ class ProfileRepository {
     final row = {...p.toJson(), 'owner_id': uid, 'photo_path': path};
     await c.from('care_persons').upsert(row);
     return CarePerson.fromJson(row);
+  }
+
+  Future<void> deleteCarePerson(String id) async {
+    final c = _client;
+    final uid = _uid;
+    if (c == null || uid == null) return;
+    await c.from('care_persons').delete().eq('id', id).eq('owner_id', uid);
+  }
+
+  /// Scores from the previous assessment run (per skill, the accuracy that
+  /// was current before the latest result). Feeds the AI report's
+  /// before/after comparison; null when a skill has only one run.
+  Future<Map<String, int>> previousScores({String? personId}) async {
+    final c = _client;
+    final uid = _uid;
+    if (c == null || uid == null) return const {};
+    var q = c
+        .from('assessment_results')
+        .select('skill, accuracy, created_at')
+        .eq('owner_id', uid);
+    q = personId == null
+        ? q.isFilter('person_id', null)
+        : q.eq('person_id', personId);
+    final rows = await q.order('created_at', ascending: false);
+    final seen = <String>{};
+    final prev = <String, int>{};
+    for (final r in rows) {
+      final skill = r['skill'] as String;
+      if (seen.contains(skill)) {
+        prev.putIfAbsent(skill, () => (r['accuracy'] as num).toInt());
+      } else {
+        seen.add(skill);
+      }
+    }
+    return prev;
   }
 
   Future<void> saveAssessmentResult({

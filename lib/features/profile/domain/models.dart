@@ -68,6 +68,8 @@ class ProfileState {
     this.onboardingComplete = false,
     this.skillScores = const {},
     this.skillResponses = const {},
+    this.email = '',
+    this.role = 'user',
   });
 
   final AccountType? accountType;
@@ -78,6 +80,16 @@ class ProfileState {
   final List<CarePerson> persons;
   final String? currentPersonId;
   final bool onboardingComplete;
+
+  /// Account owner's email (`omega_user_email` in the prototype). Local-only;
+  /// Supabase Auth owns the canonical email.
+  final String email;
+
+  /// 'user' or 'admin' (profiles.role). Admins get extra functionality such
+  /// as managing the question bank. Read-only in the app: users cannot
+  /// change their own role (enforced by the profiles RLS policy).
+  final String role;
+  bool get isAdmin => role == 'admin';
 
   /// Latest accuracy (0-100) per skill key for the *current* subject.
   final Map<String, int> skillScores;
@@ -112,6 +124,9 @@ class ProfileState {
     bool? onboardingComplete,
     Map<String, int>? skillScores,
     Map<String, List<ResponseSample>>? skillResponses,
+    String? email,
+    String? role,
+    bool clearCurrentPerson = false,
   }) =>
       ProfileState(
         accountType: accountType ?? this.accountType,
@@ -120,10 +135,13 @@ class ProfileState {
         days: days ?? this.days,
         dailyMinutes: dailyMinutes ?? this.dailyMinutes,
         persons: persons ?? this.persons,
-        currentPersonId: currentPersonId ?? this.currentPersonId,
+        currentPersonId:
+            clearCurrentPerson ? null : currentPersonId ?? this.currentPersonId,
         onboardingComplete: onboardingComplete ?? this.onboardingComplete,
         skillScores: skillScores ?? this.skillScores,
         skillResponses: skillResponses ?? this.skillResponses,
+        email: email ?? this.email,
+        role: role ?? this.role,
       );
 
   Map<String, dynamic> toLocalJson() => {
@@ -135,6 +153,8 @@ class ProfileState {
         'persons': persons.map((p) => p.toJson()).toList(),
         'current_person_id': currentPersonId,
         'onboarding_complete': onboardingComplete,
+        'email': email,
+        'role': role,
         'skill_scores': skillScores,
         'skill_responses': skillResponses
             .map((k, v) => MapEntry(k, v.map((e) => e.toJson()).toList())),
@@ -155,6 +175,8 @@ class ProfileState {
             .toList(),
         currentPersonId: j['current_person_id'] as String?,
         onboardingComplete: (j['onboarding_complete'] as bool?) ?? false,
+        email: (j['email'] as String?) ?? '',
+        role: (j['role'] as String?) ?? 'user',
         skillScores: ((j['skill_scores'] as Map?) ?? const {})
             .map((k, v) => MapEntry(k as String, (v as num).toInt())),
         skillResponses: ((j['skill_responses'] as Map?) ?? const {}).map(

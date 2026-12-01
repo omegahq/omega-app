@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/l10n/gen/app_localizations.dart';
 import 'core/router/app_router.dart';
+import 'core/state/app_settings.dart';
 import 'core/state/locale_controller.dart';
 import 'core/theme/app_theme.dart';
 import 'features/profile/data/profile_controller.dart';
@@ -34,6 +35,15 @@ class OmegaApp extends ConsumerWidget {
       // The Theme (ColorScheme + OmegaTokens extension + font family) is
       // rebuilt per view mode and language.
       theme: AppTheme.build(mode, locale),
+      // Settings > Font Size (prototype `data-font-size` on <html>).
+      builder: (context, child) {
+        final scale = ref.watch(appSettingsProvider).textScale;
+        return MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(scale)),
+          child: child!,
+        );
+      },
     );
   }
 }

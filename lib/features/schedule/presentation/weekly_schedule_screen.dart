@@ -12,6 +12,7 @@ import '../../home/presentation/widgets/home_cards.dart' show skillName;
 import '../../onboarding/presentation/widgets/setup_widgets.dart' show dayLabel;
 import '../../profile/data/profile_controller.dart';
 import '../data/purchase_gate.dart';
+import '../data/schedule_repository.dart';
 import '../domain/week_schedule.dart';
 
 const _premium = LinearGradient(
@@ -67,13 +68,9 @@ class _Paywall extends ConsumerWidget {
               label: l.wsSubscribe,
               bold: true,
               onTap: () {
-                // Payment UI is a separate screen; no payment logic here.
-                if (Routes.payment != null) {
-                  context.push(Routes.payment!);
-                } else {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(l.wsPaymentStub)));
-                }
+                // Payment UI only: the screen simulates the purchase and
+                // unlocks through purchaseGateProvider (the seam).
+                context.push(Routes.payment);
               },
             ),
           ),
@@ -400,6 +397,8 @@ class _Arrow extends StatelessWidget {
 class _Schedule extends ConsumerWidget {
   const _Schedule();
 
+  static String? _lastSavedSignature;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
@@ -408,6 +407,30 @@ class _Schedule extends ConsumerWidget {
         dailyMinutes: p.activeDailyMinutes,
         trainingDayCount: p.activeDays.length);
     final week = buildSchedule(plan: plan, trainingDays: p.activeDays);
+    // Keep the schedules table in sync (cross-device + parent dashboard).
+    // Fire-and-forget; the screen renders from local state either way.
+    // Guarded so rebuilds do not re-write an unchanged plan.
+    final sig =
+        '${p.currentPerson?.id}|${p.activeDays.join(',')}|${plan.map((e) => '${e.skill}:${e.rank}:${e.sessions}:${e.minutes}').join(',')}';
+    if (sig != _lastSavedSignature) {
+      _lastSavedSignature = sig;
+      ref
+          .read(scheduleRepositoryProvider)
+          .save(
+            days: p.activeDays,
+            plan: [
+              for (final pr in plan)
+                {
+                  'key': pr.skill,
+                  'rank': pr.rank,
+                  'sessions': pr.sessions,
+                  'minutes': pr.minutes,
+                },
+            ],
+            personId: p.currentPerson?.id,
+          )
+          .catchError((_) {});
+    }
     final today = DateTime.now().weekday % 7; // Sunday = 0
     final ar = Localizations.localeOf(context).languageCode == 'ar';
     return FlowScaffold(

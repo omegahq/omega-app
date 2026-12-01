@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../../../core/router/routes.dart';
-import '../../../../core/state/locale_controller.dart';
 import '../../../../core/theme/omega_tokens.dart';
 import '../../../profile/data/profile_controller.dart';
 
@@ -62,7 +61,6 @@ class AssessmentShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final lang = ref.watch(localeProvider).languageCode;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -90,13 +88,8 @@ class AssessmentShell extends ConsumerWidget {
                         color: OmegaPalette.slate,
                         onTap: () => _exit(context),
                       ),
-                      if (step != null) _Pills(step: step!),
-                      _IconBtn(
-                        label: lang == 'ar' ? 'EN' : '\u0639',
-                        color: OmegaPalette.primary,
-                        size: 13,
-                        onTap: () => ref.read(localeProvider.notifier).toggle(),
-                      ),
+                      if (step != null) _Pills(step: step!) else const Spacer(),
+                      const SizedBox(width: 34),
                     ],
                   ),
                 ),
@@ -159,11 +152,9 @@ class _IconBtn extends StatelessWidget {
   const _IconBtn(
       {required this.label,
       required this.color,
-      required this.onTap,
-      this.size = 16});
+      required this.onTap});
   final String label;
   final Color color;
-  final double size;
   final VoidCallback onTap;
 
   @override
@@ -187,7 +178,7 @@ class _IconBtn extends StatelessWidget {
         ),
         child: Text(label,
             style: TextStyle(
-                color: color, fontWeight: FontWeight.w700, fontSize: size)),
+                color: color, fontWeight: FontWeight.w700, fontSize: 16)),
       ),
     );
   }

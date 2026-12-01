@@ -967,4 +967,951 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wsPaymentStub =>
       'The payment screen is not part of this build yet.';
+
+  @override
+  String get stSectionAdmin => 'Admin Profile';
+
+  @override
+  String get stSectionPeople => 'People I Care For';
+
+  @override
+  String get stSectionApp => 'App Settings';
+
+  @override
+  String get stSectionAccount => 'Account';
+
+  @override
+  String get stLabelName => 'Name';
+
+  @override
+  String get stLabelAge => 'Age';
+
+  @override
+  String get stNotSet => 'Not set';
+
+  @override
+  String get stNoPeople => 'No people added yet';
+
+  @override
+  String get stNoPeopleHint => 'Add someone you care for to get started.';
+
+  @override
+  String get stAddPersonBtn => 'Add Another Person';
+
+  @override
+  String get stLabelLanguage => 'App Language';
+
+  @override
+  String get stLabelVoice => 'Voice Mode';
+
+  @override
+  String get stLabelVoiceValue => 'Read Personal Memory aloud';
+
+  @override
+  String get stLabelFont => 'Font Size';
+
+  @override
+  String get stLabelFontValue => 'Adjust text size';
+
+  @override
+  String get stLabelNotif => 'Notifications';
+
+  @override
+  String get stLabelNotifValue => 'Daily reminders and reports';
+
+  @override
+  String get stLabelLogout => 'Log Out';
+
+  @override
+  String get stLabelLogoutValue => 'Sign out of your account';
+
+  @override
+  String get stLabelDelete => 'Delete Account';
+
+  @override
+  String get stLabelDeleteValue => 'Permanently remove all data';
+
+  @override
+  String get stEditNameTitle => 'Edit Name';
+
+  @override
+  String get stEditNameText => 'Enter your new name.';
+
+  @override
+  String get stEditEmailTitle => 'Edit Email';
+
+  @override
+  String get stEditEmailText => 'Enter your new email.';
+
+  @override
+  String get stEditAgeTitle => 'Edit Age';
+
+  @override
+  String get stEditAgeText => 'Enter your age (6-120).';
+
+  @override
+  String get stSave => 'Save';
+
+  @override
+  String get stCancel => 'Cancel';
+
+  @override
+  String get stConfirmDeletePersonTitle => 'Delete this person?';
+
+  @override
+  String get stConfirmDeletePersonText =>
+      'All their data, memory bank, and training plan will be permanently removed.';
+
+  @override
+  String get stConfirmDeletePersonConfirm => 'Delete';
+
+  @override
+  String get stConfirmLogoutTitle => 'Log out?';
+
+  @override
+  String get stConfirmLogoutText => 'You can sign back in anytime.';
+
+  @override
+  String get stConfirmLogoutConfirm => 'Log Out';
+
+  @override
+  String get stConfirmDeleteAccountTitle => 'Delete account?';
+
+  @override
+  String get stConfirmDeleteAccountText =>
+      'This will permanently delete your account and all data. This cannot be undone.';
+
+  @override
+  String get stConfirmDeleteAccountConfirm => 'Delete';
+
+  @override
+  String get stSaved => 'Saved';
+
+  @override
+  String get stLanguageChanged => 'Language changed';
+
+  @override
+  String get stPersonDeleted => 'Person deleted';
+
+  @override
+  String get stInvalidEmail => 'Invalid email';
+
+  @override
+  String get stInvalidAge => 'Age must be 6-120';
+
+  @override
+  String cpHeadingEdit(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String get cpSubEdit =>
+      'Update their information to keep their training personalized.';
+
+  @override
+  String get ixSectionTitle => 'How to play';
+
+  @override
+  String get ixTipLabel => 'Quick Tip';
+
+  @override
+  String get ixStartLabel => 'Start Exercise';
+
+  @override
+  String get ixDuration => 'Duration';
+
+  @override
+  String get ixRounds => 'Rounds';
+
+  @override
+  String get ixMode => 'Mode';
+
+  @override
+  String get ixDifficulty => 'Difficulty';
+
+  @override
+  String get ixLevel => 'Level';
+
+  @override
+  String get ixMin => 'min';
+
+  @override
+  String get ixAdaptive => 'Adaptive';
+
+  @override
+  String get ixLoadingText => 'All done! Taking you to your summary...';
+
+  @override
+  String get ixMemoryBadge => 'Memory Track';
+
+  @override
+  String get ixMemoryTitle => 'Sequence Memory';
+
+  @override
+  String get ixMemorySub =>
+      'Remember the sequence of items in the correct order.';
+
+  @override
+  String get ixMemoryRounds => '8 rounds';
+
+  @override
+  String get ixMemoryTip =>
+      'Take your time. Accuracy is more important than speed here.';
+
+  @override
+  String get ixMemoryStep1Title => 'Watch the sequence';
+
+  @override
+  String get ixMemoryStep1Hint =>
+      'A series of items will appear one by one — pay close attention to their order.';
+
+  @override
+  String get ixMemoryStep2Title => 'Repeat the order';
+
+  @override
+  String get ixMemoryStep2Hint =>
+      'Tap the items in the same order you saw them. Take your time.';
+
+  @override
+  String get ixMemoryStep3Title => 'Level up as you go';
+
+  @override
+  String get ixMemoryStep3Hint =>
+      'Get it right and the sequence grows. Miss and we will adjust.';
+
+  @override
+  String get ixAttentionBadge => 'Attention Track';
+
+  @override
+  String get ixAttentionTitle => 'Focus & Tap';
+
+  @override
+  String get ixAttentionSub =>
+      'Tap the correct targets quickly while ignoring the distractors.';
+
+  @override
+  String get ixAttentionRounds => '8 rounds';
+
+  @override
+  String get ixAttentionTip =>
+      'Keep your eyes moving. Do not fixate on one spot.';
+
+  @override
+  String get ixAttentionStep1Title => 'Look at the screen';
+
+  @override
+  String get ixAttentionStep1Hint =>
+      'Shapes will appear in random positions with different colors.';
+
+  @override
+  String get ixAttentionStep2Title => 'Tap only the target';
+
+  @override
+  String get ixAttentionStep2Hint =>
+      'Ignore all other shapes and colors — only the target counts.';
+
+  @override
+  String get ixAttentionStep3Title => 'Stay focused';
+
+  @override
+  String get ixAttentionStep3Hint =>
+      'Speed matters, but accuracy matters more.';
+
+  @override
+  String get ixProblemBadge => 'Problem Solving';
+
+  @override
+  String get ixProblemTitle => 'Think it Through';
+
+  @override
+  String get ixProblemSub =>
+      'Solve puzzles and patterns. If you miss, we will help you think.';
+
+  @override
+  String get ixProblemRounds => '8 rounds';
+
+  @override
+  String get ixProblemTip => 'Think before you tap. Quality over speed.';
+
+  @override
+  String get ixProblemStep1Title => 'Read the puzzle';
+
+  @override
+  String get ixProblemStep1Hint =>
+      'Patterns, logic, and odd-one-out puzzles will appear.';
+
+  @override
+  String get ixProblemStep2Title => 'Try your answer';
+
+  @override
+  String get ixProblemStep2Hint => 'If wrong, you can try again.';
+
+  @override
+  String get ixProblemStep3Title => 'Learn from hints';
+
+  @override
+  String get ixProblemStep3Hint =>
+      'Two hints are available. After that, we show explanation.';
+
+  @override
+  String get ixVisualBadge => 'Visual Track';
+
+  @override
+  String get ixVisualTitle => 'Match the Shape';
+
+  @override
+  String get ixVisualSub =>
+      'Identify the shape that matches the target — even if rotated.';
+
+  @override
+  String get ixVisualRounds => '8 rounds';
+
+  @override
+  String get ixVisualTip => 'Compare mentally — rotate the shape in your mind.';
+
+  @override
+  String get ixVisualStep1Title => 'Look at the target';
+
+  @override
+  String get ixVisualStep1Hint => 'A shape appears at the top of the screen.';
+
+  @override
+  String get ixVisualStep2Title => 'Find the match';
+
+  @override
+  String get ixVisualStep2Hint => 'Choose the option that matches it.';
+
+  @override
+  String get ixVisualStep3Title => 'Watch for tricks';
+
+  @override
+  String get ixVisualStep3Hint => 'Some options are rotated or mirrored.';
+
+  @override
+  String get ixReasoningBadge => 'Reasoning Track';
+
+  @override
+  String get ixReasoningTitle => 'Think & Reason';
+
+  @override
+  String get ixReasoningSub =>
+      'Mix of numerical, language, and conceptual reasoning.';
+
+  @override
+  String get ixReasoningRounds => '8 rounds';
+
+  @override
+  String get ixReasoningTip =>
+      'Read carefully. For patterns, look at the difference between numbers first.';
+
+  @override
+  String get ixReasoningStep1Title => 'Solve quick problems';
+
+  @override
+  String get ixReasoningStep1Hint =>
+      'You\'ll see math, patterns, and word problems.';
+
+  @override
+  String get ixReasoningStep2Title => 'Read & remember';
+
+  @override
+  String get ixReasoningStep2Hint =>
+      'Sometimes you\'ll read a story and answer questions about it.';
+
+  @override
+  String get ixReasoningStep3Title => 'Think it through';
+
+  @override
+  String get ixReasoningStep3Hint =>
+      'Logic puzzles and riddles will test your reasoning.';
+
+  @override
+  String get plGetReady => 'Get ready...';
+
+  @override
+  String get plYourTurn => 'Your turn!';
+
+  @override
+  String get plCorrect => 'Correct!';
+
+  @override
+  String get plWrong => 'Oops! Wrong';
+
+  @override
+  String get plPickMissing => 'Pick the missing ones';
+
+  @override
+  String get plSelectedLabel => 'Selected:';
+
+  @override
+  String get plWatch => 'Watch carefully...';
+
+  @override
+  String get plCountdownLabel => 'Get ready to start';
+
+  @override
+  String get plLevelUpTitle => 'Correct!';
+
+  @override
+  String get plLevelUpSub => 'Next question coming up...';
+
+  @override
+  String get plGameOverTitle => 'Great effort!';
+
+  @override
+  String get plGameOverSub => 'You completed the exercise.';
+
+  @override
+  String get plScore => 'Score';
+
+  @override
+  String get plCorrectCount => 'Correct';
+
+  @override
+  String get plFinishExercise => 'Finish Exercise';
+
+  @override
+  String get plVsLastTime => 'vs last time:';
+
+  @override
+  String get plNoRecord => 'First time!';
+
+  @override
+  String get plQNumber => 'Question';
+
+  @override
+  String get plMins => 'min';
+
+  @override
+  String get plRedCircles => 'Red Circles';
+
+  @override
+  String get plBlueSquares => 'Blue Squares';
+
+  @override
+  String get plGreenTriangles => 'Green Triangles';
+
+  @override
+  String get plYellowCircles => 'Yellow Circles';
+
+  @override
+  String get plPurpleSquares => 'Purple Squares';
+
+  @override
+  String get plTypeMath => 'Math';
+
+  @override
+  String get plTypePattern => 'Pattern';
+
+  @override
+  String get plTypeCompare => 'Comparison';
+
+  @override
+  String get plTypeLogic => 'Logic';
+
+  @override
+  String get scHeroTitle => 'Session Complete!';
+
+  @override
+  String get scHeroDesc =>
+      'You finished all your exercises for today. Great job!';
+
+  @override
+  String get scStatScoreLabel => 'Total Score';
+
+  @override
+  String get scStatExercisesLabel => 'Exercises';
+
+  @override
+  String get scStatAccuracyLabel => 'Accuracy';
+
+  @override
+  String get scStatTimeLabel => 'Total Time';
+
+  @override
+  String get scStatTimeUnit => 'min';
+
+  @override
+  String get scSessionCompareTitle => 'Session Improvement';
+
+  @override
+  String get scWeeklyCompareTitle => 'vs Last Week';
+
+  @override
+  String get scOverallCompareTitle => 'Overall Progress';
+
+  @override
+  String get scExercisesSectionTitle => 'Today\'s Exercises';
+
+  @override
+  String get scSessBeforeLabel => 'Before Session';
+
+  @override
+  String get scSessAfterLabel => 'After Session';
+
+  @override
+  String get scWeekLastLabel => 'Last Week';
+
+  @override
+  String get scWeekThisLabel => 'This Week';
+
+  @override
+  String get scOverallStartLabel => 'Started';
+
+  @override
+  String get scOverallNowLabel => 'Now';
+
+  @override
+  String get scAiLabel => 'AI Insight';
+
+  @override
+  String get scHomeLabel => 'Back to Home';
+
+  @override
+  String get scMins => 'min';
+
+  @override
+  String get scInsightGreat =>
+      'Excellent session! Your accuracy was strong across the board. Keep this rhythm going.';
+
+  @override
+  String get scInsightGood =>
+      'Solid work today. You\'re making steady progress — consistency is key.';
+
+  @override
+  String get scInsightLow =>
+      'Every session counts. Focus on accuracy over speed and you\'ll see improvement soon.';
+
+  @override
+  String get scInsightImproved =>
+      'Great improvement from your last session! Keep it up.';
+
+  @override
+  String get scInsightSame => 'Consistent performance — that\'s a good sign.';
+
+  @override
+  String scInsightNeedFocus(String skill) {
+    return '$skill needs more practice. We\'ll prioritize it next time.';
+  }
+
+  @override
+  String get plExitConfirm => 'Exit exercise? Your progress will be lost.';
+
+  @override
+  String get pgPageTitle => 'Your Progress';
+
+  @override
+  String get pgPageSub => 'Track how your cognitive skills evolve over time.';
+
+  @override
+  String get pgTab4w => '4 Weeks';
+
+  @override
+  String get pgTab8w => '8 Weeks';
+
+  @override
+  String get pgTabAll => 'All Time';
+
+  @override
+  String get pgStatSessionsLabel => 'Sessions';
+
+  @override
+  String get pgStatTimeLabel => 'Total Time';
+
+  @override
+  String get pgStatImproveLabel => 'Improvement';
+
+  @override
+  String get pgStatStreakLabel => 'Day Streak';
+
+  @override
+  String get pgStatTimeUnit => 'min';
+
+  @override
+  String get pgChartSectionTitle => 'Weekly Progress';
+
+  @override
+  String get pgInsightsSectionTitle => 'Insights';
+
+  @override
+  String get pgSkillsSectionTitle => 'Skills Breakdown';
+
+  @override
+  String get pgHistorySectionTitle => 'Recent Sessions';
+
+  @override
+  String get pgReassessTitle => 'Time to Reassess';
+
+  @override
+  String get pgReassessSub =>
+      'Let\'s check how your cognitive performance has changed.';
+
+  @override
+  String get pgReassessBtn => 'Reassess';
+
+  @override
+  String get pgWeekLabel => 'Week';
+
+  @override
+  String get pgFirstLabel => 'First';
+
+  @override
+  String get pgCurrentLabel => 'Now';
+
+  @override
+  String get pgNoHistory => 'No sessions yet';
+
+  @override
+  String get pgToday => 'Today';
+
+  @override
+  String get pgYesterday => 'Yesterday';
+
+  @override
+  String get pgDaysAgo => 'days ago';
+
+  @override
+  String get pgExercises => 'ex.';
+
+  @override
+  String get pgInsStreak => 'Day Streak';
+
+  @override
+  String get pgInsBest => 'Best Week';
+
+  @override
+  String get pgInsWeak => 'Needs Focus';
+
+  @override
+  String get pgInsImproved => 'Most Improved';
+
+  @override
+  String get pdParentBadge => 'Parent Dashboard';
+
+  @override
+  String get pdSkillsSectionTitle => 'Cognitive Skills';
+
+  @override
+  String get pdScheduleSectionTitle => 'This Week';
+
+  @override
+  String get pdStatCompletedLabel => 'Completed';
+
+  @override
+  String get pdStatMissedLabel => 'Missed';
+
+  @override
+  String get pdStatStreakLabel => 'Streak';
+
+  @override
+  String get pdStatAccuracyLabel => 'Accuracy';
+
+  @override
+  String get pdStatStreakUnit => 'days';
+
+  @override
+  String get pdAiLabel => 'AI Insight for Parents';
+
+  @override
+  String get pdYears => 'years';
+
+  @override
+  String get pdLevel => 'Level';
+
+  @override
+  String get pdToday => 'Today';
+
+  @override
+  String get pdDone => 'Done';
+
+  @override
+  String get pdMissed => 'Missed';
+
+  @override
+  String get pdUpcoming => 'Upcoming';
+
+  @override
+  String get pdRest => 'Rest';
+
+  @override
+  String get pdNoChild => 'No child profile found';
+
+  @override
+  String get pdInsightHigh =>
+      'Your child is doing really well! Keep supporting the daily routine.';
+
+  @override
+  String get pdInsightMid =>
+      'Your child is making steady progress. A little encouragement goes a long way.';
+
+  @override
+  String get pdInsightLow =>
+      'Your child is getting started. Short, consistent sessions will help build the habit.';
+
+  @override
+  String get pdDay0 => 'Sun';
+
+  @override
+  String get pdDay1 => 'Mon';
+
+  @override
+  String get pdDay2 => 'Tue';
+
+  @override
+  String get pdDay3 => 'Wed';
+
+  @override
+  String get pdDay4 => 'Thu';
+
+  @override
+  String get pdDay5 => 'Fri';
+
+  @override
+  String get pdDay6 => 'Sat';
+
+  @override
+  String get mbBadgeText => 'Personal Memory Bank';
+
+  @override
+  String get mbHeaderTitle => 'Build their memory bank';
+
+  @override
+  String get mbHeaderSub =>
+      'Add important people, places, and moments. The AI will use these to create personalized memory exercises.';
+
+  @override
+  String get mbProgressLabel => 'Completeness';
+
+  @override
+  String get mbProgressHint =>
+      'Add at least 2 items in each category for best results.';
+
+  @override
+  String get mbCatPeople => 'Important People';
+
+  @override
+  String get mbCatPlaces => 'Important Places';
+
+  @override
+  String get mbCatEvents => 'Important Events';
+
+  @override
+  String get mbCatThings => 'Favorite Things';
+
+  @override
+  String get mbCatDates => 'Important Dates';
+
+  @override
+  String get mbAddPerson => 'Add Person';
+
+  @override
+  String get mbAddPlace => 'Add Place';
+
+  @override
+  String get mbAddEvent => 'Add Event';
+
+  @override
+  String get mbAddThing => 'Add Favorite';
+
+  @override
+  String get mbAddDate => 'Add Date';
+
+  @override
+  String get mbEmpty => 'Empty';
+
+  @override
+  String get mbItemsCount => 'items';
+
+  @override
+  String get mbItemCount => 'item';
+
+  @override
+  String get mbInfoText =>
+      'This information is stored securely and used only to generate personalized memory exercises.';
+
+  @override
+  String get mbContinue => 'Continue';
+
+  @override
+  String get mbSkip => 'Skip for now';
+
+  @override
+  String get amBadgePerson => 'Add Person';
+
+  @override
+  String get amTitlePerson => 'New Person';
+
+  @override
+  String get amSubPerson => 'Add someone important to their memory bank.';
+
+  @override
+  String get amBadgePlace => 'Add Place';
+
+  @override
+  String get amTitlePlace => 'New Place';
+
+  @override
+  String get amSubPlace => 'Add an important place they know and love.';
+
+  @override
+  String get amBadgeEvent => 'Add Event';
+
+  @override
+  String get amTitleEvent => 'New Event';
+
+  @override
+  String get amSubEvent => 'Add a meaningful moment in their life.';
+
+  @override
+  String get amBadgeThing => 'Add Favorite';
+
+  @override
+  String get amTitleThing => 'New Favorite';
+
+  @override
+  String get amSubThing => 'Add something they love or enjoy.';
+
+  @override
+  String get amBadgeDate => 'Add Date';
+
+  @override
+  String get amTitleDate => 'New Date';
+
+  @override
+  String get amSubDate => 'Add an important date to remember.';
+
+  @override
+  String get amPhotoText => 'Add Photo';
+
+  @override
+  String get amPhotoHint => 'Optional, a photo makes it memorable';
+
+  @override
+  String get amLabelName => 'Name';
+
+  @override
+  String get amLabelRelationship => 'Relationship to You';
+
+  @override
+  String get amLabelDate => 'Date';
+
+  @override
+  String get amLabelDescription => 'Description';
+
+  @override
+  String get amOptional => '(optional)';
+
+  @override
+  String get amRelParent => 'Parent';
+
+  @override
+  String get amRelGrandparent => 'Grandparent';
+
+  @override
+  String get amRelChild => 'Child';
+
+  @override
+  String get amRelSibling => 'Sibling';
+
+  @override
+  String get amRelSpouse => 'Spouse';
+
+  @override
+  String get amRelFriend => 'Friend';
+
+  @override
+  String get amRelOther => 'Other';
+
+  @override
+  String get amSave => 'Save';
+
+  @override
+  String get amCancel => 'Cancel';
+
+  @override
+  String get amSaved => 'Saved successfully!';
+
+  @override
+  String get amErrName => 'Please enter a name';
+
+  @override
+  String get amErrRelationship => 'Please select a relationship';
+
+  @override
+  String get amPhotoTooLarge => 'Image is too large. Max 2MB.';
+
+  @override
+  String get payHeaderTitle => 'Complete Payment';
+
+  @override
+  String get payHeaderDesc =>
+      'You\'re one step away from unlocking your weekly schedule.';
+
+  @override
+  String get paySummaryProductLabel => 'Product';
+
+  @override
+  String get paySummaryProductValue => 'Weekly Schedule';
+
+  @override
+  String get paySummaryTypeLabel => 'Type';
+
+  @override
+  String get paySummaryTypeValue => 'One-time purchase';
+
+  @override
+  String get paySummaryTotalLabel => 'Total';
+
+  @override
+  String get payMethodsLabel => 'Payment Method';
+
+  @override
+  String get payMethodCardName => 'Credit / Debit Card';
+
+  @override
+  String get payMethodCardDesc => 'Visa, Mastercard, etc.';
+
+  @override
+  String get payMethodAppleName => 'Apple Pay';
+
+  @override
+  String get payMethodAppleDesc => 'Fast & secure';
+
+  @override
+  String get payMethodPaypalName => 'PayPal';
+
+  @override
+  String get payMethodPaypalDesc => 'Use your PayPal account';
+
+  @override
+  String get payLabelCardNumber => 'Card Number';
+
+  @override
+  String get payLabelCardName => 'Cardholder Name';
+
+  @override
+  String get payLabelExpiry => 'Expiry';
+
+  @override
+  String get payLabelCvc => 'CVC';
+
+  @override
+  String get paySecurityText =>
+      'Your payment information is encrypted and secure';
+
+  @override
+  String get payPayLabel => 'Pay \$4.99';
+
+  @override
+  String get payCancelLabel => 'Cancel';
+
+  @override
+  String get paySkipLabel => 'Skip for now';
+
+  @override
+  String get paySuccessTitle => 'Payment Successful!';
+
+  @override
+  String get paySuccessDesc =>
+      'Your weekly schedule is now unlocked. Taking you home...';
 }

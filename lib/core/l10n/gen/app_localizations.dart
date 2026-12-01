@@ -1915,6 +1915,1818 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The payment screen is not part of this build yet.'**
   String get wsPaymentStub;
+
+  /// No description provided for @stSectionAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Profile'**
+  String get stSectionAdmin;
+
+  /// No description provided for @stSectionPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People I Care For'**
+  String get stSectionPeople;
+
+  /// No description provided for @stSectionApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App Settings'**
+  String get stSectionApp;
+
+  /// No description provided for @stSectionAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get stSectionAccount;
+
+  /// No description provided for @stLabelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get stLabelName;
+
+  /// No description provided for @stLabelAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get stLabelAge;
+
+  /// No description provided for @stNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get stNotSet;
+
+  /// No description provided for @stNoPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'No people added yet'**
+  String get stNoPeople;
+
+  /// No description provided for @stNoPeopleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add someone you care for to get started.'**
+  String get stNoPeopleHint;
+
+  /// No description provided for @stAddPersonBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Another Person'**
+  String get stAddPersonBtn;
+
+  /// No description provided for @stLabelLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'App Language'**
+  String get stLabelLanguage;
+
+  /// No description provided for @stLabelVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Mode'**
+  String get stLabelVoice;
+
+  /// No description provided for @stLabelVoiceValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Read Personal Memory aloud'**
+  String get stLabelVoiceValue;
+
+  /// No description provided for @stLabelFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Font Size'**
+  String get stLabelFont;
+
+  /// No description provided for @stLabelFontValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust text size'**
+  String get stLabelFontValue;
+
+  /// No description provided for @stLabelNotif.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get stLabelNotif;
+
+  /// No description provided for @stLabelNotifValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminders and reports'**
+  String get stLabelNotifValue;
+
+  /// No description provided for @stLabelLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get stLabelLogout;
+
+  /// No description provided for @stLabelLogoutValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of your account'**
+  String get stLabelLogoutValue;
+
+  /// No description provided for @stLabelDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get stLabelDelete;
+
+  /// No description provided for @stLabelDeleteValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently remove all data'**
+  String get stLabelDeleteValue;
+
+  /// No description provided for @stEditNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Name'**
+  String get stEditNameTitle;
+
+  /// No description provided for @stEditNameText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your new name.'**
+  String get stEditNameText;
+
+  /// No description provided for @stEditEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Email'**
+  String get stEditEmailTitle;
+
+  /// No description provided for @stEditEmailText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your new email.'**
+  String get stEditEmailText;
+
+  /// No description provided for @stEditAgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Age'**
+  String get stEditAgeTitle;
+
+  /// No description provided for @stEditAgeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your age (6-120).'**
+  String get stEditAgeText;
+
+  /// No description provided for @stSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get stSave;
+
+  /// No description provided for @stCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get stCancel;
+
+  /// No description provided for @stConfirmDeletePersonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this person?'**
+  String get stConfirmDeletePersonTitle;
+
+  /// No description provided for @stConfirmDeletePersonText.
+  ///
+  /// In en, this message translates to:
+  /// **'All their data, memory bank, and training plan will be permanently removed.'**
+  String get stConfirmDeletePersonText;
+
+  /// No description provided for @stConfirmDeletePersonConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get stConfirmDeletePersonConfirm;
+
+  /// No description provided for @stConfirmLogoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out?'**
+  String get stConfirmLogoutTitle;
+
+  /// No description provided for @stConfirmLogoutText.
+  ///
+  /// In en, this message translates to:
+  /// **'You can sign back in anytime.'**
+  String get stConfirmLogoutText;
+
+  /// No description provided for @stConfirmLogoutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get stConfirmLogoutConfirm;
+
+  /// No description provided for @stConfirmDeleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get stConfirmDeleteAccountTitle;
+
+  /// No description provided for @stConfirmDeleteAccountText.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently delete your account and all data. This cannot be undone.'**
+  String get stConfirmDeleteAccountText;
+
+  /// No description provided for @stConfirmDeleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get stConfirmDeleteAccountConfirm;
+
+  /// No description provided for @stSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get stSaved;
+
+  /// No description provided for @stLanguageChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Language changed'**
+  String get stLanguageChanged;
+
+  /// No description provided for @stPersonDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Person deleted'**
+  String get stPersonDeleted;
+
+  /// No description provided for @stInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email'**
+  String get stInvalidEmail;
+
+  /// No description provided for @stInvalidAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age must be 6-120'**
+  String get stInvalidAge;
+
+  /// No description provided for @cpHeadingEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String cpHeadingEdit(String name);
+
+  /// No description provided for @cpSubEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Update their information to keep their training personalized.'**
+  String get cpSubEdit;
+
+  /// No description provided for @ixSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to play'**
+  String get ixSectionTitle;
+
+  /// No description provided for @ixTipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Tip'**
+  String get ixTipLabel;
+
+  /// No description provided for @ixStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Exercise'**
+  String get ixStartLabel;
+
+  /// No description provided for @ixDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get ixDuration;
+
+  /// No description provided for @ixRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds'**
+  String get ixRounds;
+
+  /// No description provided for @ixMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get ixMode;
+
+  /// No description provided for @ixDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get ixDifficulty;
+
+  /// No description provided for @ixLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get ixLevel;
+
+  /// No description provided for @ixMin.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get ixMin;
+
+  /// No description provided for @ixAdaptive.
+  ///
+  /// In en, this message translates to:
+  /// **'Adaptive'**
+  String get ixAdaptive;
+
+  /// No description provided for @ixLoadingText.
+  ///
+  /// In en, this message translates to:
+  /// **'All done! Taking you to your summary...'**
+  String get ixLoadingText;
+
+  /// No description provided for @ixMemoryBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory Track'**
+  String get ixMemoryBadge;
+
+  /// No description provided for @ixMemoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sequence Memory'**
+  String get ixMemoryTitle;
+
+  /// No description provided for @ixMemorySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember the sequence of items in the correct order.'**
+  String get ixMemorySub;
+
+  /// No description provided for @ixMemoryRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'8 rounds'**
+  String get ixMemoryRounds;
+
+  /// No description provided for @ixMemoryTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Take your time. Accuracy is more important than speed here.'**
+  String get ixMemoryTip;
+
+  /// No description provided for @ixMemoryStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the sequence'**
+  String get ixMemoryStep1Title;
+
+  /// No description provided for @ixMemoryStep1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'A series of items will appear one by one — pay close attention to their order.'**
+  String get ixMemoryStep1Hint;
+
+  /// No description provided for @ixMemoryStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat the order'**
+  String get ixMemoryStep2Title;
+
+  /// No description provided for @ixMemoryStep2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the items in the same order you saw them. Take your time.'**
+  String get ixMemoryStep2Hint;
+
+  /// No description provided for @ixMemoryStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up as you go'**
+  String get ixMemoryStep3Title;
+
+  /// No description provided for @ixMemoryStep3Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Get it right and the sequence grows. Miss and we will adjust.'**
+  String get ixMemoryStep3Hint;
+
+  /// No description provided for @ixAttentionBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Attention Track'**
+  String get ixAttentionBadge;
+
+  /// No description provided for @ixAttentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus & Tap'**
+  String get ixAttentionTitle;
+
+  /// No description provided for @ixAttentionSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the correct targets quickly while ignoring the distractors.'**
+  String get ixAttentionSub;
+
+  /// No description provided for @ixAttentionRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'8 rounds'**
+  String get ixAttentionRounds;
+
+  /// No description provided for @ixAttentionTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your eyes moving. Do not fixate on one spot.'**
+  String get ixAttentionTip;
+
+  /// No description provided for @ixAttentionStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the screen'**
+  String get ixAttentionStep1Title;
+
+  /// No description provided for @ixAttentionStep1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shapes will appear in random positions with different colors.'**
+  String get ixAttentionStep1Hint;
+
+  /// No description provided for @ixAttentionStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap only the target'**
+  String get ixAttentionStep2Title;
+
+  /// No description provided for @ixAttentionStep2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignore all other shapes and colors — only the target counts.'**
+  String get ixAttentionStep2Hint;
+
+  /// No description provided for @ixAttentionStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay focused'**
+  String get ixAttentionStep3Title;
+
+  /// No description provided for @ixAttentionStep3Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed matters, but accuracy matters more.'**
+  String get ixAttentionStep3Hint;
+
+  /// No description provided for @ixProblemBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem Solving'**
+  String get ixProblemBadge;
+
+  /// No description provided for @ixProblemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Think it Through'**
+  String get ixProblemTitle;
+
+  /// No description provided for @ixProblemSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve puzzles and patterns. If you miss, we will help you think.'**
+  String get ixProblemSub;
+
+  /// No description provided for @ixProblemRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'8 rounds'**
+  String get ixProblemRounds;
+
+  /// No description provided for @ixProblemTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Think before you tap. Quality over speed.'**
+  String get ixProblemTip;
+
+  /// No description provided for @ixProblemStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the puzzle'**
+  String get ixProblemStep1Title;
+
+  /// No description provided for @ixProblemStep1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns, logic, and odd-one-out puzzles will appear.'**
+  String get ixProblemStep1Hint;
+
+  /// No description provided for @ixProblemStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Try your answer'**
+  String get ixProblemStep2Title;
+
+  /// No description provided for @ixProblemStep2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'If wrong, you can try again.'**
+  String get ixProblemStep2Hint;
+
+  /// No description provided for @ixProblemStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn from hints'**
+  String get ixProblemStep3Title;
+
+  /// No description provided for @ixProblemStep3Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Two hints are available. After that, we show explanation.'**
+  String get ixProblemStep3Hint;
+
+  /// No description provided for @ixVisualBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Visual Track'**
+  String get ixVisualBadge;
+
+  /// No description provided for @ixVisualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match the Shape'**
+  String get ixVisualTitle;
+
+  /// No description provided for @ixVisualSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Identify the shape that matches the target — even if rotated.'**
+  String get ixVisualSub;
+
+  /// No description provided for @ixVisualRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'8 rounds'**
+  String get ixVisualRounds;
+
+  /// No description provided for @ixVisualTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare mentally — rotate the shape in your mind.'**
+  String get ixVisualTip;
+
+  /// No description provided for @ixVisualStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the target'**
+  String get ixVisualStep1Title;
+
+  /// No description provided for @ixVisualStep1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'A shape appears at the top of the screen.'**
+  String get ixVisualStep1Hint;
+
+  /// No description provided for @ixVisualStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the match'**
+  String get ixVisualStep2Title;
+
+  /// No description provided for @ixVisualStep2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the option that matches it.'**
+  String get ixVisualStep2Hint;
+
+  /// No description provided for @ixVisualStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch for tricks'**
+  String get ixVisualStep3Title;
+
+  /// No description provided for @ixVisualStep3Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Some options are rotated or mirrored.'**
+  String get ixVisualStep3Hint;
+
+  /// No description provided for @ixReasoningBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Reasoning Track'**
+  String get ixReasoningBadge;
+
+  /// No description provided for @ixReasoningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Think & Reason'**
+  String get ixReasoningTitle;
+
+  /// No description provided for @ixReasoningSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix of numerical, language, and conceptual reasoning.'**
+  String get ixReasoningSub;
+
+  /// No description provided for @ixReasoningRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'8 rounds'**
+  String get ixReasoningRounds;
+
+  /// No description provided for @ixReasoningTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Read carefully. For patterns, look at the difference between numbers first.'**
+  String get ixReasoningTip;
+
+  /// No description provided for @ixReasoningStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve quick problems'**
+  String get ixReasoningStep1Title;
+
+  /// No description provided for @ixReasoningStep1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll see math, patterns, and word problems.'**
+  String get ixReasoningStep1Hint;
+
+  /// No description provided for @ixReasoningStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Read & remember'**
+  String get ixReasoningStep2Title;
+
+  /// No description provided for @ixReasoningStep2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sometimes you\'ll read a story and answer questions about it.'**
+  String get ixReasoningStep2Hint;
+
+  /// No description provided for @ixReasoningStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Think it through'**
+  String get ixReasoningStep3Title;
+
+  /// No description provided for @ixReasoningStep3Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Logic puzzles and riddles will test your reasoning.'**
+  String get ixReasoningStep3Hint;
+
+  /// No description provided for @plGetReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ready...'**
+  String get plGetReady;
+
+  /// No description provided for @plYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn!'**
+  String get plYourTurn;
+
+  /// No description provided for @plCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get plCorrect;
+
+  /// No description provided for @plWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Oops! Wrong'**
+  String get plWrong;
+
+  /// No description provided for @plPickMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the missing ones'**
+  String get plPickMissing;
+
+  /// No description provided for @plSelectedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected:'**
+  String get plSelectedLabel;
+
+  /// No description provided for @plWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch carefully...'**
+  String get plWatch;
+
+  /// No description provided for @plCountdownLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ready to start'**
+  String get plCountdownLabel;
+
+  /// No description provided for @plLevelUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get plLevelUpTitle;
+
+  /// No description provided for @plLevelUpSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question coming up...'**
+  String get plLevelUpSub;
+
+  /// No description provided for @plGameOverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Great effort!'**
+  String get plGameOverTitle;
+
+  /// No description provided for @plGameOverSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You completed the exercise.'**
+  String get plGameOverSub;
+
+  /// No description provided for @plScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get plScore;
+
+  /// No description provided for @plCorrectCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get plCorrectCount;
+
+  /// No description provided for @plFinishExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish Exercise'**
+  String get plFinishExercise;
+
+  /// No description provided for @plVsLastTime.
+  ///
+  /// In en, this message translates to:
+  /// **'vs last time:'**
+  String get plVsLastTime;
+
+  /// No description provided for @plNoRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'First time!'**
+  String get plNoRecord;
+
+  /// No description provided for @plQNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get plQNumber;
+
+  /// No description provided for @plMins.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get plMins;
+
+  /// No description provided for @plRedCircles.
+  ///
+  /// In en, this message translates to:
+  /// **'Red Circles'**
+  String get plRedCircles;
+
+  /// No description provided for @plBlueSquares.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue Squares'**
+  String get plBlueSquares;
+
+  /// No description provided for @plGreenTriangles.
+  ///
+  /// In en, this message translates to:
+  /// **'Green Triangles'**
+  String get plGreenTriangles;
+
+  /// No description provided for @plYellowCircles.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow Circles'**
+  String get plYellowCircles;
+
+  /// No description provided for @plPurpleSquares.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple Squares'**
+  String get plPurpleSquares;
+
+  /// No description provided for @plTypeMath.
+  ///
+  /// In en, this message translates to:
+  /// **'Math'**
+  String get plTypeMath;
+
+  /// No description provided for @plTypePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern'**
+  String get plTypePattern;
+
+  /// No description provided for @plTypeCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison'**
+  String get plTypeCompare;
+
+  /// No description provided for @plTypeLogic.
+  ///
+  /// In en, this message translates to:
+  /// **'Logic'**
+  String get plTypeLogic;
+
+  /// No description provided for @scHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session Complete!'**
+  String get scHeroTitle;
+
+  /// No description provided for @scHeroDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished all your exercises for today. Great job!'**
+  String get scHeroDesc;
+
+  /// No description provided for @scStatScoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Score'**
+  String get scStatScoreLabel;
+
+  /// No description provided for @scStatExercisesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get scStatExercisesLabel;
+
+  /// No description provided for @scStatAccuracyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get scStatAccuracyLabel;
+
+  /// No description provided for @scStatTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Time'**
+  String get scStatTimeLabel;
+
+  /// No description provided for @scStatTimeUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get scStatTimeUnit;
+
+  /// No description provided for @scSessionCompareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session Improvement'**
+  String get scSessionCompareTitle;
+
+  /// No description provided for @scWeeklyCompareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'vs Last Week'**
+  String get scWeeklyCompareTitle;
+
+  /// No description provided for @scOverallCompareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall Progress'**
+  String get scOverallCompareTitle;
+
+  /// No description provided for @scExercisesSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Exercises'**
+  String get scExercisesSectionTitle;
+
+  /// No description provided for @scSessBeforeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Before Session'**
+  String get scSessBeforeLabel;
+
+  /// No description provided for @scSessAfterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'After Session'**
+  String get scSessAfterLabel;
+
+  /// No description provided for @scWeekLastLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Week'**
+  String get scWeekLastLabel;
+
+  /// No description provided for @scWeekThisLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This Week'**
+  String get scWeekThisLabel;
+
+  /// No description provided for @scOverallStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get scOverallStartLabel;
+
+  /// No description provided for @scOverallNowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get scOverallNowLabel;
+
+  /// No description provided for @scAiLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Insight'**
+  String get scAiLabel;
+
+  /// No description provided for @scHomeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get scHomeLabel;
+
+  /// No description provided for @scMins.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get scMins;
+
+  /// No description provided for @scInsightGreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent session! Your accuracy was strong across the board. Keep this rhythm going.'**
+  String get scInsightGreat;
+
+  /// No description provided for @scInsightGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid work today. You\'re making steady progress — consistency is key.'**
+  String get scInsightGood;
+
+  /// No description provided for @scInsightLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Every session counts. Focus on accuracy over speed and you\'ll see improvement soon.'**
+  String get scInsightLow;
+
+  /// No description provided for @scInsightImproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Great improvement from your last session! Keep it up.'**
+  String get scInsightImproved;
+
+  /// No description provided for @scInsightSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Consistent performance — that\'s a good sign.'**
+  String get scInsightSame;
+
+  /// No description provided for @scInsightNeedFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'{skill} needs more practice. We\'ll prioritize it next time.'**
+  String scInsightNeedFocus(String skill);
+
+  /// No description provided for @plExitConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit exercise? Your progress will be lost.'**
+  String get plExitConfirm;
+
+  /// No description provided for @pgPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Progress'**
+  String get pgPageTitle;
+
+  /// No description provided for @pgPageSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Track how your cognitive skills evolve over time.'**
+  String get pgPageSub;
+
+  /// No description provided for @pgTab4w.
+  ///
+  /// In en, this message translates to:
+  /// **'4 Weeks'**
+  String get pgTab4w;
+
+  /// No description provided for @pgTab8w.
+  ///
+  /// In en, this message translates to:
+  /// **'8 Weeks'**
+  String get pgTab8w;
+
+  /// No description provided for @pgTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All Time'**
+  String get pgTabAll;
+
+  /// No description provided for @pgStatSessionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get pgStatSessionsLabel;
+
+  /// No description provided for @pgStatTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Time'**
+  String get pgStatTimeLabel;
+
+  /// No description provided for @pgStatImproveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Improvement'**
+  String get pgStatImproveLabel;
+
+  /// No description provided for @pgStatStreakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Day Streak'**
+  String get pgStatStreakLabel;
+
+  /// No description provided for @pgStatTimeUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get pgStatTimeUnit;
+
+  /// No description provided for @pgChartSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Progress'**
+  String get pgChartSectionTitle;
+
+  /// No description provided for @pgInsightsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get pgInsightsSectionTitle;
+
+  /// No description provided for @pgSkillsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills Breakdown'**
+  String get pgSkillsSectionTitle;
+
+  /// No description provided for @pgHistorySectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Sessions'**
+  String get pgHistorySectionTitle;
+
+  /// No description provided for @pgReassessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to Reassess'**
+  String get pgReassessTitle;
+
+  /// No description provided for @pgReassessSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s check how your cognitive performance has changed.'**
+  String get pgReassessSub;
+
+  /// No description provided for @pgReassessBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reassess'**
+  String get pgReassessBtn;
+
+  /// No description provided for @pgWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get pgWeekLabel;
+
+  /// No description provided for @pgFirstLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'First'**
+  String get pgFirstLabel;
+
+  /// No description provided for @pgCurrentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get pgCurrentLabel;
+
+  /// No description provided for @pgNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions yet'**
+  String get pgNoHistory;
+
+  /// No description provided for @pgToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get pgToday;
+
+  /// No description provided for @pgYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get pgYesterday;
+
+  /// No description provided for @pgDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'days ago'**
+  String get pgDaysAgo;
+
+  /// No description provided for @pgExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'ex.'**
+  String get pgExercises;
+
+  /// No description provided for @pgInsStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Day Streak'**
+  String get pgInsStreak;
+
+  /// No description provided for @pgInsBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Week'**
+  String get pgInsBest;
+
+  /// No description provided for @pgInsWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Focus'**
+  String get pgInsWeak;
+
+  /// No description provided for @pgInsImproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Most Improved'**
+  String get pgInsImproved;
+
+  /// No description provided for @pdParentBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent Dashboard'**
+  String get pdParentBadge;
+
+  /// No description provided for @pdSkillsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cognitive Skills'**
+  String get pdSkillsSectionTitle;
+
+  /// No description provided for @pdScheduleSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This Week'**
+  String get pdScheduleSectionTitle;
+
+  /// No description provided for @pdStatCompletedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get pdStatCompletedLabel;
+
+  /// No description provided for @pdStatMissedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get pdStatMissedLabel;
+
+  /// No description provided for @pdStatStreakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get pdStatStreakLabel;
+
+  /// No description provided for @pdStatAccuracyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get pdStatAccuracyLabel;
+
+  /// No description provided for @pdStatStreakUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get pdStatStreakUnit;
+
+  /// No description provided for @pdAiLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Insight for Parents'**
+  String get pdAiLabel;
+
+  /// No description provided for @pdYears.
+  ///
+  /// In en, this message translates to:
+  /// **'years'**
+  String get pdYears;
+
+  /// No description provided for @pdLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get pdLevel;
+
+  /// No description provided for @pdToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get pdToday;
+
+  /// No description provided for @pdDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get pdDone;
+
+  /// No description provided for @pdMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get pdMissed;
+
+  /// No description provided for @pdUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get pdUpcoming;
+
+  /// No description provided for @pdRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get pdRest;
+
+  /// No description provided for @pdNoChild.
+  ///
+  /// In en, this message translates to:
+  /// **'No child profile found'**
+  String get pdNoChild;
+
+  /// No description provided for @pdInsightHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Your child is doing really well! Keep supporting the daily routine.'**
+  String get pdInsightHigh;
+
+  /// No description provided for @pdInsightMid.
+  ///
+  /// In en, this message translates to:
+  /// **'Your child is making steady progress. A little encouragement goes a long way.'**
+  String get pdInsightMid;
+
+  /// No description provided for @pdInsightLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your child is getting started. Short, consistent sessions will help build the habit.'**
+  String get pdInsightLow;
+
+  /// No description provided for @pdDay0.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get pdDay0;
+
+  /// No description provided for @pdDay1.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get pdDay1;
+
+  /// No description provided for @pdDay2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get pdDay2;
+
+  /// No description provided for @pdDay3.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get pdDay3;
+
+  /// No description provided for @pdDay4.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get pdDay4;
+
+  /// No description provided for @pdDay5.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get pdDay5;
+
+  /// No description provided for @pdDay6.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get pdDay6;
+
+  /// No description provided for @mbBadgeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Memory Bank'**
+  String get mbBadgeText;
+
+  /// No description provided for @mbHeaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Build their memory bank'**
+  String get mbHeaderTitle;
+
+  /// No description provided for @mbHeaderSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Add important people, places, and moments. The AI will use these to create personalized memory exercises.'**
+  String get mbHeaderSub;
+
+  /// No description provided for @mbProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Completeness'**
+  String get mbProgressLabel;
+
+  /// No description provided for @mbProgressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least 2 items in each category for best results.'**
+  String get mbProgressHint;
+
+  /// No description provided for @mbCatPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Important People'**
+  String get mbCatPeople;
+
+  /// No description provided for @mbCatPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Important Places'**
+  String get mbCatPlaces;
+
+  /// No description provided for @mbCatEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Important Events'**
+  String get mbCatEvents;
+
+  /// No description provided for @mbCatThings.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite Things'**
+  String get mbCatThings;
+
+  /// No description provided for @mbCatDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Important Dates'**
+  String get mbCatDates;
+
+  /// No description provided for @mbAddPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Person'**
+  String get mbAddPerson;
+
+  /// No description provided for @mbAddPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Place'**
+  String get mbAddPlace;
+
+  /// No description provided for @mbAddEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Event'**
+  String get mbAddEvent;
+
+  /// No description provided for @mbAddThing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Favorite'**
+  String get mbAddThing;
+
+  /// No description provided for @mbAddDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Date'**
+  String get mbAddDate;
+
+  /// No description provided for @mbEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty'**
+  String get mbEmpty;
+
+  /// No description provided for @mbItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'items'**
+  String get mbItemsCount;
+
+  /// No description provided for @mbItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'item'**
+  String get mbItemCount;
+
+  /// No description provided for @mbInfoText.
+  ///
+  /// In en, this message translates to:
+  /// **'This information is stored securely and used only to generate personalized memory exercises.'**
+  String get mbInfoText;
+
+  /// No description provided for @mbContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get mbContinue;
+
+  /// No description provided for @mbSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get mbSkip;
+
+  /// No description provided for @amBadgePerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Person'**
+  String get amBadgePerson;
+
+  /// No description provided for @amTitlePerson.
+  ///
+  /// In en, this message translates to:
+  /// **'New Person'**
+  String get amTitlePerson;
+
+  /// No description provided for @amSubPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Add someone important to their memory bank.'**
+  String get amSubPerson;
+
+  /// No description provided for @amBadgePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Place'**
+  String get amBadgePlace;
+
+  /// No description provided for @amTitlePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'New Place'**
+  String get amTitlePlace;
+
+  /// No description provided for @amSubPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an important place they know and love.'**
+  String get amSubPlace;
+
+  /// No description provided for @amBadgeEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Event'**
+  String get amBadgeEvent;
+
+  /// No description provided for @amTitleEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'New Event'**
+  String get amTitleEvent;
+
+  /// No description provided for @amSubEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a meaningful moment in their life.'**
+  String get amSubEvent;
+
+  /// No description provided for @amBadgeThing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Favorite'**
+  String get amBadgeThing;
+
+  /// No description provided for @amTitleThing.
+  ///
+  /// In en, this message translates to:
+  /// **'New Favorite'**
+  String get amTitleThing;
+
+  /// No description provided for @amSubThing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add something they love or enjoy.'**
+  String get amSubThing;
+
+  /// No description provided for @amBadgeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Date'**
+  String get amBadgeDate;
+
+  /// No description provided for @amTitleDate.
+  ///
+  /// In en, this message translates to:
+  /// **'New Date'**
+  String get amTitleDate;
+
+  /// No description provided for @amSubDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an important date to remember.'**
+  String get amSubDate;
+
+  /// No description provided for @amPhotoText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Photo'**
+  String get amPhotoText;
+
+  /// No description provided for @amPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional, a photo makes it memorable'**
+  String get amPhotoHint;
+
+  /// No description provided for @amLabelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get amLabelName;
+
+  /// No description provided for @amLabelRelationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship to You'**
+  String get amLabelRelationship;
+
+  /// No description provided for @amLabelDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get amLabelDate;
+
+  /// No description provided for @amLabelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get amLabelDescription;
+
+  /// No description provided for @amOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'(optional)'**
+  String get amOptional;
+
+  /// No description provided for @amRelParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent'**
+  String get amRelParent;
+
+  /// No description provided for @amRelGrandparent.
+  ///
+  /// In en, this message translates to:
+  /// **'Grandparent'**
+  String get amRelGrandparent;
+
+  /// No description provided for @amRelChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Child'**
+  String get amRelChild;
+
+  /// No description provided for @amRelSibling.
+  ///
+  /// In en, this message translates to:
+  /// **'Sibling'**
+  String get amRelSibling;
+
+  /// No description provided for @amRelSpouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Spouse'**
+  String get amRelSpouse;
+
+  /// No description provided for @amRelFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend'**
+  String get amRelFriend;
+
+  /// No description provided for @amRelOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get amRelOther;
+
+  /// No description provided for @amSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get amSave;
+
+  /// No description provided for @amCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get amCancel;
+
+  /// No description provided for @amSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved successfully!'**
+  String get amSaved;
+
+  /// No description provided for @amErrName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a name'**
+  String get amErrName;
+
+  /// No description provided for @amErrRelationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a relationship'**
+  String get amErrRelationship;
+
+  /// No description provided for @amPhotoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Image is too large. Max 2MB.'**
+  String get amPhotoTooLarge;
+
+  /// No description provided for @payHeaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Payment'**
+  String get payHeaderTitle;
+
+  /// No description provided for @payHeaderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re one step away from unlocking your weekly schedule.'**
+  String get payHeaderDesc;
+
+  /// No description provided for @paySummaryProductLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get paySummaryProductLabel;
+
+  /// No description provided for @paySummaryProductValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Schedule'**
+  String get paySummaryProductValue;
+
+  /// No description provided for @paySummaryTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get paySummaryTypeLabel;
+
+  /// No description provided for @paySummaryTypeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time purchase'**
+  String get paySummaryTypeValue;
+
+  /// No description provided for @paySummaryTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get paySummaryTotalLabel;
+
+  /// No description provided for @payMethodsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Method'**
+  String get payMethodsLabel;
+
+  /// No description provided for @payMethodCardName.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit / Debit Card'**
+  String get payMethodCardName;
+
+  /// No description provided for @payMethodCardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa, Mastercard, etc.'**
+  String get payMethodCardDesc;
+
+  /// No description provided for @payMethodAppleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Pay'**
+  String get payMethodAppleName;
+
+  /// No description provided for @payMethodAppleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast & secure'**
+  String get payMethodAppleDesc;
+
+  /// No description provided for @payMethodPaypalName.
+  ///
+  /// In en, this message translates to:
+  /// **'PayPal'**
+  String get payMethodPaypalName;
+
+  /// No description provided for @payMethodPaypalDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your PayPal account'**
+  String get payMethodPaypalDesc;
+
+  /// No description provided for @payLabelCardNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Card Number'**
+  String get payLabelCardNumber;
+
+  /// No description provided for @payLabelCardName.
+  ///
+  /// In en, this message translates to:
+  /// **'Cardholder Name'**
+  String get payLabelCardName;
+
+  /// No description provided for @payLabelExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry'**
+  String get payLabelExpiry;
+
+  /// No description provided for @payLabelCvc.
+  ///
+  /// In en, this message translates to:
+  /// **'CVC'**
+  String get payLabelCvc;
+
+  /// No description provided for @paySecurityText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment information is encrypted and secure'**
+  String get paySecurityText;
+
+  /// No description provided for @payPayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay \$4.99'**
+  String get payPayLabel;
+
+  /// No description provided for @payCancelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get payCancelLabel;
+
+  /// No description provided for @paySkipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get paySkipLabel;
+
+  /// No description provided for @paySuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Successful!'**
+  String get paySuccessTitle;
+
+  /// No description provided for @paySuccessDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weekly schedule is now unlocked. Taking you home...'**
+  String get paySuccessDesc;
 }
 
 class _AppLocalizationsDelegate

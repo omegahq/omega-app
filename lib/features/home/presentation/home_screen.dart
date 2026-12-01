@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
-import '../../../core/state/locale_controller.dart';
 import '../../../core/theme/omega_tokens.dart';
 import '../../../core/widgets/omega_scaffold.dart';
 import '../../../core/widgets/top_bar.dart';
@@ -113,19 +112,18 @@ class HomeScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
-                HeaderIconButton(
-                  label: l.switchLanguage,
-                  onTap: () => ref.read(localeProvider.notifier).toggle(),
-                  child: Text(l.langCurrentLabel,
-                      style: const TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w700,
-                          color: OmegaPalette.primary)),
-                ),
-                const SizedBox(width: 6),
+                if (profile.isCaregiver) ...[
+                  HeaderIconButton(
+                    label: l.pdParentBadge,
+                    onTap: () => context.push(Routes.parentDashboard),
+                    child: const Icon(Icons.family_restroom_outlined,
+                        size: 17, color: OmegaPalette.navy),
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 HeaderIconButton(
                   label: l.settingsTitle,
-                  onTap: () => _showSettings(context, ref),
+                  onTap: () => context.push(Routes.settings),
                   child: const Icon(Icons.settings_outlined,
                       size: 17, color: OmegaPalette.navy),
                 ),
@@ -192,8 +190,7 @@ class HomeScreen extends ConsumerWidget {
         sessions: sessions,
         isChild: isChild,
         name: name,
-        // STUB: exercise-instructions / exercise-play not ported.
-        onStart: () => _stub(context),
+        onStart: () => context.push(Routes.exerciseInstructions),
       ),
       gap,
       SectionHead(title: l.memorySectionTitle),
@@ -203,7 +200,7 @@ class HomeScreen extends ConsumerWidget {
       SectionHead(
         title: l.progressSectionTitle,
         action: TextButton(
-          onPressed: () => _stub(context),
+          onPressed: () => context.push(Routes.progress),
           child: Text(l.seeAllText),
         ),
       ),
@@ -225,7 +222,7 @@ class HomeScreen extends ConsumerWidget {
               icon: Icons.bar_chart_rounded,
               title: l.quickProgress,
               sub: l.quickProgressSub,
-              onTap: () => _stub(context),
+              onTap: () => context.push(Routes.progress),
             ),
           ),
           const SizedBox(width: 12),
@@ -271,7 +268,7 @@ class HomeScreen extends ConsumerWidget {
                 backgroundColor: OmegaPalette.pink,
                 shape: RoundedRectangleBorder(borderRadius: t.rMd),
               ),
-              onPressed: () => _stub(context),
+              onPressed: () => context.push(Routes.memoryBank),
               child: Text(l.memoryEmptyBtn),
             ),
           ],
@@ -279,9 +276,6 @@ class HomeScreen extends ConsumerWidget {
       ),
     ];
   }
-
-  void _stub(BuildContext context) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).stubNotice)));
 
   Future<void> _startVoice(BuildContext context, WidgetRef ref) async {
     final l = AppLocalizations.of(context);
@@ -299,33 +293,6 @@ class HomeScreen extends ConsumerWidget {
     }
   }
 
-  void _showSettings(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    showModalBottomSheet<void>(
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(22),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(l.settingsTitle, style: Theme.of(ctx).textTheme.titleMedium),
-              const SizedBox(height: 12),
-              ListTile(
-                leading: const Icon(Icons.logout, color: OmegaPalette.error),
-                title: Text(l.signOut),
-                onTap: () async {
-                  Navigator.of(ctx).pop();
-                  await ref.read(signOutAndResetProvider)();
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 class _QuickButton extends StatelessWidget {

@@ -1,0 +1,92 @@
+import 'dart:convert';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:omega_app/app.dart';
+import 'package:omega_app/core/router/app_router.dart';
+import 'package:omega_app/core/state/prefs.dart';
+import 'package:omega_app/features/profile/data/profile_controller.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+final _caregiverProfile = jsonEncode({
+  'account_type': 'caregiver',
+  'user_name': 'Laila',
+  'email': 'l@example.com',
+  'age': 40,
+  'onboarding_complete': true,
+  'persons': [
+    {
+      'id': 'p1',
+      'name': 'Mom',
+      'relation': 'parent',
+      'age': 70,
+      'gender': 'female',
+      'care_mode': 'memory',
+      'days': ['sun'],
+      'daily_minutes': 30,
+    }
+  ],
+  'current_person_id': 'p1',
+});
+
+Future<ProviderContainer> _boot(WidgetTester tester, String profile) async {
+  tester.view.physicalSize = const Size(750, 1624);
+  tester.view.devicePixelRatio = 2;
+  addTearDown(tester.view.reset);
+  SharedPreferences.setMockInitialValues(
+      {'omega_local_signed_in': true, 'omega_profile_v1': profile});
+  final prefs = await SharedPreferences.getInstance();
+  await tester.pumpWidget(ProviderScope(
+    overrides: [sharedPrefsProvider.overrideWithValue(prefs)],
+    child: const OmegaApp(),
+  ));
+  await tester.pumpAndSettle();
+  final c = ProviderScope.containerOf(tester.element(find.byType(OmegaApp)));
+  c.read(routerProvider).go('/settings');
+  await tester.pump(const Duration(milliseconds: 100));
+  await tester.pump(const Duration(milliseconds: 400));
+  return c;
+}
+
+void main() {
+  testWidgets('settings renders sections and people for a caregiver',
+      (tester) async {
+    await _boot(tester, _caregiverProfile);
+    expect(find.text('الإعدادات'), findsOneWidget);
+    expect(find.text('Laila'), findsWidgets);
+    expect(find.text('l@example.com'), findsWidgets);
+    expect(find.text('Mom'), findsWidgets);
+    expect(find.text('تسجيل الخروج', skipOffstage: false), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('edit name modal updates the profile', (tester) async {
+    final c = await _boot(tester, _caregiverProfile);
+    await tester.tap(find.text('الاسم'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.enterText(find.byType(TextField), 'Laila M');
+    await tester.tap(find.text('حفظ'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(c.read(profileProvider).userName, 'Laila M');
+  });
+
+  testWidgets('delete person removes them and clears current', (tester) async {
+    final c = await _boot(tester, _caregiverProfile);
+    await tester.tap(find.byIcon(Icons.delete_outline).first);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('حذف').last);
+    await tester.pump(const Duration(milliseconds: 300));
+    final p = c.read(profileProvider);
+    expect(p.persons, isEmpty);
+    expect(p.currentPersonId, isNull);
+    expect(find.textContaining('لم تتم إضافة أشخاص بعد'), findsOneWidget);
+  });
+
+  testWidgets('language pill switches locale', (tester) async {
+    await _boot(tester, _caregiverProfile);
+    await tester.tap(find.text('EN'));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Settings'), findsOneWidget);
+  });
+}

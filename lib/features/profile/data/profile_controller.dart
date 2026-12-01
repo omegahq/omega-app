@@ -47,6 +47,40 @@ class ProfileController extends Notifier<ProfileState> {
     _commit(state.copyWith(userName: name));
   }
 
+  /// profile-settings.html admin rows. Email is local-only (Supabase Auth
+  /// owns the canonical email); name/age also persist to `profiles`.
+  Future<void> updateAdmin({String? name, String? email, int? age}) async {
+    _commit(state.copyWith(
+      userName: name,
+      email: email,
+      age: age,
+    ));
+    if (name != null || age != null) await _repo.saveProfile(state);
+  }
+
+  /// Updates an existing care person (edit mode of care-profile-setup.html).
+  Future<void> updateCarePerson(CarePerson person, {File? photo}) async {
+    final saved = await _repo.addCarePerson(person, photo: photo);
+    _commit(state.copyWith(
+      persons: [
+        for (final p in state.persons) p.id == saved.id ? saved : p,
+      ],
+    ));
+  }
+
+  /// Removes a care person; switches the current person like the prototype.
+  Future<void> removeCarePerson(String id) async {
+    final persons = state.persons.where((p) => p.id != id).toList();
+    final wasCurrent = state.currentPersonId == id;
+    _commit(state.copyWith(
+      persons: persons,
+      currentPersonId:
+          wasCurrent && persons.isNotEmpty ? persons.first.id : null,
+      clearCurrentPerson: wasCurrent && persons.isEmpty,
+    ));
+    await _repo.deleteCarePerson(id);
+  }
+
   Future<void> setAccountType(AccountType t) async {
     _commit(state.copyWith(accountType: t));
     await _repo.saveProfile(state);
@@ -99,6 +133,22 @@ class ProfileController extends Notifier<ProfileState> {
   Future<void> reset() async {
     await ref.read(sharedPrefsProvider).remove(_key);
     state = const ProfileState();
+  }
+
+  /// profile-settings.html delete-account: wipes every `omega_` pref except
+  /// language/font, clears the local profile and signs out. Remote account
+  /// deletion needs a Supabase admin call and is not implemented.
+  Future<void> deleteAccountData() async {
+    final prefs = ref.read(sharedPrefsProvider);
+    for (final k in prefs.getKeys().toList()) {
+      if (k.startsWith('omega_') &&
+          k != 'omega_lang' &&
+          k != 'omega_font_size') {
+        await prefs.remove(k);
+      }
+    }
+    state = const ProfileState();
+    await ref.read(authProvider.notifier).signOut();
   }
 }
 

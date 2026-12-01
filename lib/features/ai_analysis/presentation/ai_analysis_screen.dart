@@ -240,6 +240,7 @@ class _Progress extends StatelessWidget {
                 alignment: AlignmentDirectional.centerStart,
                 child: FractionallySizedBox(
                   widthFactor: value.clamp(0.0, 1.0),
+                heightFactor: 1,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: context.tokens.brandGradient,

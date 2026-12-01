@@ -23,6 +23,7 @@ class StepProgress extends StatelessWidget {
                 FractionallySizedBox(
                   alignment: AlignmentDirectional.centerStart,
                   widthFactor: step / 3,
+                heightFactor: 1,
                   child: DecoratedBox(
                     decoration: BoxDecoration(gradient: t.brandGradient),
                   ),

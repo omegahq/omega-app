@@ -553,6 +553,9 @@ class SkillBars extends StatelessWidget {
                             builder: (_, v, __) => FractionallySizedBox(
                               alignment: AlignmentDirectional.centerStart,
                               widthFactor: v.clamp(0.0, 1.0),
+                              // Tight height: a childless DecoratedBox under
+                              // the Stack's loose constraints is 0 px tall.
+                              heightFactor: 1,
                               child: DecoratedBox(
                                 decoration: BoxDecoration(gradient: t.accentGradient),
                               ),

@@ -783,8 +783,28 @@
   "aqExplanationAr": "Explanation (AR)",
   "aqStory": "Story",
   "aqStoryAr": "Story (AR)",
-  "aqImageUrl": "Image URL",
-  "aqImageId": "Image id",
+  "aqImageUrl": "Source link (not shown in the app)",
+  "aqImageId": "Picture id (sheet key)",
   "continueWithGoogle": "Continue with Google",
-  "googleNeedsSupabase": "Google sign-in needs a Supabase project. Run with SUPABASE_URL and SUPABASE_ANON_KEY."
+  "googleNeedsSupabase": "Google sign-in needs a Supabase project. Run with SUPABASE_URL and SUPABASE_ANON_KEY.",
+  "qiLoadFailed": "Could not load the picture",
+  "qiRetry": "Retry",
+  "qiSemantic": "Question picture",
+  "aqImage": "Picture",
+  "aqPickImage": "Choose picture",
+  "aqReplaceImage": "Replace picture",
+  "aqRemoveImage": "Remove picture",
+  "aqNeedsImage": "Needs picture",
+  "aqNeedsImageFilter": "Needs picture ({count})",
+  "@aqNeedsImageFilter": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "aqImageTooBig": "The picture is over 5 MB.",
+  "aqImageBadType": "Use a JPEG, PNG or WebP picture.",
+  "aqImageUploadFailed": "Could not upload the picture. Check you are signed in as an admin.",
+  "aqImageNeedsBackend": "Uploading pictures needs a Supabase project."
 }

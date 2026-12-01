@@ -4175,13 +4175,13 @@ abstract class AppLocalizations {
   /// No description provided for @aqImageUrl.
   ///
   /// In en, this message translates to:
-  /// **'Image URL'**
+  /// **'Source link (not shown in the app)'**
   String get aqImageUrl;
 
   /// No description provided for @aqImageId.
   ///
   /// In en, this message translates to:
-  /// **'Image id'**
+  /// **'Picture id (sheet key)'**
   String get aqImageId;
 
   /// No description provided for @continueWithGoogle.
@@ -4195,6 +4195,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Google sign-in needs a Supabase project. Run with SUPABASE_URL and SUPABASE_ANON_KEY.'**
   String get googleNeedsSupabase;
+
+  /// No description provided for @qiLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the picture'**
+  String get qiLoadFailed;
+
+  /// No description provided for @qiRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get qiRetry;
+
+  /// No description provided for @qiSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Question picture'**
+  String get qiSemantic;
+
+  /// No description provided for @aqImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get aqImage;
+
+  /// No description provided for @aqPickImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose picture'**
+  String get aqPickImage;
+
+  /// No description provided for @aqReplaceImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace picture'**
+  String get aqReplaceImage;
+
+  /// No description provided for @aqRemoveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove picture'**
+  String get aqRemoveImage;
+
+  /// No description provided for @aqNeedsImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs picture'**
+  String get aqNeedsImage;
+
+  /// No description provided for @aqNeedsImageFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs picture ({count})'**
+  String aqNeedsImageFilter(String count);
+
+  /// No description provided for @aqImageTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture is over 5 MB.'**
+  String get aqImageTooBig;
+
+  /// No description provided for @aqImageBadType.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a JPEG, PNG or WebP picture.'**
+  String get aqImageBadType;
+
+  /// No description provided for @aqImageUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not upload the picture. Check you are signed in as an admin.'**
+  String get aqImageUploadFailed;
+
+  /// No description provided for @aqImageNeedsBackend.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading pictures needs a Supabase project.'**
+  String get aqImageNeedsBackend;
 }
 
 class _AppLocalizationsDelegate

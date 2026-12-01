@@ -2145,10 +2145,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aqStoryAr => 'Story (AR)';
 
   @override
-  String get aqImageUrl => 'Image URL';
+  String get aqImageUrl => 'Source link (not shown in the app)';
 
   @override
-  String get aqImageId => 'Image id';
+  String get aqImageId => 'Picture id (sheet key)';
 
   @override
   String get continueWithGoogle => 'Continue with Google';
@@ -2156,4 +2156,47 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get googleNeedsSupabase =>
       'Google sign-in needs a Supabase project. Run with SUPABASE_URL and SUPABASE_ANON_KEY.';
+
+  @override
+  String get qiLoadFailed => 'Could not load the picture';
+
+  @override
+  String get qiRetry => 'Retry';
+
+  @override
+  String get qiSemantic => 'Question picture';
+
+  @override
+  String get aqImage => 'Picture';
+
+  @override
+  String get aqPickImage => 'Choose picture';
+
+  @override
+  String get aqReplaceImage => 'Replace picture';
+
+  @override
+  String get aqRemoveImage => 'Remove picture';
+
+  @override
+  String get aqNeedsImage => 'Needs picture';
+
+  @override
+  String aqNeedsImageFilter(String count) {
+    return 'Needs picture ($count)';
+  }
+
+  @override
+  String get aqImageTooBig => 'The picture is over 5 MB.';
+
+  @override
+  String get aqImageBadType => 'Use a JPEG, PNG or WebP picture.';
+
+  @override
+  String get aqImageUploadFailed =>
+      'Could not upload the picture. Check you are signed in as an admin.';
+
+  @override
+  String get aqImageNeedsBackend =>
+      'Uploading pictures needs a Supabase project.';
 }

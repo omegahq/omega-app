@@ -14,6 +14,16 @@ class AdminKindFilter extends Notifier<String?> {
 final adminKindFilterProvider =
     NotifierProvider<AdminKindFilter, String?>(AdminKindFilter.new);
 
+/// When on, the editor lists only rows still waiting for their picture.
+class AdminNeedsImageFilter extends Notifier<bool> {
+  @override
+  bool build() => false;
+  void toggle() => state = !state;
+}
+
+final adminNeedsImageFilterProvider =
+    NotifierProvider<AdminNeedsImageFilter, bool>(AdminNeedsImageFilter.new);
+
 /// Bank rows (active and inactive) for the admin editor, optionally one kind.
 /// Read-only for non-admins; writes are rejected by RLS anyway.
 final adminQuestionsProvider =

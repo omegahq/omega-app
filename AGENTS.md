@@ -122,6 +122,13 @@ rows are skipped. Kinds are `assessment-attention|memory|problem|reasoning|visua
 plus the admin-authored `reasoning-logic`. Rows with `active = false` need an
 image that is not hosted yet or a resolved answer; admins fix them in the editor.
 
+Question images: public bucket `question-images` (migration `...007`, admin
+write via `is_admin()`), objects named `<imageId>.<ext>`, referenced by
+`payload.imagePath`. Rows with an `imageId` and no `imagePath` are never
+served. Bulk upload is `tool/sync_question_images.py` (needs
+`SUPABASE_SERVICE_ROLE_KEY` in the shell only, never in the app). Details in
+`docs/question-images.md`.
+
 Edge Functions (both `verify_jwt = true`):
 - `gemini-token`: mints a Gemini Live ephemeral token. Needs the secret
   `GEMINI_API_KEY`.

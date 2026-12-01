@@ -28,6 +28,11 @@ class Env {
   /// 20261201000005_users_and_avatars.sql).
   static const avatarBucket = 'avatars';
 
+  /// Public Storage bucket for question images (created by
+  /// 20261201000007_question_images.sql). Rows reference objects by name in
+  /// `payload.imagePath`.
+  static const questionImageBucket = 'question-images';
+
   /// Name of the Edge Function that mints Gemini Live ephemeral tokens.
   static const geminiTokenFunction = 'gemini-token';
 

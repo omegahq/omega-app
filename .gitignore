@@ -11,3 +11,5 @@ tmp/
 .direnv/
 supabase/.temp/
 supabase/.env
+__pycache__/
+.question-images-cache/

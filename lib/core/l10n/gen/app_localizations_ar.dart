@@ -2107,10 +2107,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aqStoryAr => 'القصة (عربي)';
 
   @override
-  String get aqImageUrl => 'رابط الصورة';
+  String get aqImageUrl => 'رابط المصدر (لا يظهر في التطبيق)';
 
   @override
-  String get aqImageId => 'معرّف الصورة';
+  String get aqImageId => 'معرّف الصورة (مفتاح الجدول)';
 
   @override
   String get continueWithGoogle => 'المتابعة باستخدام Google';
@@ -2118,4 +2118,45 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get googleNeedsSupabase =>
       'تسجيل الدخول عبر Google يحتاج مشروع Supabase. شغّل التطبيق مع SUPABASE_URL و SUPABASE_ANON_KEY.';
+
+  @override
+  String get qiLoadFailed => 'تعذر تحميل الصورة';
+
+  @override
+  String get qiRetry => 'إعادة المحاولة';
+
+  @override
+  String get qiSemantic => 'صورة السؤال';
+
+  @override
+  String get aqImage => 'الصورة';
+
+  @override
+  String get aqPickImage => 'اختيار صورة';
+
+  @override
+  String get aqReplaceImage => 'استبدال الصورة';
+
+  @override
+  String get aqRemoveImage => 'إزالة الصورة';
+
+  @override
+  String get aqNeedsImage => 'يحتاج صورة';
+
+  @override
+  String aqNeedsImageFilter(String count) {
+    return 'يحتاج صورة ($count)';
+  }
+
+  @override
+  String get aqImageTooBig => 'حجم الصورة أكبر من 5 ميجابايت.';
+
+  @override
+  String get aqImageBadType => 'استخدم صورة بصيغة JPEG أو PNG أو WebP.';
+
+  @override
+  String get aqImageUploadFailed => 'تعذر رفع الصورة. تأكد أنك مسجل كمشرف.';
+
+  @override
+  String get aqImageNeedsBackend => 'رفع الصور يحتاج مشروع Supabase.';
 }

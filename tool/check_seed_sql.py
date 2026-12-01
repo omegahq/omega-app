@@ -41,8 +41,8 @@ def split(sql):
 def main(path):
     sql = open(path, encoding='utf-8').read()
     stmts = split(sql)
-    inserts = [s for s in stmts if s.startswith('insert into')]
-    others = [s for s in stmts if not s.startswith('insert into')]
+    inserts = [s for s in stmts if s.startswith('insert into public.questions')]
+    others = [s for s in stmts if not s.startswith('insert into public.questions')]
     bad = [s[:90] for s in inserts
            if not re.search(r'\n?on conflict \(bank_id\) do nothing$', s)
            or s.count('insert into') != 1]

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/audio/sound.dart';
 import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../data/questions_repository.dart';
+import '../widgets/question_image.dart';
 import '../../../../core/theme/omega_tokens.dart';
 import '../exercise_play_screen.dart';
 
@@ -44,11 +45,13 @@ List<String> _optionsAr(Map<String, dynamic> r) {
 
 class _Question {
   _Question(this.type, this.text, this.textAr, this.options, this.optionsAr,
-      this.answerIdx, this.answerIdxAr);
+      this.answerIdx, this.answerIdxAr,
+      {this.imagePath = ''});
   final String type;
   final String text, textAr;
   final List<String> options, optionsAr;
   final int answerIdx, answerIdxAr;
+  final String imagePath;
 }
 
 /// Port of the REASONING game: math / pattern / compare / logic questions,
@@ -105,6 +108,7 @@ class _ReasoningGameState extends ConsumerState<ReasoningGame> {
                 _optionsAr(r),
                 r['answer'] as int,
                 r['answer'] as int,
+                imagePath: (r['imagePath'] as String?) ?? '',
               ),
         ];
       }).catchError((_) {});
@@ -303,6 +307,10 @@ class _ReasoningGameState extends ConsumerState<ReasoningGame> {
           ],
         ),
         const SizedBox(height: 18),
+        if (q.imagePath.isNotEmpty) ...[
+          QuestionImage(path: q.imagePath, height: 180),
+          const SizedBox(height: 14),
+        ],
         Text(
           text,
           textAlign: TextAlign.center,

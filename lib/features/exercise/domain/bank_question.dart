@@ -44,6 +44,7 @@ class BankQuestion {
     this.timeLimitSeconds,
     this.imageId = '',
     this.imageUrl = '',
+    this.imagePath = '',
     this.bankId,
     this.repaired = false,
     this.needsReview = false,
@@ -61,7 +62,10 @@ class BankQuestion {
   final String hint, hintAr, explanation, explanationAr, story, storyAr;
   final String ageGroup, difficulty;
   final int? points, exposureSeconds, timeLimitSeconds;
-  final String imageId, imageUrl;
+  /// imageId is the sheet's key for the picture, imageUrl the original share
+  /// link (not shown in the app), imagePath the object name in the
+  /// question-images bucket. Only imagePath is rendered.
+  final String imageId, imageUrl, imagePath;
   final String? bankId;
 
   /// The importer rebuilt this row's options from swapped sheet columns.
@@ -77,10 +81,13 @@ class BankQuestion {
     'text', 'textAR', 'options', 'optionsAR', 'answer', 'hint', 'hintAR',
     'explanation', 'explanationAR', 'story', 'storyAR', 'ageGroup',
     'difficulty', 'points', 'exposureSeconds', 'timeLimitSeconds', 'imageId',
-    'imageUrl', 'bankId', 'repaired', 'needsReview',
+    'imageUrl', 'imagePath', 'bankId', 'repaired', 'needsReview',
   };
 
-  BankQuestion copyWith({bool? active, int? answer}) => BankQuestion(
+  /// The question is built around a picture that is not uploaded yet.
+  bool get needsImage => imageId.isNotEmpty && imagePath.isEmpty;
+
+  BankQuestion copyWith({bool? active, int? answer, String? imagePath}) => BankQuestion(
         id: id,
         kind: kind,
         active: active ?? this.active,
@@ -102,6 +109,7 @@ class BankQuestion {
         timeLimitSeconds: timeLimitSeconds,
         imageId: imageId,
         imageUrl: imageUrl,
+        imagePath: imagePath ?? this.imagePath,
         bankId: bankId,
         repaired: repaired,
         needsReview: needsReview,
@@ -128,6 +136,7 @@ class BankQuestion {
         'timeLimitSeconds': timeLimitSeconds,
         'imageId': imageId.isEmpty ? null : imageId,
         'imageUrl': imageUrl.isEmpty ? null : imageUrl,
+        'imagePath': imagePath.isEmpty ? null : imagePath,
         if (bankId != null) 'bankId': bankId,
         if (repaired) 'repaired': true,
         // Saving a validated row resolves the review flag.
@@ -164,6 +173,7 @@ class BankQuestion {
       timeLimitSeconds: n('timeLimitSeconds'),
       imageId: s('imageId'),
       imageUrl: s('imageUrl'),
+      imagePath: s('imagePath'),
       bankId: p['bankId'] as String?,
       repaired: p['repaired'] == true,
       needsReview: p['needsReview'] == true,
@@ -183,3 +193,39 @@ class BankQuestion {
     return null;
   }
 }
+
+/// Whether a stored payload can be shown to players: a question that is built
+/// around a picture (it has an imageId) is only served once the picture is
+/// uploaded (it has an imagePath), and a flagged row is never served.
+bool bankPayloadServable(Map<String, dynamic> p) {
+  if (p['needsReview'] == true) return false;
+  final id = p['imageId'];
+  final path = p['imagePath'];
+  final needs = id is String && id.isNotEmpty;
+  final has = path is String && path.isNotEmpty;
+  return !needs || has;
+}
+
+/// The file extension for the image bytes, from the file signature, or null
+/// when they are not JPEG, PNG or WebP (the formats the bucket accepts).
+String? sniffImageExt(List<int> b) {
+  bool at(int i, List<int> sig) {
+    if (b.length < i + sig.length) return false;
+    for (var k = 0; k < sig.length; k++) {
+      if (b[i + k] != sig[k]) return false;
+    }
+    return true;
+  }
+
+  if (at(0, const [0xFF, 0xD8, 0xFF])) return 'jpg';
+  if (at(0, const [0x89, 0x50, 0x4E, 0x47])) return 'png';
+  if (at(0, const [0x52, 0x49, 0x46, 0x46]) &&
+      at(8, const [0x57, 0x45, 0x42, 0x50])) {
+    return 'webp';
+  }
+  return null;
+}
+
+/// Bucket limit, mirrored here so the editor can say so before uploading.
+const bankImageMaxBytes = 5 * 1024 * 1024;
+

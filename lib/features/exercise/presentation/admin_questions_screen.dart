@@ -8,7 +8,13 @@ import '../../../core/widgets/top_bar.dart';
 import '../../ai_analysis/presentation/widgets/flow_bits.dart';
 import '../../profile/data/profile_controller.dart';
 import '../data/admin_questions_controller.dart';
+import 'dart:typed_data';
+
+import 'package:image_picker/image_picker.dart';
+
+import '../data/questions_repository.dart';
 import '../domain/bank_question.dart';
+import 'widgets/question_image.dart';
 
 /// Admin-only question bank editor (every kind in the bank). Rows are written
 /// to the `questions` table; RLS allows writes only for is_admin(). The app
@@ -63,8 +69,10 @@ class AdminQuestionsScreen extends ConsumerWidget {
   }
 
   Widget _list(BuildContext context, WidgetRef ref, AppLocalizations l,
-      List<BankQuestion> rows) {
-    final active = rows.where((r) => r.active).length;
+      List<BankQuestion> all) {
+    final active = all.where((r) => r.active).length;
+    final onlyNeeds = ref.watch(adminNeedsImageFilterProvider);
+    final rows = onlyNeeds ? all.where((r) => r.needsImage).toList() : all;
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
       children: [
@@ -76,7 +84,7 @@ class AdminQuestionsScreen extends ConsumerWidget {
                     .headlineSmall
                     ?.copyWith(fontWeight: FontWeight.w900)),
             const SizedBox(height: 2),
-            Text(l.aqSub(active, rows.length),
+            Text(l.aqSub(active, all.length),
                 style: Theme.of(context)
                     .textTheme
                     .bodySmall
@@ -90,7 +98,7 @@ class AdminQuestionsScreen extends ConsumerWidget {
           onPressed: () => _edit(context, ref, null),
         ),
         const SizedBox(height: 12),
-        _kindChips(context, ref, l),
+        _kindChips(context, ref, l, all.where((r) => r.needsImage).length),
         const SizedBox(height: 12),
         if (rows.isEmpty)
           FadeUp(
@@ -120,7 +128,8 @@ class AdminQuestionsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _kindChips(BuildContext context, WidgetRef ref, AppLocalizations l) {
+  Widget _kindChips(
+      BuildContext context, WidgetRef ref, AppLocalizations l, int needing) {
     final sel = ref.watch(adminKindFilterProvider);
     Widget chip(String? kind, String label) => Padding(
           padding: const EdgeInsets.only(right: 6),
@@ -136,6 +145,15 @@ class AdminQuestionsScreen extends ConsumerWidget {
       child: Row(children: [
         chip(null, l.aqFilterAll),
         for (final k in bankKinds) chip(k, kindLabel(k)),
+        Padding(
+          padding: const EdgeInsets.only(left: 6),
+          child: FilterChip(
+            label: Text(l.aqNeedsImageFilter('$needing')),
+            selected: ref.watch(adminNeedsImageFilterProvider),
+            onSelected: (_) =>
+                ref.read(adminNeedsImageFilterProvider.notifier).toggle(),
+          ),
+        ),
       ]),
     );
   }
@@ -184,7 +202,13 @@ class AdminQuestionsScreen extends ConsumerWidget {
           if (q.needsReview)
             _pill(context, l.aqNeedsReview, OmegaPalette.error),
           if (q.repaired) _pill(context, l.aqRepaired, OmegaPalette.slate),
+          if (q.needsImage)
+            _pill(context, l.aqNeedsImage, OmegaPalette.error),
         ]),
+        if (q.imagePath.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          QuestionImage(path: q.imagePath, height: 90),
+        ],
         const SizedBox(height: 6),
         Text(
           q.options.asMap().entries
@@ -288,6 +312,9 @@ class _QuestionEditorState extends ConsumerState<_QuestionEditor> {
       TextEditingController(text: o),
   ];
   late int _answer = widget.existing?.answer ?? 0;
+  late String _imagePath = widget.existing?.imagePath ?? '';
+  Uint8List? _pickedBytes;
+  String? _pickedExt;
   late String _kind = widget.existing?.kind ??
       ref.read(adminKindFilterProvider) ??
       'reasoning-logic';
@@ -328,8 +355,67 @@ class _QuestionEditorState extends ConsumerState<_QuestionEditor> {
     super.dispose();
   }
 
+  Future<void> _pickImage() async {
+    final l = AppLocalizations.of(context);
+    final x = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (x == null) return;
+    final bytes = await x.readAsBytes();
+    final ext = sniffImageExt(bytes);
+    if (!mounted) return;
+    if (ext == null) {
+      setState(() => _error = l.aqImageBadType);
+      return;
+    }
+    if (bytes.length > bankImageMaxBytes) {
+      setState(() => _error = l.aqImageTooBig);
+      return;
+    }
+    setState(() {
+      _error = null;
+      _pickedBytes = bytes;
+      _pickedExt = ext;
+    });
+  }
+
+  Widget _imageSection(AppLocalizations l) {
+    final hasPicture = _pickedBytes != null || _imagePath.isNotEmpty;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const SizedBox(height: 14),
+      _label(l.aqImage),
+      if (_pickedBytes != null)
+        ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: Image.memory(_pickedBytes!, height: 160, fit: BoxFit.contain),
+        )
+      else if (_imagePath.isNotEmpty)
+        QuestionImage(path: _imagePath, height: 160)
+      else if (widget.existing?.needsImage ?? false)
+        Text(l.aqNeedsImage,
+            style: Theme.of(context)
+                .textTheme
+                .labelMedium
+                ?.copyWith(color: OmegaPalette.error)),
+      Row(children: [
+        TextButton(
+            onPressed: _saving ? null : _pickImage,
+            child: Text(hasPicture ? l.aqReplaceImage : l.aqPickImage)),
+        if (hasPicture)
+          TextButton(
+              onPressed: _saving
+                  ? null
+                  : () => setState(() {
+                        _pickedBytes = null;
+                        _pickedExt = null;
+                        _imagePath = '';
+                      }),
+              child: Text(l.aqRemoveImage)),
+      ]),
+    ]);
+  }
+
   Future<void> _save() async {
     final l = AppLocalizations.of(context);
+    var imagePath = _imagePath;
     final q = BankQuestion(
       id: widget.existing?.id,
       active: widget.existing?.active ?? true,
@@ -349,6 +435,7 @@ class _QuestionEditorState extends ConsumerState<_QuestionEditor> {
       storyAr: _more['storyAr']!.text,
       imageUrl: _more['imageUrl']!.text.trim(),
       imageId: _more['imageId']!.text.trim(),
+      imagePath: imagePath,
       points: int.tryParse(_more['points']!.text.trim()),
       exposureSeconds: int.tryParse(_more['exposure']!.text.trim()),
       timeLimitSeconds: int.tryParse(_more['timeLimit']!.text.trim()),
@@ -370,7 +457,36 @@ class _QuestionEditorState extends ConsumerState<_QuestionEditor> {
       _error = null;
       _saving = true;
     });
-    await ref.read(adminQuestionActionsProvider).save(q);
+    var toSave = q;
+    final bytes = _pickedBytes;
+    if (bytes != null) {
+      final repo = ref.read(questionsRepositoryProvider);
+      // Object name: the sheet id when there is one, else the bank id or a
+      // timestamp, so a replaced picture keeps its name.
+      final stem = q.imageId.isNotEmpty
+          ? q.imageId
+          : (q.bankId ?? 'question-${DateTime.now().millisecondsSinceEpoch}');
+      try {
+        final name = await repo.uploadImage('$stem.$_pickedExt', bytes);
+        if (name == null) {
+          setState(() {
+            _error = l.aqImageNeedsBackend;
+            _saving = false;
+          });
+          return;
+        }
+        toSave = q.copyWith(imagePath: name);
+      } catch (_) {
+        if (mounted) {
+          setState(() {
+            _error = l.aqImageUploadFailed;
+            _saving = false;
+          });
+        }
+        return;
+      }
+    }
+    await ref.read(adminQuestionActionsProvider).save(toSave);
     if (mounted) Navigator.pop(context);
   }
 
@@ -472,6 +588,7 @@ class _QuestionEditorState extends ConsumerState<_QuestionEditor> {
               _field(l.aqExplanationAr, 'explanationAr', lines: 2),
               _field(l.aqStory, 'story', lines: 3),
               _field(l.aqStoryAr, 'storyAr', lines: 3),
+              _imageSection(l),
               _field(l.aqImageUrl, 'imageUrl'),
               _field(l.aqImageId, 'imageId'),
               if (_error != null) ...[

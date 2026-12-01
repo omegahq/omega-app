@@ -1,7 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'dart:typed_data';
+
+import '../../../core/config/env.dart';
 import '../../../core/network/supabase_client.dart';
+import '../domain/bank_question.dart';
 
 /// Admin-managed question bank (`questions` table, migration
 /// 20261201000001). Everyone reads active rows; only admins write (RLS).
@@ -24,7 +28,7 @@ class QuestionsRepository {
       return [
         for (final r in rows)
           Map<String, dynamic>.from(r['payload'] as Map),
-      ];
+      ].where(bankPayloadServable).toList();
     } catch (_) {
       return const []; // table missing / offline -> built-in fallback
     }
@@ -61,6 +65,35 @@ extension QuestionsAdmin on QuestionsRepository {
       if (payload != null) 'payload': payload,
       if (active != null) 'active': active,
     }).eq('id', id);
+  }
+
+  /// Public URL of an object in the question-images bucket, or null in local
+  /// mode. Pure string work, no request is made.
+  String? imageUrl(String path) {
+    final c = _client;
+    if (c == null || path.isEmpty) return null;
+    return c.storage.from(Env.questionImageBucket).getPublicUrl(path);
+  }
+
+  /// Uploads (or replaces) an image under [name] and returns the object name.
+  /// Admin only: the bucket policies reject everyone else. Throws on failure.
+  Future<String?> uploadImage(String name, Uint8List bytes) async {
+    final c = _client;
+    if (c == null) return null;
+    await c.storage.from(Env.questionImageBucket).uploadBinary(
+          name,
+          bytes,
+          fileOptions: FileOptions(
+            upsert: true,
+            cacheControl: '86400',
+            contentType: switch (name.split('.').last) {
+              'png' => 'image/png',
+              'webp' => 'image/webp',
+              _ => 'image/jpeg',
+            },
+          ),
+        );
+    return name;
   }
 
   Future<void> deleteRow(String id) async {

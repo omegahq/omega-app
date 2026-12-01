@@ -9,7 +9,6 @@ import 'package:omega_app/core/state/prefs.dart';
 import 'package:omega_app/features/assessment/data/bank_assessment_provider.dart';
 import 'package:omega_app/features/assessment/domain/bank_round.dart';
 import 'package:omega_app/features/assessment/presentation/bank_assessment_screen.dart';
-import 'package:omega_app/features/assessment/presentation/memory_assessment_screen.dart';
 import 'package:omega_app/features/exercise/domain/bank_question.dart';
 import 'package:omega_app/features/profile/data/profile_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -117,24 +116,23 @@ void main() {
       return c;
     }
 
-    testWidgets('an empty bank opens the built-in game', (tester) async {
+    testWidgets('an empty bank shows the unavailable screen', (tester) async {
       await boot(tester, rows: const []);
-      expect(find.byType(MemoryAssessmentScreen), findsOneWidget);
+      expect(find.byType(AssessmentUnavailable), findsOneWidget);
       expect(find.byType(BankAssessmentScreen), findsNothing);
     });
 
-    testWidgets('too few rows for the age group falls back', (tester) async {
+    testWidgets('too few rows for the age group shows the unavailable screen', (tester) async {
       await boot(tester,
           rows: [for (var i = 0; i < 10; i++) q('k$i', age: 'child')]);
-      expect(find.byType(MemoryAssessmentScreen), findsOneWidget);
+      expect(find.byType(AssessmentUnavailable), findsOneWidget);
     });
 
     testWidgets('a full round from the bank records the score', (tester) async {
       final rows = [for (var i = 0; i < 8; i++) q('Question $i', answer: i % 4)];
       final c = await boot(tester, rows: rows);
       expect(find.byType(BankAssessmentScreen), findsOneWidget);
-      expect(find.byType(MemoryAssessmentScreen), findsNothing);
-
+      
       await tester.tap(find.text('ابدأ التحدي'));
       await tester.pump(const Duration(milliseconds: 200));
       for (var n = 0; n < bankRoundSize; n++) {

@@ -1070,24 +1070,6 @@ abstract class AppLocalizations {
   /// **'Test your focus through quick interactive games.'**
   String get attStartDesc;
 
-  /// No description provided for @attStartBtn.
-  ///
-  /// In en, this message translates to:
-  /// **'Start'**
-  String get attStartBtn;
-
-  /// No description provided for @attG1Intro.
-  ///
-  /// In en, this message translates to:
-  /// **'Catch the glowing fireflies, avoid the red ones!'**
-  String get attG1Intro;
-
-  /// No description provided for @attG1End.
-  ///
-  /// In en, this message translates to:
-  /// **'Time\'s up!'**
-  String get attG1End;
-
   /// No description provided for @attTransGreat.
   ///
   /// In en, this message translates to:
@@ -1160,24 +1142,6 @@ abstract class AppLocalizations {
   /// **'Exit'**
   String get asmExitAction;
 
-  /// No description provided for @attG2Intro.
-  ///
-  /// In en, this message translates to:
-  /// **'Collect the gifts, avoid the bombs!'**
-  String get attG2Intro;
-
-  /// No description provided for @attG2End.
-  ///
-  /// In en, this message translates to:
-  /// **'The belt stopped!'**
-  String get attG2End;
-
-  /// No description provided for @attG3Intro.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap the color of the text, not the word!'**
-  String get attG3Intro;
-
   /// No description provided for @attG3End.
   ///
   /// In en, this message translates to:
@@ -1220,48 +1184,6 @@ abstract class AppLocalizations {
   /// **'Test your visual memory through quick interactive games.'**
   String get memStartDesc;
 
-  /// No description provided for @memStartBtn.
-  ///
-  /// In en, this message translates to:
-  /// **'Start'**
-  String get memStartBtn;
-
-  /// No description provided for @memR1Look.
-  ///
-  /// In en, this message translates to:
-  /// **'Study the table carefully...'**
-  String get memR1Look;
-
-  /// No description provided for @memR1Pick.
-  ///
-  /// In en, this message translates to:
-  /// **'Select the 6 items that were on the table.'**
-  String get memR1Pick;
-
-  /// No description provided for @memR2Look.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch the sequence of lanterns...'**
-  String get memR2Look;
-
-  /// No description provided for @memR2Pick.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap the lanterns in the exact same order.'**
-  String get memR2Pick;
-
-  /// No description provided for @memR3Look.
-  ///
-  /// In en, this message translates to:
-  /// **'Memorize where each item sits on the shelf...'**
-  String get memR3Look;
-
-  /// No description provided for @memR3Pick.
-  ///
-  /// In en, this message translates to:
-  /// **'Put each item back in its place.'**
-  String get memR3Pick;
-
   /// No description provided for @memTransGreat.
   ///
   /// In en, this message translates to:
@@ -1298,72 +1220,6 @@ abstract class AppLocalizations {
   /// **'Test your logic and planning through 3 mini-puzzles.'**
   String get probStartDesc;
 
-  /// No description provided for @probG1Desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Solve the 3 puzzles to unlock the chest!'**
-  String get probG1Desc;
-
-  /// No description provided for @probG1Q1.
-  ///
-  /// In en, this message translates to:
-  /// **'What comes next? 1, 3, 5, ?'**
-  String get probG1Q1;
-
-  /// No description provided for @probG1Q2.
-  ///
-  /// In en, this message translates to:
-  /// **'Which is the odd one out?'**
-  String get probG1Q2;
-
-  /// No description provided for @probG1Q3.
-  ///
-  /// In en, this message translates to:
-  /// **'What comes next? 2, 4, 8, 16, ?'**
-  String get probG1Q3;
-
-  /// No description provided for @probG1Success.
-  ///
-  /// In en, this message translates to:
-  /// **'Success!'**
-  String get probG1Success;
-
-  /// No description provided for @probG2Desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Arrange numbers 1 to 7. (2 blanks to help you!)'**
-  String get probG2Desc;
-
-  /// No description provided for @probMoves.
-  ///
-  /// In en, this message translates to:
-  /// **'Moves:'**
-  String get probMoves;
-
-  /// No description provided for @probTimeUp.
-  ///
-  /// In en, this message translates to:
-  /// **'Time\'s up!'**
-  String get probTimeUp;
-
-  /// No description provided for @probMovesMsg.
-  ///
-  /// In en, this message translates to:
-  /// **'You did it in {moves} moves. It could have been done in {optimal} clicks!'**
-  String probMovesMsg(String moves, String optimal);
-
-  /// No description provided for @probG3Desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Reach the target number using the operations.'**
-  String get probG3Desc;
-
-  /// No description provided for @probG3Target.
-  ///
-  /// In en, this message translates to:
-  /// **'Target:'**
-  String get probG3Target;
-
   /// No description provided for @probTransGreat.
   ///
   /// In en, this message translates to:
@@ -1399,24 +1255,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Test your visual memory and spatial reasoning.'**
   String get visStartDesc;
-
-  /// No description provided for @visG1Desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Find the matching pairs. Every match removes 2 cards!'**
-  String get visG1Desc;
-
-  /// No description provided for @visG2Desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Which color completes the pattern?'**
-  String get visG2Desc;
-
-  /// No description provided for @visG3Desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Which one is the correct mirror image?'**
-  String get visG3Desc;
 
   /// No description provided for @visTransGreat.
   ///
@@ -1459,72 +1297,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish Assessment'**
   String get reaFinish;
-
-  /// No description provided for @reaG1Desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete the analogy.'**
-  String get reaG1Desc;
-
-  /// No description provided for @reaG1Q.
-  ///
-  /// In en, this message translates to:
-  /// **'Fish is to Swimming as Bird is to...'**
-  String get reaG1Q;
-
-  /// No description provided for @reaG1Opt1.
-  ///
-  /// In en, this message translates to:
-  /// **'Fly'**
-  String get reaG1Opt1;
-
-  /// No description provided for @reaG1Opt2.
-  ///
-  /// In en, this message translates to:
-  /// **'Walk'**
-  String get reaG1Opt2;
-
-  /// No description provided for @reaG1Opt3.
-  ///
-  /// In en, this message translates to:
-  /// **'Sleep'**
-  String get reaG1Opt3;
-
-  /// No description provided for @reaG1Opt4.
-  ///
-  /// In en, this message translates to:
-  /// **'Swim'**
-  String get reaG1Opt4;
-
-  /// No description provided for @reaG2Desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Find the value of the missing symbol.'**
-  String get reaG2Desc;
-
-  /// No description provided for @reaG3Desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Based on the clues, which tower is the TALLEST?'**
-  String get reaG3Desc;
-
-  /// No description provided for @reaG3Clue1.
-  ///
-  /// In en, this message translates to:
-  /// **'• Blue is shorter than Red.'**
-  String get reaG3Clue1;
-
-  /// No description provided for @reaG3Clue2.
-  ///
-  /// In en, this message translates to:
-  /// **'• Green is taller than Red.'**
-  String get reaG3Clue2;
-
-  /// No description provided for @reaG3Clue3.
-  ///
-  /// In en, this message translates to:
-  /// **'• Yellow is shorter than Blue.'**
-  String get reaG3Clue3;
 
   /// No description provided for @reaTransGreat.
   ///
@@ -4351,6 +4123,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading questions...'**
   String get baLoading;
+
+  /// No description provided for @baUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions yet'**
+  String get baUnavailableTitle;
+
+  /// No description provided for @baUnavailableDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'There are not enough questions for this part yet. Check your connection and try again, or come back later.'**
+  String get baUnavailableDesc;
+
+  /// No description provided for @baRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get baRetry;
 }
 
 class _AppLocalizationsDelegate

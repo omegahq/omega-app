@@ -524,15 +524,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attStartDesc => 'Test your focus through quick interactive games.';
 
   @override
-  String get attStartBtn => 'Start';
-
-  @override
-  String get attG1Intro => 'Catch the glowing fireflies, avoid the red ones!';
-
-  @override
-  String get attG1End => 'Time\'s up!';
-
-  @override
   String get attTransGreat => 'Great Job!';
 
   @override
@@ -571,15 +562,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asmExitAction => 'Exit';
 
   @override
-  String get attG2Intro => 'Collect the gifts, avoid the bombs!';
-
-  @override
-  String get attG2End => 'The belt stopped!';
-
-  @override
-  String get attG3Intro => 'Tap the color of the text, not the word!';
-
-  @override
   String get attG3End => 'Last game done!';
 
   @override
@@ -602,27 +584,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Test your visual memory through quick interactive games.';
 
   @override
-  String get memStartBtn => 'Start';
-
-  @override
-  String get memR1Look => 'Study the table carefully...';
-
-  @override
-  String get memR1Pick => 'Select the 6 items that were on the table.';
-
-  @override
-  String get memR2Look => 'Watch the sequence of lanterns...';
-
-  @override
-  String get memR2Pick => 'Tap the lanterns in the exact same order.';
-
-  @override
-  String get memR3Look => 'Memorize where each item sits on the shelf...';
-
-  @override
-  String get memR3Pick => 'Put each item back in its place.';
-
-  @override
   String get memTransGreat => 'Great Job!';
 
   @override
@@ -642,41 +603,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Test your logic and planning through 3 mini-puzzles.';
 
   @override
-  String get probG1Desc => 'Solve the 3 puzzles to unlock the chest!';
-
-  @override
-  String get probG1Q1 => 'What comes next? 1, 3, 5, ?';
-
-  @override
-  String get probG1Q2 => 'Which is the odd one out?';
-
-  @override
-  String get probG1Q3 => 'What comes next? 2, 4, 8, 16, ?';
-
-  @override
-  String get probG1Success => 'Success!';
-
-  @override
-  String get probG2Desc => 'Arrange numbers 1 to 7. (2 blanks to help you!)';
-
-  @override
-  String get probMoves => 'Moves:';
-
-  @override
-  String get probTimeUp => 'Time\'s up!';
-
-  @override
-  String probMovesMsg(String moves, String optimal) {
-    return 'You did it in $moves moves. It could have been done in $optimal clicks!';
-  }
-
-  @override
-  String get probG3Desc => 'Reach the target number using the operations.';
-
-  @override
-  String get probG3Target => 'Target:';
-
-  @override
   String get probTransGreat => 'Brilliant!';
 
   @override
@@ -694,16 +620,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visStartDesc => 'Test your visual memory and spatial reasoning.';
-
-  @override
-  String get visG1Desc =>
-      'Find the matching pairs. Every match removes 2 cards!';
-
-  @override
-  String get visG2Desc => 'Which color completes the pattern?';
-
-  @override
-  String get visG3Desc => 'Which one is the correct mirror image?';
 
   @override
   String get visTransGreat => 'Sharp eyes!';
@@ -726,39 +642,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reaFinish => 'Finish Assessment';
-
-  @override
-  String get reaG1Desc => 'Complete the analogy.';
-
-  @override
-  String get reaG1Q => 'Fish is to Swimming as Bird is to...';
-
-  @override
-  String get reaG1Opt1 => 'Fly';
-
-  @override
-  String get reaG1Opt2 => 'Walk';
-
-  @override
-  String get reaG1Opt3 => 'Sleep';
-
-  @override
-  String get reaG1Opt4 => 'Swim';
-
-  @override
-  String get reaG2Desc => 'Find the value of the missing symbol.';
-
-  @override
-  String get reaG3Desc => 'Based on the clues, which tower is the TALLEST?';
-
-  @override
-  String get reaG3Clue1 => '• Blue is shorter than Red.';
-
-  @override
-  String get reaG3Clue2 => '• Green is taller than Red.';
-
-  @override
-  String get reaG3Clue3 => '• Yellow is shorter than Blue.';
 
   @override
   String get reaTransGreat => 'Genius!';
@@ -2240,4 +2123,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get baLoading => 'Loading questions...';
+
+  @override
+  String get baUnavailableTitle => 'No questions yet';
+
+  @override
+  String get baUnavailableDesc =>
+      'There are not enough questions for this part yet. Check your connection and try again, or come back later.';
+
+  @override
+  String get baRetry => 'Try again';
 }

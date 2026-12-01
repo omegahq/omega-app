@@ -13,13 +13,12 @@ import '../domain/response_log.dart';
 import 'widgets/assessment_shell.dart';
 import 'widgets/game_bits.dart';
 
-/// Decides, per skill, between the question bank and the built-in game.
-/// The bank runs when it has at least [bankRoundMin] eligible rows for the
-/// person's age group, otherwise [builtIn] opens, exactly as before.
+/// Opens the bank-driven assessment for a skill. It runs when the bank has at
+/// least [bankRoundMin] eligible rows for the person's age group, otherwise
+/// [AssessmentUnavailable] explains that and offers a retry.
 class AssessmentGate extends ConsumerWidget {
-  const AssessmentGate({super.key, required this.skill, required this.builtIn});
+  const AssessmentGate({super.key, required this.skill});
   final String skill;
-  final Widget builtIn;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,10 +39,12 @@ class AssessmentGate extends ConsumerWidget {
           ),
         ),
       ),
-      error: (_, __) => builtIn,
+      error: (_, __) => AssessmentUnavailable(kind: cfg.kind),
       data: (list) {
         final eligible = eligibleRows(list, ageGroupFor(age));
-        if (eligible.length < bankRoundMin) return builtIn;
+        if (eligible.length < bankRoundMin) {
+          return AssessmentUnavailable(kind: cfg.kind);
+        }
         return BankAssessmentScreen(skill: skill, eligible: eligible);
       },
     );
@@ -315,4 +316,23 @@ class _Copy {
   const _Copy(this.emoji, this.title, this.desc, this.great, this.greatDesc,
       this.encourage, this.encourageDesc, this.button);
   final String emoji, title, desc, great, greatDesc, encourage, encourageDesc, button;
+}
+
+/// Shown when the bank has too few questions for this skill and age group.
+class AssessmentUnavailable extends ConsumerWidget {
+  const AssessmentUnavailable({super.key, required this.kind});
+  final String kind;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    return AssessmentShell(
+      guardExit: false,
+      footer: AsmButton(
+          label: l.baRetry,
+          onPressed: () => ref.invalidate(assessmentBankProvider(kind))),
+      body: StartInterstitial(
+          emoji: '\u{1F4ED}', title: l.baUnavailableTitle, desc: l.baUnavailableDesc),
+    );
+  }
 }

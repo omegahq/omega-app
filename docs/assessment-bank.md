@@ -11,8 +11,9 @@ Each of the five assessment routes (`/assessment/memory`, `attention`,
   adult 18 and over (the caregiver's selected person, otherwise the user). An
   unknown age means no filter. A row with no age group suits everyone.
 - With at least 3 eligible rows it plays a round of 6 questions, spread over
-  easy, medium and hard. With fewer, or offline, or in local mode, the
-  built-in game for that skill opens as before.
+  easy, medium and hard. With fewer, or offline, or in local mode, an
+  "No questions yet" screen with a retry button opens. The built-in games
+  were removed, so an empty bank means the assessment cannot run.
 - The score is the share answered correctly and goes through the same
   `recordSkill` as the built-in games, so the home bars, plan and reports do
   not change.
@@ -24,5 +25,5 @@ question text, then hidden and the options appear. The sheet has no separate
 study text, so the question text stays visible. A time limit that runs out
 counts as wrong. Hints and points are not used.
 
-What it cannot express: the built-in games' interactions (tapping targets,
-patterns, towers, drag). Those rows would need a new row format.
+What it cannot express: the old built-in games' interactions (tapping
+targets, patterns, towers, drag). Those rows would need a new row format.

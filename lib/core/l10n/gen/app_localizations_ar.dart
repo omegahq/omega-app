@@ -520,15 +520,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get attStartDesc => 'اختبر تركيزك من خلال ألعاب تفاعلية سريعة.';
 
   @override
-  String get attStartBtn => 'ابدأ';
-
-  @override
-  String get attG1Intro => 'اصطاد اليراعات المضيئة، وابعد عن الحمرا!';
-
-  @override
-  String get attG1End => 'خلص الوقت!';
-
-  @override
   String get attTransGreat => 'شغل عالي!';
 
   @override
@@ -567,15 +558,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get asmExitAction => 'خروج';
 
   @override
-  String get attG2Intro => 'جمع الهدايا، وابعد عن القنابل!';
-
-  @override
-  String get attG2End => 'السير وقف!';
-
-  @override
-  String get attG3Intro => 'دوس على لون الكلام، مش الكلمة نفسها!';
-
-  @override
   String get attG3End => 'خلصت آخر لعبة!';
 
   @override
@@ -598,27 +580,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'اختبر ذاكرتك البصرية من خلال ألعاب تفاعلية سريعة.';
 
   @override
-  String get memStartBtn => 'ابدأ';
-
-  @override
-  String get memR1Look => 'بص على الطاولة كويس...';
-
-  @override
-  String get memR1Pick => 'اختار الـ6 حاجات اللي كانوا على الطاولة.';
-
-  @override
-  String get memR2Look => 'بص على ترتيب الفوانيس...';
-
-  @override
-  String get memR2Pick => 'دوس على الفوانيس بنفس الترتيب بالظبط.';
-
-  @override
-  String get memR3Look => 'احفظ مكان كل حاجة على الرف...';
-
-  @override
-  String get memR3Pick => 'رجّع كل حاجة لمكانها.';
-
-  @override
   String get memTransGreat => 'شغل عالي!';
 
   @override
@@ -637,42 +598,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get probStartDesc => 'اختبر منطقك وتخطيطك من خلال 3 ألعاب.';
 
   @override
-  String get probG1Desc => 'حل الـ3 ألغاز عشان تفتح الصندوق!';
-
-  @override
-  String get probG1Q1 => 'إيه اللي جاي؟ 1, 3, 5, ؟';
-
-  @override
-  String get probG1Q2 => 'إيه الحاجة المختلفة؟';
-
-  @override
-  String get probG1Q3 => 'إيه اللي جاي؟ 2, 4, 8, 16, ؟';
-
-  @override
-  String get probG1Success => 'نجحت!';
-
-  @override
-  String get probG2Desc =>
-      'رتب الأرقام من 1 لـ 7. (في مربعين فاضيين لمساعدتك!)';
-
-  @override
-  String get probMoves => 'الحركات:';
-
-  @override
-  String get probTimeUp => 'خلص الوقت!';
-
-  @override
-  String probMovesMsg(String moves, String optimal) {
-    return 'حليتها في $moves حركة. كان ممكن تتعمل في $optimal كليك!';
-  }
-
-  @override
-  String get probG3Desc => 'وصل للرقم الهدف باستخدام العمليات الحسابية.';
-
-  @override
-  String get probG3Target => 'الهدف:';
-
-  @override
   String get probTransGreat => 'عبقري!';
 
   @override
@@ -689,15 +614,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get visStartDesc => 'اختبر ذاكرتك البصرية وقدرتك على التخيل.';
-
-  @override
-  String get visG1Desc => 'لاقي الكروت المتطابقة. كل تطابق بيشيل كارتين!';
-
-  @override
-  String get visG2Desc => 'أي لون بيكمل النمط؟';
-
-  @override
-  String get visG3Desc => 'أي واحدة هي الانعكاس الصحيح في المرآة؟';
 
   @override
   String get visTransGreat => 'عيون حادة!';
@@ -719,39 +635,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reaFinish => 'إنهاء التقييم';
-
-  @override
-  String get reaG1Desc => 'كمّل القياس.';
-
-  @override
-  String get reaG1Q => 'السمكة تسبح زي العصفور...';
-
-  @override
-  String get reaG1Opt1 => 'يطير';
-
-  @override
-  String get reaG1Opt2 => 'يمشي';
-
-  @override
-  String get reaG1Opt3 => 'ينام';
-
-  @override
-  String get reaG1Opt4 => 'يسبح';
-
-  @override
-  String get reaG2Desc => 'لاقي قيمة الرمز الناقص.';
-
-  @override
-  String get reaG3Desc => 'بناءً على الأدلة، إيه هو أطول برج؟';
-
-  @override
-  String get reaG3Clue1 => '• الأزرق أقصر من الأحمر.';
-
-  @override
-  String get reaG3Clue2 => '• الأخضر أطول من الأحمر.';
-
-  @override
-  String get reaG3Clue3 => '• الأصفر أقصر من الأزرق.';
 
   @override
   String get reaTransGreat => 'عبقري!';
@@ -2200,4 +2083,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get baLoading => 'جارٍ تحميل الأسئلة...';
+
+  @override
+  String get baUnavailableTitle => 'لا توجد أسئلة بعد';
+
+  @override
+  String get baUnavailableDesc =>
+      'لا توجد أسئلة كافية لهذا الجزء بعد. تحقق من الاتصال وحاول مجددًا، أو عد لاحقًا.';
+
+  @override
+  String get baRetry => 'حاول مجددًا';
 }

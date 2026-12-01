@@ -139,11 +139,15 @@ class TodayHeroCard extends StatelessWidget {
     required this.isChild,
     required this.name,
     required this.onStart,
+    this.onStartAnyway,
   });
   final List<PlannedSession> sessions;
   final bool isChild;
   final String name;
   final VoidCallback onStart;
+
+  /// Shown on a rest day, so a session can still be started.
+  final VoidCallback? onStartAnyway;
 
   @override
   Widget build(BuildContext context) {
@@ -230,7 +234,7 @@ class TodayHeroCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          if (rest)
+          if (rest) ...[
             _GlassBox(
               dashed: true,
               padding: const EdgeInsets.all(16),
@@ -247,7 +251,18 @@ class TodayHeroCard extends StatelessWidget {
                   ),
                 ],
               ),
-            )
+            ),
+            if (onStartAnyway != null) ...[
+              const SizedBox(height: 12),
+              Center(
+                child: WhiteActionButton(
+                  label: l.startAnyway,
+                  color: t.accent,
+                  onTap: onStartAnyway!,
+                ),
+              ),
+            ],
+          ]
           else ...[
             _GlassBox(
               child: Column(

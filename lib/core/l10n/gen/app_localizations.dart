@@ -4273,6 +4273,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Uploading pictures needs a Supabase project.'**
   String get aqImageNeedsBackend;
+
+  /// No description provided for @startAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Anyway'**
+  String get startAnyway;
 }
 
 class _AppLocalizationsDelegate

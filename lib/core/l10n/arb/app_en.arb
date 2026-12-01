@@ -806,5 +806,6 @@
   "aqImageTooBig": "The picture is over 5 MB.",
   "aqImageBadType": "Use a JPEG, PNG or WebP picture.",
   "aqImageUploadFailed": "Could not upload the picture. Check you are signed in as an admin.",
-  "aqImageNeedsBackend": "Uploading pictures needs a Supabase project."
+  "aqImageNeedsBackend": "Uploading pictures needs a Supabase project.",
+  "startAnyway": "Start Anyway"
 }

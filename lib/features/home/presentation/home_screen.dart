@@ -197,6 +197,8 @@ class HomeScreen extends ConsumerWidget {
         isChild: isChild,
         name: name,
         onStart: () => context.push(Routes.exerciseInstructions),
+        // Same destination: the session queue does not depend on the day.
+        onStartAnyway: () => context.push(Routes.exerciseInstructions),
       ),
       gap,
       SectionHead(title: l.memorySectionTitle),

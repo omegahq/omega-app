@@ -2159,4 +2159,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aqImageNeedsBackend => 'رفع الصور يحتاج مشروع Supabase.';
+
+  @override
+  String get startAnyway => 'ابدأ على أي حال';
 }

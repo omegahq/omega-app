@@ -705,5 +705,6 @@
   "aqImageTooBig": "حجم الصورة أكبر من 5 ميجابايت.",
   "aqImageBadType": "استخدم صورة بصيغة JPEG أو PNG أو WebP.",
   "aqImageUploadFailed": "تعذر رفع الصورة. تأكد أنك مسجل كمشرف.",
-  "aqImageNeedsBackend": "رفع الصور يحتاج مشروع Supabase."
+  "aqImageNeedsBackend": "رفع الصور يحتاج مشروع Supabase.",
+  "startAnyway": "ابدأ على أي حال"
 }

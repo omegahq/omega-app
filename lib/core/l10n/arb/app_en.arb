@@ -765,5 +765,7 @@
   "mpMicDenied": "Microphone permission is needed for the voice session.",
   "mpConnectionClosed": "The session ended.",
   "stChangePhoto": "Change profile photo",
-  "stPhotoSaved": "Profile photo updated"
+  "stPhotoSaved": "Profile photo updated",
+  "stLabelSound": "Sound effects",
+  "stLabelSoundValue": "Tones for assessments and games"
 }

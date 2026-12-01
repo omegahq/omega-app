@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/audio/sound.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/state/prefs.dart';
@@ -69,6 +70,7 @@ class SessionCompleteScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
           children: [
+            const PlaySoundOnMount(SoundId.complete),
             FadeUp(
               child: Column(children: [
                 Container(

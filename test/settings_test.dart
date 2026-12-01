@@ -57,7 +57,14 @@ void main() {
     expect(find.text('Laila'), findsWidgets);
     expect(find.text('l@example.com'), findsWidgets);
     expect(find.text('Mom'), findsWidgets);
-    expect(find.text('تسجيل الخروج', skipOffstage: false), findsWidgets);
+    // App Settings, and sign-out below it, now sit past the first screenful.
+    final scrollable = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(find.text('المؤثرات الصوتية'), 200,
+        scrollable: scrollable);
+    expect(find.text('المؤثرات الصوتية'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('تسجيل الخروج'), 200,
+        scrollable: scrollable);
+    expect(find.text('تسجيل الخروج'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 

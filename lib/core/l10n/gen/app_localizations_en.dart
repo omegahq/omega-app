@@ -2092,4 +2092,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stPhotoSaved => 'Profile photo updated';
+
+  @override
+  String get stLabelSound => 'Sound effects';
+
+  @override
+  String get stLabelSoundValue => 'Tones for assessments and games';
 }

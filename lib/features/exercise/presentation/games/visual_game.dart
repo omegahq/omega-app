@@ -1,7 +1,9 @@
 import 'dart:math';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/audio/sound.dart';
 import '../../../../core/theme/omega_tokens.dart';
 import '../exercise_play_screen.dart';
 
@@ -27,16 +29,16 @@ class _VisualShape {
 
 /// Port of the VISUAL game: pick the option identical to the target
 /// (distractors are mirrored, recolored, rotated, or a different shape).
-class VisualGame extends StatefulWidget {
+class VisualGame extends ConsumerStatefulWidget {
   const VisualGame({super.key, required this.state, required this.onRound});
   final PlayState state;
   final void Function(bool success) onRound;
 
   @override
-  State<VisualGame> createState() => _VisualGameState();
+  ConsumerState<VisualGame> createState() => _VisualGameState();
 }
 
-class _VisualGameState extends State<VisualGame> {
+class _VisualGameState extends ConsumerState<VisualGame> {
   final _rng = Random();
   late _VisualShape target;
   late List<_VisualShape> options;
@@ -91,6 +93,9 @@ class _VisualGameState extends State<VisualGame> {
     if (s.locked) return;
     s.locked = true;
     setState(() => picked = i);
+    ref
+        .read(soundServiceProvider)
+        .play(i == correctIdx ? SoundId.correct : SoundId.wrong);
     widget.onRound(i == correctIdx);
   }
 

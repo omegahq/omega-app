@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/audio/sound.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/omega_tokens.dart';
@@ -149,6 +150,9 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
         _armSilence();
       case GeminiAudio(:final pcm16):
         if (!_speaking) {
+          // Effects stay quiet while the companion is talking: they share the
+          // same PCM output.
+          ref.read(soundServiceProvider).muted = true;
           setState(() {
             _speaking = true;
             _statusOverride = '';
@@ -156,8 +160,10 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
         }
         _player.feed(pcm16);
       case GeminiInterrupted():
+        ref.read(soundServiceProvider).muted = false;
         _player.reset();
       case GeminiTurnComplete():
+        ref.read(soundServiceProvider).muted = false;
         setState(() => _speaking = false);
       case GeminiClosed():
         setState(() {

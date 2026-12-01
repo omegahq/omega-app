@@ -2054,4 +2054,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stPhotoSaved => 'تم تحديث صورة الملف الشخصي';
+
+  @override
+  String get stLabelSound => 'المؤثرات الصوتية';
+
+  @override
+  String get stLabelSoundValue => 'أصوات للتقييمات والألعاب';
 }

@@ -10,6 +10,7 @@ class AppSettings {
     this.voiceMode = false,
     this.fontSize = 'medium',
     this.notifDaily = true,
+    this.soundEnabled = true,
   });
 
   final bool voiceMode;
@@ -18,6 +19,9 @@ class AppSettings {
   final String fontSize;
   final bool notifDaily;
 
+  /// Sound effects for assessments and games (Settings > App Settings).
+  final bool soundEnabled;
+
   /// Matches the prototype's --fs-base values 12.5 / 14 / 16 against a 14 base.
   double get textScale => switch (fontSize) {
         'small' => 12.5 / 14,
@@ -25,11 +29,16 @@ class AppSettings {
         _ => 1.0,
       };
 
-  AppSettings copyWith({bool? voiceMode, String? fontSize, bool? notifDaily}) =>
+  AppSettings copyWith(
+          {bool? voiceMode,
+          String? fontSize,
+          bool? notifDaily,
+          bool? soundEnabled}) =>
       AppSettings(
         voiceMode: voiceMode ?? this.voiceMode,
         fontSize: fontSize ?? this.fontSize,
         notifDaily: notifDaily ?? this.notifDaily,
+        soundEnabled: soundEnabled ?? this.soundEnabled,
       );
 }
 
@@ -41,6 +50,7 @@ class AppSettingsController extends Notifier<AppSettings> {
       voiceMode: p.getBool('omega_voice_mode') ?? false,
       fontSize: p.getString('omega_font_size') ?? 'medium',
       notifDaily: p.getBool('omega_notif_daily') ?? true,
+      soundEnabled: p.getBool('omega_sound_enabled') ?? true,
     );
   }
 
@@ -52,6 +62,11 @@ class AppSettingsController extends Notifier<AppSettings> {
   void setFontSize(String size) {
     ref.read(sharedPrefsProvider).setString('omega_font_size', size);
     state = state.copyWith(fontSize: size);
+  }
+
+  void setSoundEnabled(bool v) {
+    ref.read(sharedPrefsProvider).setBool('omega_sound_enabled', v);
+    state = state.copyWith(soundEnabled: v);
   }
 
   void setNotifDaily(bool v) {

@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/audio/sound.dart';
 import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../data/questions_repository.dart';
 import '../../../../core/theme/omega_tokens.dart';
@@ -99,6 +100,7 @@ class _ReasoningGameState extends ConsumerState<ReasoningGame> {
       if (!mounted || s.locked) return;
       s.locked = true;
       setState(() => picked = -1); // reveal correct, mark wrong
+      ref.read(soundServiceProvider).play(SoundId.wrong);
       widget.onRound(false);
     });
   }
@@ -214,6 +216,9 @@ class _ReasoningGameState extends ConsumerState<ReasoningGame> {
     countdown?.cancel();
     timeout?.cancel();
     setState(() => picked = i);
+    ref
+        .read(soundServiceProvider)
+        .play(i == answerIdx ? SoundId.correct : SoundId.wrong);
     widget.onRound(i == answerIdx);
   }
 

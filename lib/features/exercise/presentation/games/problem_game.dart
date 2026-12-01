@@ -1,7 +1,9 @@
 import 'dart:math';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/audio/sound.dart';
 import '../../../../core/theme/omega_tokens.dart';
 import '../exercise_play_screen.dart';
 
@@ -18,16 +20,16 @@ class _Problem {
 
 /// Port of the PROBLEM game: number-sequence puzzles with up to 4 attempts,
 /// progressive hints, and an explanation on reveal.
-class ProblemGame extends StatefulWidget {
+class ProblemGame extends ConsumerStatefulWidget {
   const ProblemGame({super.key, required this.state, required this.onRound});
   final PlayState state;
   final void Function(bool success) onRound;
 
   @override
-  State<ProblemGame> createState() => _ProblemGameState();
+  ConsumerState<ProblemGame> createState() => _ProblemGameState();
 }
 
-class _ProblemGameState extends State<ProblemGame> {
+class _ProblemGameState extends ConsumerState<ProblemGame> {
   final _rng = Random();
   late _Problem p;
   int attempt = 0;
@@ -99,6 +101,7 @@ class _ProblemGameState extends State<ProblemGame> {
     if (val == p.answer) {
       done = true;
       setState(() {});
+      ref.read(soundServiceProvider).play(SoundId.correct);
       Future.delayed(const Duration(milliseconds: 800), () {
         if (mounted) widget.onRound(true);
       });
@@ -109,6 +112,7 @@ class _ProblemGameState extends State<ProblemGame> {
       attempt++;
       if (attempt >= 4) revealed = true;
     });
+    ref.read(soundServiceProvider).play(SoundId.wrong);
     if (revealed) {
       Future.delayed(const Duration(milliseconds: 2500), () {
         if (mounted) widget.onRound(false);

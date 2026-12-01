@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/audio/sound.dart';
 import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../../../core/theme/omega_tokens.dart';
 import '../exercise_play_screen.dart';
@@ -25,16 +27,16 @@ const _rounds = [
 
 /// Port of the MEMORY MATCH game: memorize the grid, then pick the hidden
 /// items from a choice row.
-class MemoryGame extends StatefulWidget {
+class MemoryGame extends ConsumerStatefulWidget {
   const MemoryGame({super.key, required this.state, required this.onRound});
   final PlayState state;
   final void Function(bool success) onRound;
 
   @override
-  State<MemoryGame> createState() => _MemoryGameState();
+  ConsumerState<MemoryGame> createState() => _MemoryGameState();
 }
 
-class _MemoryGameState extends State<MemoryGame> {
+class _MemoryGameState extends ConsumerState<MemoryGame> {
   final _rng = Random();
   late List<String> gridItems;
   late Set<int> hiddenIndices;
@@ -80,6 +82,10 @@ class _MemoryGameState extends State<MemoryGame> {
     _timer = Timer.periodic(const Duration(seconds: 1), (tm) {
       if (!mounted) return tm.cancel();
       setState(() => secondsLeft--);
+      // Quiet tick over the last three seconds of the memorize window.
+      if (secondsLeft <= 3 && secondsLeft > 0) {
+        ref.read(soundServiceProvider).play(SoundId.tick);
+      }
       if (secondsLeft <= 0) {
         tm.cancel();
         setState(() {
@@ -110,6 +116,9 @@ class _MemoryGameState extends State<MemoryGame> {
     if (!mounted) return;
     final success = selected.length == targetCount &&
         selected.every(targetItems.contains);
+    ref
+        .read(soundServiceProvider)
+        .play(success ? SoundId.correct : SoundId.wrong);
     setState(() => s.statusMain =
         success ? AppLocalizations.of(context).plCorrect : AppLocalizations.of(context).plWrong);
     widget.onRound(success);

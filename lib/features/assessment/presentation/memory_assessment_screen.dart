@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/audio/sound.dart';
 import '../../../core/theme/omega_tokens.dart';
 import '../../profile/data/profile_controller.dart';
 import 'widgets/assessment_shell.dart';
@@ -114,6 +115,8 @@ class _MemoryState extends ConsumerState<MemoryAssessmentScreen>
         return;
       }
       setState(() => _lit = _seq[step]);
+      // The prototype's playTone(FREQS[idx]) on every tile that lights up.
+      ref.read(soundServiceProvider).playTile(_seq[step]);
       after(const Duration(milliseconds: 500), () {
         setState(() => _lit = -1);
         step++;
@@ -127,6 +130,7 @@ class _MemoryState extends ConsumerState<MemoryAssessmentScreen>
   void _r2Tap(int i) {
     if (!_r2Input || _r2Pos >= 4) return;
     setState(() => _lit = i);
+    ref.read(soundServiceProvider).playTile(i);
     after(const Duration(milliseconds: 300), () => setState(() => _lit = -1));
     if (i == _seq[_r2Pos]) _r2Correct++;
     setState(() => _r2Pos++);

@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/audio/sound.dart';
 import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../../../core/theme/omega_tokens.dart';
 import '../exercise_play_screen.dart';
@@ -32,17 +34,17 @@ class _Shape {
 
 /// Port of the ATTENTION game: shapes spawn every 750ms; tap only the target
 /// type. 30 seconds, accuracy = hits / (hits + missed targets).
-class AttentionGame extends StatefulWidget {
+class AttentionGame extends ConsumerStatefulWidget {
   const AttentionGame(
       {super.key, required this.state, required this.onFinish});
   final PlayState state;
   final void Function(int hits, int missed, int wrongTaps) onFinish;
 
   @override
-  State<AttentionGame> createState() => _AttentionGameState();
+  ConsumerState<AttentionGame> createState() => _AttentionGameState();
 }
 
-class _AttentionGameState extends State<AttentionGame> {
+class _AttentionGameState extends ConsumerState<AttentionGame> {
   final _rng = Random();
   late _TargetType target;
   final shapes = <_Shape>[];
@@ -117,6 +119,9 @@ class _AttentionGameState extends State<AttentionGame> {
         wrongTaps++;
       }
     });
+    ref
+        .read(soundServiceProvider)
+        .play(sh.isTarget ? SoundId.correct : SoundId.wrong);
   }
 
   void _end() {

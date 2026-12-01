@@ -190,6 +190,18 @@ class SettingsScreen extends ConsumerWidget {
                             .setNotifDaily(v),
                       ),
                     ),
+                    _SettingRow(
+                      icon: Icons.volume_up_outlined,
+                      iconColors: const [Color(0xFF0E9487), Color(0xFF2EC4B6)],
+                      label: l.stLabelSound,
+                      value: l.stLabelSoundValue,
+                      trailing: _Toggle(
+                        on: settings.soundEnabled,
+                        onChanged: (v) => ref
+                            .read(appSettingsProvider.notifier)
+                            .setSoundEnabled(v),
+                      ),
+                    ),
                   ]),
                   const SizedBox(height: 22),
                 if (profile.isAdmin) ...[

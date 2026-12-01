@@ -671,5 +671,7 @@
   "mpMicDenied": "محتاجين إذن المايك لجلسة الصوت.",
   "mpConnectionClosed": "الجلسة خلصت.",
   "stChangePhoto": "تغيير صورة الملف الشخصي",
-  "stPhotoSaved": "تم تحديث صورة الملف الشخصي"
+  "stPhotoSaved": "تم تحديث صورة الملف الشخصي",
+  "stLabelSound": "المؤثرات الصوتية",
+  "stLabelSoundValue": "أصوات للتقييمات والألعاب"
 }

@@ -4069,6 +4069,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile photo updated'**
   String get stPhotoSaved;
+
+  /// No description provided for @stLabelSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get stLabelSound;
+
+  /// No description provided for @stLabelSoundValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tones for assessments and games'**
+  String get stLabelSoundValue;
 }
 
 class _AppLocalizationsDelegate

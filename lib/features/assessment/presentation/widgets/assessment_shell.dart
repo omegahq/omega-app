@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../../../core/router/routes.dart';
+import '../../../../core/audio/sound.dart';
 import '../../../../core/theme/omega_tokens.dart';
 import '../../../profile/data/profile_controller.dart';
 
@@ -387,6 +388,10 @@ class _AssessmentResultState extends ConsumerState<AssessmentResult> {
   @override
   void initState() {
     super.initState();
+    // Pass/fail cue as the result card appears.
+    ref
+        .read(soundServiceProvider)
+        .play(_passed ? SoundId.correct : SoundId.wrong);
     _flip = Timer.periodic(Duration(milliseconds: _passed ? 250 : 800), (_) {
       if (mounted) setState(() => _idx = (_idx + 1) % 2);
     });

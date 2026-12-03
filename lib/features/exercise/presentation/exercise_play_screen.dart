@@ -687,13 +687,14 @@ class _GameOverOverlay extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(l.plVsLastTime,
+                      Flexible(child: Text(l.plVsLastTime,
                           style: TextStyle(
                               fontSize: ar ? 13 : 12,
                               fontWeight: FontWeight.w600,
-                              color: OmegaPalette.slate)),
+                              color: OmegaPalette.slate))),
                       const SizedBox(width: 8),
-                      Text(
+                      Flexible(
+                          child: Text(
                         diff == null
                             ? l.plNoRecord
                             : diff > 0
@@ -705,7 +706,7 @@ class _GameOverOverlay extends StatelessWidget {
                             fontWeight: FontWeight.w800,
                             color: cmpColor,
                             fontFeatures: const [FontFeature.tabularFigures()]),
-                      ),
+                      )),
                     ],
                   ),
                 ),

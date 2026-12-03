@@ -10,11 +10,12 @@ import 'package:omega_app/core/theme/omega_tokens.dart';
 import 'package:omega_app/features/exercise/presentation/exercise_play_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Future<void> _pump(WidgetTester tester) async {
+Future<void> _pump(WidgetTester tester,
+    {Map<String, Object> prefs = const {}}) async {
   tester.view.physicalSize = const Size(1100, 2400);
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues({});
+  SharedPreferences.setMockInitialValues(prefs);
   final sp = await SharedPreferences.getInstance();
   await tester.pumpWidget(ProviderScope(
     overrides: [sharedPrefsProvider.overrideWithValue(sp)],
@@ -71,5 +72,30 @@ void main() {
     expect(find.byKey(const Key('memCounter')), findsOneWidget);
     expect(find.text('0/1'), findsOneWidget);
     expect(find.text('PICK THE MISSING ONES'), findsOneWidget);
+  });
+
+  testWidgets('attention: reminder chip, shapes spawn, hit and miss end the game',
+      (t) async {
+    final n = DateTime.now();
+    final today = '${n.year.toString().padLeft(4, '0')}-'
+        '${n.month.toString().padLeft(2, '0')}-'
+        '${n.day.toString().padLeft(2, '0')}';
+    await _pump(t, prefs: {
+      'omega_workout_date': today,
+      'omega_workout_queue':
+          '[{"key":"attention","minutes":10,"rank":1,"done":false}]',
+    });
+    await _advance(t, 4300);
+    expect(find.byKey(const Key('attnReminder')), findsOneWidget);
+    expect(find.text('Watch carefully...'), findsOneWidget);
+    await _advance(t, 1000);
+    expect(find.byKey(const Key('attnShape')), findsWidgets);
+    // shapes disappear on their own after about 1.8 s, none are tapped
+    await _advance(t, 30000);
+    expect(find.byKey(const Key('attnShape')), findsNothing);
+    expect(
+        find.byKey(const Key('gameOverWin')).evaluate().length +
+            find.byKey(const Key('gameOverLose')).evaluate().length,
+        1);
   });
 }

@@ -66,11 +66,16 @@ class SessionCompleteScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: OmegaPalette.bg,
-      body: SafeArea(
+      // The sound lives outside the ListView: the list builds its children
+      // lazily, so a child scrolled out of view is disposed and would play
+      // the sound again when it scrolled back in.
+      body: Stack(
+        children: [
+        const PlaySoundOnMount(SoundId.complete),
+        SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
           children: [
-            const PlaySoundOnMount(SoundId.complete),
             FadeUp(
               child: Column(children: [
                 Container(
@@ -262,6 +267,8 @@ class SessionCompleteScreen extends ConsumerWidget {
             ),
           ],
         ),
+        ),
+        ],
       ),
     );
   }

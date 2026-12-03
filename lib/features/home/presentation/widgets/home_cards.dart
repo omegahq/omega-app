@@ -119,11 +119,16 @@ class WhiteActionButton extends StatelessWidget {
             children: [
               Icon(icon, size: 18, color: color),
               const SizedBox(width: 7),
-              Text(label,
-                  style: TextStyle(
-                      fontSize: big ? 15 : 13.5,
-                      fontWeight: FontWeight.w800,
-                      color: color)),
+              // Long labels shrink instead of overflowing a phone-width row.
+              Flexible(
+                child: Text(label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        fontSize: big ? 15 : 13.5,
+                        fontWeight: FontWeight.w800,
+                        color: color)),
+              ),
             ],
           ),
         ),

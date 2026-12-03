@@ -252,7 +252,7 @@ Listen carefully to the user's answers.
 
 Never embarrass, pressure, or criticize the user.
 Never invent personal facts or pretend to recognize people in photos.
-            ''';
+''';
 
 /// Kid companion prompt. Port of KID_SYSTEM_INSTRUCTION in the updated
 /// prototype server.js: soft Egyptian Arabic, [HAPPY] / [WRONG] tags,

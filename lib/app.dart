@@ -9,6 +9,7 @@ import 'core/router/app_router.dart';
 import 'core/state/app_settings.dart';
 import 'core/state/locale_controller.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/app_frame.dart';
 import 'features/profile/data/profile_controller.dart';
 
 class OmegaApp extends ConsumerWidget {
@@ -41,7 +42,8 @@ class OmegaApp extends ConsumerWidget {
         return MediaQuery(
           data: MediaQuery.of(context)
               .copyWith(textScaler: TextScaler.linear(scale)),
-          child: child!,
+          // Phone-width column on a wide window (desktop and web).
+          child: AppFrame(child: child!),
         );
       },
     );

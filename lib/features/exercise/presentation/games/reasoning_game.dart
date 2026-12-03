@@ -10,6 +10,7 @@ import '../../data/questions_repository.dart';
 import '../widgets/question_image.dart';
 import '../../../../core/theme/omega_tokens.dart';
 import '../exercise_play_screen.dart';
+import 'play_widgets.dart';
 
 int _rnd(Random r, int min, int max) => min + r.nextInt(max - min + 1);
 
@@ -265,148 +266,118 @@ class _ReasoningGameState extends ConsumerState<ReasoningGame> {
       _ => l.plTypeMath,
     };
 
+    final t = context.tokens;
+    final small = q.type == 'compare' || q.type == 'logic';
     return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+      padding: const EdgeInsets.fromLTRB(22, 0, 22, 24),
       children: [
-        Row(
-          children: [
-            Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-              decoration: BoxDecoration(
-                color: OmegaPalette.blue.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(badge,
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                      color: OmegaPalette.blue, fontWeight: FontWeight.w700)),
+        // .reasoning-timer-row
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Center(
+            child: PlayTimerRing(
+                key: const Key('reasoningTimer'),
+                secondsLeft: timeLeft,
+                total: 15,
+                endColor: const Color(0xFFEC4899)),
+          ),
+        ),
+        const SizedBox(height: 12),
+        // .reasoning-question-card: white xl card, 4px gradient bar on top
+        Container(
+          key: const Key('reasoningCard'),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: t.rXl,
+            border: Border.all(color: OmegaPalette.border, width: 1.5),
+            boxShadow: [
+              BoxShadow(
+                  color: OmegaPalette.navy.withValues(alpha: 0.04),
+                  blurRadius: 24,
+                  offset: const Offset(0, 8)),
+            ],
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Stack(children: [
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 4,
+              child: DecoratedBox(
+                  decoration: BoxDecoration(gradient: t.brandGradient)),
             ),
-            const Spacer(),
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                SizedBox(
-                  width: 40,
-                  height: 40,
-                  child: CircularProgressIndicator(
-                    value: timeLeft / 15,
-                    strokeWidth: 4,
-                    color: timeLeft <= 5
-                        ? OmegaPalette.error
-                        : OmegaPalette.primary,
-                    backgroundColor: OmegaPalette.border,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 26, 22, 24),
+              child: Column(children: [
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: OmegaPalette.blue.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(isAr ? badge : badge.toUpperCase(),
+                      key: const Key('reasoningBadge'),
+                      style: TextStyle(
+                          fontSize: isAr ? 11.5 : 10.5,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: isAr ? 0 : 0.4,
+                          color: OmegaPalette.blue)),
+                ),
+                const SizedBox(height: 14),
+                if (q.imagePath.isNotEmpty) ...[
+                  QuestionImage(path: q.imagePath, height: 180),
+                  const SizedBox(height: 14),
+                ],
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Text(
+                    text,
+                    key: const Key('reasoningText'),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        fontSize: small ? (isAr ? 19 : 20) : (isAr ? 32 : 34),
+                        fontWeight: small ? FontWeight.w700 : FontWeight.w800,
+                        letterSpacing: isAr ? 0 : (small ? -0.3 : -1),
+                        height: small ? 1.4 : 1.2,
+                        color: OmegaPalette.navy,
+                        fontFeatures: const [FontFeature.tabularFigures()]),
                   ),
                 ),
-                Text('$timeLeft',
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelLarge
-                        ?.copyWith(fontWeight: FontWeight.w800)),
-              ],
+              ]),
             ),
-          ],
+          ]),
         ),
-        const SizedBox(height: 18),
-        if (q.imagePath.isNotEmpty) ...[
-          QuestionImage(path: q.imagePath, height: 180),
-          const SizedBox(height: 14),
-        ],
-        Text(
-          text,
-          textAlign: TextAlign.center,
-          style: q.type == 'compare' || q.type == 'logic'
-              ? Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700)
-              : Theme.of(context)
-                  .textTheme
-                  .headlineMedium
-                  ?.copyWith(fontWeight: FontWeight.w800),
-        ),
-        const SizedBox(height: 20),
-        GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 10,
-          crossAxisSpacing: 10,
-          childAspectRatio: 2.4,
-          children: [
-            for (var i = 0; i < options.length; i++)
-              _OptButton(
-                label: options[i],
-                small: q.type == 'logic',
-                state: picked == null
-                    ? _Opt.idle
-                    : i == answerIdx
-                        ? (picked == i ? _Opt.correct : _Opt.revealed)
-                        : picked == i
-                            ? _Opt.wrong
-                            : _Opt.idle,
-                onTap: () => _pick(i, answerIdx),
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-enum _Opt { idle, correct, wrong, revealed }
-
-class _OptButton extends StatelessWidget {
-  const _OptButton(
-      {required this.label,
-      required this.state,
-      required this.onTap,
-      this.small = false});
-  final String label;
-  final _Opt state;
-  final VoidCallback onTap;
-  final bool small;
-
-  @override
-  Widget build(BuildContext context) {
-    final (bg, border, fg) = switch (state) {
-      _Opt.correct => (
-          OmegaPalette.success.withValues(alpha: 0.14),
-          OmegaPalette.success,
-          OmegaPalette.success
-        ),
-      _Opt.wrong => (
-          OmegaPalette.error.withValues(alpha: 0.14),
-          OmegaPalette.error,
-          OmegaPalette.error
-        ),
-      _Opt.revealed => (
-          OmegaPalette.success.withValues(alpha: 0.08),
-          OmegaPalette.success,
-          OmegaPalette.success
-        ),
-      _Opt.idle => (OmegaPalette.card, OmegaPalette.border, OmegaPalette.navy),
-    };
-    return Material(
-      color: bg,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: border, width: 1.6),
+        const SizedBox(height: 12),
+        // .options-grid: two columns, 10px gap
+        for (var i = 0; i < options.length; i += 2)
+          Padding(
+            padding: EdgeInsets.only(top: i == 0 ? 0 : 10),
+            child: Row(children: [
+              for (var j = i; j < i + 2 && j < options.length; j++) ...[
+                if (j > i) const SizedBox(width: 10),
+                Expanded(
+                  child: PlayOptionButton(
+                    key: Key('reasoningOpt$j'),
+                    label: options[j],
+                    fontSize: q.type == 'logic' ? 15 : 20,
+                    vPad: q.type == 'logic' ? 14 : 18,
+                    locked: picked != null,
+                    state: picked == null
+                        ? PlayOpt.idle
+                        : j == answerIdx
+                            ? (picked == j ? PlayOpt.correct : PlayOpt.revealed)
+                            : picked == j
+                                ? PlayOpt.wrong
+                                : PlayOpt.idle,
+                    onTap: () => _pick(j, answerIdx),
+                  ),
+                ),
+              ],
+            ]),
           ),
-          alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Text(label,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  fontSize: small ? 15 : null,
-                  color: fg)),
-        ),
-      ),
+      ],
     );
   }
 }

@@ -98,4 +98,31 @@ void main() {
             find.byKey(const Key('gameOverLose')).evaluate().length,
         1);
   });
+
+  testWidgets('reasoning: ring timer, question card, options, Question N',
+      (t) async {
+    final n = DateTime.now();
+    final today = '${n.year.toString().padLeft(4, '0')}-'
+        '${n.month.toString().padLeft(2, '0')}-'
+        '${n.day.toString().padLeft(2, '0')}';
+    await _pump(t, prefs: {
+      'omega_workout_date': today,
+      'omega_workout_queue':
+          '[{"key":"reasoning","minutes":10,"rank":1,"done":false}]',
+    });
+    await _advance(t, 4300);
+    expect(find.byKey(const Key('reasoningTimer')), findsOneWidget);
+    expect(find.byKey(const Key('reasoningCard')), findsOneWidget);
+    expect(find.byKey(const Key('reasoningText')), findsOneWidget);
+    expect(find.text('Question 1'), findsOneWidget);
+    expect(find.text('Watch carefully...'), findsNothing);
+    for (var i = 0; i < 4; i++) {
+      expect(find.byKey(Key('reasoningOpt$i')), findsOneWidget);
+    }
+    // answer: the round advances and the status moves to Question 2
+    await t.tap(find.byKey(const Key('reasoningOpt0')));
+    await _advance(t, 1300);
+    expect(find.text('Question 2'), findsOneWidget);
+    expect(find.byKey(const Key('reasoningOpt0')), findsOneWidget);
+  });
 }

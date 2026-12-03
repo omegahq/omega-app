@@ -176,6 +176,19 @@ class _ExercisePlayScreenState extends ConsumerState<ExercisePlayScreen> {
     if (ok == true && mounted) context.go(Routes.exerciseInstructions);
   }
 
+  /// The status line: whatever the game set, or "Question N" for the
+  /// question games (reasoning, problem, visual) between answers.
+  String _statusLine(AppLocalizations l) {
+    if (s.statusMain.isNotEmpty) return s.statusMain;
+    if (counting || gameOver != null) return '';
+    if (exerciseKey == 'reasoning' ||
+        exerciseKey == 'problem' ||
+        exerciseKey == 'visual') {
+      return '${l.plQNumber} ${(s.currentIdx + 1).clamp(1, s.totalRounds)}';
+    }
+    return '';
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -235,9 +248,9 @@ class _ExercisePlayScreenState extends ConsumerState<ExercisePlayScreen> {
                 ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: 46),
                   child: Center(
-                    child: s.statusMain.isEmpty
+                    child: _statusLine(l).isEmpty
                         ? const SizedBox.shrink()
-                        : _StatusText(s.statusMain),
+                        : _StatusText(_statusLine(l)),
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -264,7 +277,12 @@ class _ExercisePlayScreenState extends ConsumerState<ExercisePlayScreen> {
                 label: l.plCountdownLabel,
                 onDone: () => setState(() {
                   counting = false;
-                  s.statusMain = l.plWatch;
+                  // memory and attention open with "Watch carefully...";
+                  // the question games show "Question N" instead.
+                  s.statusMain = exerciseKey == 'memory' ||
+                          exerciseKey == 'attention'
+                      ? l.plWatch
+                      : '';
                 }),
               ),
             if (gameOver != null)

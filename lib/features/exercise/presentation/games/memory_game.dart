@@ -8,6 +8,7 @@ import '../../../../core/audio/sound.dart';
 import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../../../core/theme/omega_tokens.dart';
 import '../exercise_play_screen.dart';
+import 'play_widgets.dart';
 
 const _emojiPool = [
   '🍎', '🐱', '🚗', '🌳', '⭐', '🎵', '📚', '⚽',
@@ -144,7 +145,7 @@ class _MemoryGameState extends ConsumerState<MemoryGame> {
           Padding(
             padding: const EdgeInsets.only(bottom: 14),
             child: Center(
-              child: _MemTimer(
+              child: PlayTimerRing(
                   key: const Key('memTimer'),
                   secondsLeft: secondsLeft,
                   total: memorizeTime),
@@ -371,106 +372,4 @@ class _Dashed extends CustomPainter {
 
   @override
   bool shouldRepaint(_Dashed o) => o.color != color || o.radius != radius;
-}
-
-/// .mem-timer-wrap: 54px ring, teal gradient stroke on a faint track; the
-/// number and ring turn red and the number blinks at 3 s or less.
-class _MemTimer extends StatefulWidget {
-  const _MemTimer({super.key, required this.secondsLeft, required this.total});
-  final int secondsLeft, total;
-  @override
-  State<_MemTimer> createState() => _MemTimerState();
-}
-
-class _MemTimerState extends State<_MemTimer>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _blink = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 600));
-
-  @override
-  void didUpdateWidget(_MemTimer old) {
-    super.didUpdateWidget(old);
-    final warn = widget.secondsLeft <= 3;
-    if (warn && !_blink.isAnimating) _blink.repeat(reverse: true);
-    if (!warn && _blink.isAnimating) _blink.stop();
-  }
-
-  @override
-  void dispose() {
-    _blink.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final warn = widget.secondsLeft <= 3;
-    final frac =
-        widget.total <= 0 ? 0.0 : (widget.secondsLeft / widget.total).clamp(0.0, 1.0);
-    return SizedBox(
-      width: 54,
-      height: 54,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Positioned.fill(
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: frac, end: frac),
-              duration: const Duration(milliseconds: 900),
-              builder: (_, v, __) =>
-                  CustomPaint(painter: _RingPainter(v, warn)),
-            ),
-          ),
-          AnimatedBuilder(
-            animation: _blink,
-            builder: (_, __) => Opacity(
-              opacity: warn ? 1 - 0.6 * _blink.value : 1,
-              child: Text('${widget.secondsLeft}',
-                  style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.5,
-                      color:
-                          warn ? OmegaPalette.error : OmegaPalette.primary)),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _RingPainter extends CustomPainter {
-  _RingPainter(this.frac, this.warn);
-  final double frac;
-  final bool warn;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final r = size.width * 23 / 50;
-    final c = size.center(Offset.zero);
-    final rect = Rect.fromCircle(center: c, radius: r);
-    canvas.drawCircle(
-        c,
-        r,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 5 * size.width / 50
-          ..color = OmegaPalette.primary.withValues(alpha: 0.10));
-    final ring = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 5 * size.width / 50
-      ..strokeCap = StrokeCap.round;
-    if (warn) {
-      ring.color = const Color(0xFFEF4444);
-    } else {
-      ring.shader = const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF0E9487), Color(0xFF2EC4B6)])
-          .createShader(Offset.zero & size);
-    }
-    canvas.drawArc(rect, -pi / 2, 2 * pi * frac, false, ring);
-  }
-
-  @override
-  bool shouldRepaint(_RingPainter o) => o.frac != frac || o.warn != warn;
 }

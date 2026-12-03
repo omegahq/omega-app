@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -35,13 +34,13 @@ class _AccountTypeScreenState extends ConsumerState<AccountTypeScreen> {
           ? Routes.profileSetup
           : Routes.careProfileSetup);
     } catch (e) {
-      // Profile sync failures no longer block onboarding; in debug the real
-      // message is shown so a backend problem stays visible.
+      // Profile sync failures do not block onboarding. The reason goes to the
+      // console; the user sees a plain message, in every build.
+      debugPrint('Omega profile: sync failed: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-              content: Text(
-                  kDebugMode ? '$e' : AppLocalizations.of(context).genericError)),
+              content: Text(AppLocalizations.of(context).genericError)),
         );
       }
     } finally {

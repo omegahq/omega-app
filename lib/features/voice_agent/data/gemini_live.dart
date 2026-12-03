@@ -314,6 +314,21 @@ String omegaInstructionFor(String persona) =>
 /// fetch.
 final geminiLiveSessionProvider = Provider<GeminiLiveSession?>((ref) => null);
 
+/// How the screen opens a session. A seam, so a test can make the connection
+/// fail without a network.
+typedef GeminiConnector = Future<GeminiLiveSession> Function({
+  required String token,
+  required String systemInstruction,
+  String? voiceName,
+});
+
+final geminiConnectorProvider = Provider<GeminiConnector>((ref) =>
+    ({required String token, required String systemInstruction, String? voiceName}) =>
+        GeminiLiveSession.connect(
+            token: token,
+            systemInstruction: systemInstruction,
+            voiceName: voiceName));
+
 /// Token fetch reused from VoiceTokenService (Edge Function gemini-token).
 final liveTokenProvider = FutureProvider<String>((ref) async {
   return ref.read(voiceTokenServiceProvider).fetchEphemeralToken();

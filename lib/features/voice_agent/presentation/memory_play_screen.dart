@@ -132,7 +132,7 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
       return;
     }
     try {
-      final s = await GeminiLiveSession.connect(
+      final s = await ref.read(geminiConnectorProvider)(
           token: token,
           systemInstruction: omegaInstructionFor(_persona),
           voiceName: _persona == 'kid' ? omegaKidVoice : null);
@@ -148,10 +148,12 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
         return;
       }
     } catch (e) {
+      // The reason is for the console; the user gets a plain message.
+      debugPrint('Omega voice: connect failed: $e');
       setState(() {
         _phase = _Phase.idle;
         _error = true;
-        _statusOverride = '$e';
+        _statusOverride = l.genericError;
       });
       return;
     }
@@ -196,7 +198,9 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
           _statusOverride = AppLocalizations.of(context).mpConnectionClosed;
         });
       case GeminiError(:final message):
-        setState(() => _statusOverride = message);
+        debugPrint('Omega voice: session error: $message');
+        setState(() => _statusOverride =
+            AppLocalizations.of(context).genericError);
     }
   }
 

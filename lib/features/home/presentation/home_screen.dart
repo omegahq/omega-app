@@ -163,7 +163,6 @@ class HomeScreen extends ConsumerWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(22, 4, 22, 40),
               children: [
-                // "Good Evening, <name> 👋" (prototype .greet-row)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Text(

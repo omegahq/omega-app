@@ -2161,4 +2161,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get demoModeSub => 'المرافق يستخدم الذكريات والصور التجريبية';
+
+  @override
+  String get mpPickGame => 'اختار اللعبة اللي تعجبك';
+
+  @override
+  String get mpEndTitleKid => 'يا بطل يا شاطر!';
+
+  @override
+  String get mpEndDescKid => 'لعبت حلو أوي النهاردة. نتقابل قريب!';
+
+  @override
+  String mpEndDescStars(String stars) {
+    return 'ذاكرتك اشتغلت حلو النهاردة وجمعت $stars نجوم ⭐ فخور بيك، ونكمل المرة الجاية.';
+  }
+
+  @override
+  String get mpGames => 'ألعاب';
+
+  @override
+  String get mpCorrect => 'إجابات صح';
+
+  @override
+  String get mpStars => 'نجوم';
+
+  @override
+  String get mpLevel => 'المستوى';
+
+  @override
+  String get mpViewed => 'ذكريات اتشافت';
 }

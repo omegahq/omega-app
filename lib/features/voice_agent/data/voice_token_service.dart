@@ -16,12 +16,12 @@ class VoiceTokenService {
 
   bool get isAvailable => _ref.read(supabaseProvider) != null;
 
-  Future<String> fetchEphemeralToken() async {
+  Future<String> fetchEphemeralToken({String mode = 'adult'}) async {
     final c = _ref.read(supabaseProvider);
     if (c == null) {
       throw StateError('Supabase is not configured');
     }
-    final res = await c.functions.invoke(Env.geminiTokenFunction);
+    final res = await c.functions.invoke(Env.geminiTokenFunction, body: {'mode': mode});
     final data = res.data;
     if (data is Map && data['token'] is String) {
       return data['token'] as String;

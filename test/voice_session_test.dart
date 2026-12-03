@@ -16,8 +16,14 @@ void main() {
         'gemini-2.5-flash-native-audio-preview-12-2025');
   });
 
-  test('companion instruction keeps the one-question-at-a-time rule', () {
-    expect(omegaCompanionInstruction, contains('سؤالاً واحداً في كل مرة'));
-    expect(omegaCompanionInstruction, contains('إزيك؟ عامل إيه النهارده؟'));
+  test('adult and kid prompts are the updated prototype ones', () {
+    expect(omegaInstructionFor('adult'), omegaAdultInstruction);
+    expect(omegaInstructionFor('kid'), omegaKidInstruction);
+    expect(omegaAdultInstruction, contains('You are OMEGA'));
+    expect(omegaAdultInstruction, contains('Egyptian Arabic'));
+    expect(omegaKidInstruction, contains('[HAPPY]'));
+    expect(omegaKidInstruction, contains('[WRONG]'));
+    expect(omegaKidInstruction, contains('يلا اختار لعبة من تحت'));
+    expect(omegaKidVoice, 'Leda');
   });
 }

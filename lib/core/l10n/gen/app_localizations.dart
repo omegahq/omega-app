@@ -4261,6 +4261,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Companion uses the sample memories and photos'**
   String get demoModeSub;
+
+  /// No description provided for @mpPickGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a game you like'**
+  String get mpPickGame;
+
+  /// No description provided for @mpEndTitleKid.
+  ///
+  /// In en, this message translates to:
+  /// **'You are a hero!'**
+  String get mpEndTitleKid;
+
+  /// No description provided for @mpEndDescKid.
+  ///
+  /// In en, this message translates to:
+  /// **'You played so well today. See you soon!'**
+  String get mpEndDescKid;
+
+  /// No description provided for @mpEndDescStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Your memory worked nicely today and you earned {stars} stars. Proud of you. See you next time.'**
+  String mpEndDescStars(String stars);
+
+  /// No description provided for @mpGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Games'**
+  String get mpGames;
+
+  /// No description provided for @mpCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get mpCorrect;
+
+  /// No description provided for @mpStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars'**
+  String get mpStars;
+
+  /// No description provided for @mpLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get mpLevel;
+
+  /// No description provided for @mpViewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Memories seen'**
+  String get mpViewed;
 }
 
 class _AppLocalizationsDelegate

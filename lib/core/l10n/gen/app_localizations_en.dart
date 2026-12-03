@@ -2202,4 +2202,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoModeSub => 'Companion uses the sample memories and photos';
+
+  @override
+  String get mpPickGame => 'Pick a game you like';
+
+  @override
+  String get mpEndTitleKid => 'You are a hero!';
+
+  @override
+  String get mpEndDescKid => 'You played so well today. See you soon!';
+
+  @override
+  String mpEndDescStars(String stars) {
+    return 'Your memory worked nicely today and you earned $stars stars. Proud of you. See you next time.';
+  }
+
+  @override
+  String get mpGames => 'Games';
+
+  @override
+  String get mpCorrect => 'Correct';
+
+  @override
+  String get mpStars => 'Stars';
+
+  @override
+  String get mpLevel => 'Level';
+
+  @override
+  String get mpViewed => 'Memories seen';
 }

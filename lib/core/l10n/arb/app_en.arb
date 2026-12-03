@@ -841,5 +841,21 @@
   "amHintDescEvent": "What happened? Who was there?",
   "amHintDescThing": "Why is it special?",
   "demoModeTitle": "Demo mode",
-  "demoModeSub": "Companion uses the sample memories and photos"
+  "demoModeSub": "Companion uses the sample memories and photos",
+  "mpPickGame": "Pick a game you like",
+  "mpEndTitleKid": "You are a hero!",
+  "mpEndDescKid": "You played so well today. See you soon!",
+  "mpEndDescStars": "Your memory worked nicely today and you earned {stars} stars. Proud of you. See you next time.",
+  "@mpEndDescStars": {
+    "placeholders": {
+      "stars": {
+        "type": "String"
+      }
+    }
+  },
+  "mpGames": "Games",
+  "mpCorrect": "Correct",
+  "mpStars": "Stars",
+  "mpLevel": "Level",
+  "mpViewed": "Memories seen"
 }

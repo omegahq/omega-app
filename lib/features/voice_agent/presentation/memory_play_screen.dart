@@ -17,6 +17,10 @@ import '../../profile/data/profile_controller.dart';
 import '../data/gemini_live.dart';
 import '../data/voice_audio.dart';
 import '../data/voice_token_service.dart';
+import '../data/game_notes.dart';
+import '../domain/session_games.dart';
+import 'call_summary.dart';
+import 'game_card.dart';
 
 /// Port of personal-memory-play.html: the voice recall session. A Gemini Live
 /// session (native audio) talks with the user, shows one memory at a time and
@@ -32,7 +36,7 @@ class MemoryPlayScreen extends ConsumerStatefulWidget {
   ConsumerState<MemoryPlayScreen> createState() => _MemoryPlayScreenState();
 }
 
-enum _Phase { idle, connecting, greeting, asking, wrapup, freeChat, ended }
+enum _Phase { idle, connecting, greeting, asking, wrapup, freeChat, game, ended }
 
 class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
   final _mic = MicCapture();
@@ -53,8 +57,23 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
   List<MemoryItem> _memories = const [];
   int _memoryIndex = 0;
   int _questionIndex = 0;
-  int _recalled = 0;
+  int _viewed = 0;
+  Duration _callTime = Duration.zero;
   String _persona = 'adult';
+
+  // In-call games (prototype launchGame): engine, stars/level, the game on
+  // screen, and the avatar reaction.
+  final _engine = GameEngine();
+  final _progress = GameProgress();
+  Game? _game;
+  int _gameSeq = 0;
+  GameType? _selGame;
+  String _cat = 'memory';
+  String? _reaction; // 'happy' | 'sad'
+  Timer? _reactionTimer;
+  Timer? _gameEndTimer;
+
+  Persona get _p => _persona == 'kid' ? Persona.kid : Persona.adult;
 
   static const _silenceThreshold = Duration(seconds: 4);
   static const _defaultQuestion = 'إيه اللي فاكره عن الصورة دي؟';
@@ -74,6 +93,8 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
   @override
   void dispose() {
     _silence?.cancel();
+    _reactionTimer?.cancel();
+    _gameEndTimer?.cancel();
     _events?.cancel();
     _session?.close();
     _mic.dispose();
@@ -106,7 +127,7 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
     // 2. token + session
     final String token;
     try {
-      token = await ref.read(voiceTokenServiceProvider).fetchEphemeralToken();
+      token = await ref.read(voiceTokenServiceProvider).fetchEphemeralToken(mode: _persona == 'kid' ? 'kid' : 'adult');
     } catch (_) {
       setState(() {
         _phase = _Phase.idle;
@@ -117,7 +138,9 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
     }
     try {
       final s = await GeminiLiveSession.connect(
-          token: token, systemInstruction: omegaCompanionInstruction);
+          token: token,
+          systemInstruction: omegaInstructionFor(_persona),
+          voiceName: _persona == 'kid' ? omegaKidVoice : null);
       _session = s;
       _events = s.events.listen(_onEvent);
       final micOk = await _mic.start((chunk) => s.sendAudio(chunk));
@@ -139,8 +162,9 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
     }
 
     // 3. greeting turn (prototype startMemoryFlow)
-    _session!.sendTurn(
-        'ابدأ المحادثة باللهجة المصرية الدافئة وقله بالحرف الواحد: "إزيك؟ عامل إيه النهارده؟" ثم توقف وانتظر رد اليوزر.');
+    _session!.sendTurn(_persona == 'kid'
+        ? 'ابدأي بجملة ترحيب قصيرة جدًا وبصوت رقيق وحنين، وقولي بالظبط: "أهلاً يا بطل! أنا أوميجا. عامل إيه النهارده؟" وبعدها اسكتي واستني رده. متسأليش عن أي حاجة تانية ومتعرضيش اختيارات.'
+        : 'ابدأ المحادثة باللهجة المصرية الدافئة وقله بالحرف الواحد: "إزيك؟ عامل إيه النهارده؟" ثم توقف وانتظر رد اليوزر.');
     setState(() {
       _phase = _Phase.greeting;
       _statusOverride = '';
@@ -207,6 +231,7 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
     final s = _session;
     if (s == null) return;
     setState(() {
+      _viewed++;
       _memoryIndex = index;
       _questionIndex = 0;
       _phase = _Phase.asking;
@@ -234,7 +259,6 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
     if (s == null) return;
     final m = _memories[_memoryIndex];
     final questions = m.questions.isEmpty ? [_defaultQuestion] : m.questions;
-    _recalled++;
     if (_questionIndex + 1 >= questions.length || _questionIndex + 1 >= 2) {
       _finishMemory();
       return;
@@ -262,7 +286,7 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
 لا تسأل أي أسئلة جديدة. وبعد ما تخلص كلامك توقف تماماً.
 ''');
     Future.delayed(const Duration(milliseconds: 2600), () {
-      if (!mounted || _session == null) return;
+      if (!mounted || _session == null || _phase != _Phase.wrapup) return;
       if (_memoryIndex + 1 < _memories.length) {
         _askMemory(_memoryIndex + 1);
       } else {
@@ -280,6 +304,55 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
     });
   }
 
+  void _launchGame(GameType type) {
+    final s = _session;
+    if (s == null) return;
+    _gameEndTimer?.cancel();
+    _silence?.cancel();
+    _player.reset(); // cut the companion off, like the prototype's cutAI
+    ref.read(soundServiceProvider).muted = false;
+    final g = _engine.make(_p, _progress.level, force: type);
+    setState(() {
+      _game = g;
+      _gameSeq++;
+      _selGame = g.type;
+      _phase = _Phase.game;
+      _speaking = false;
+      _userText = '';
+      _memoryIndex = _memories.length; // hides the photo card
+    });
+  }
+
+  void _endGame() {
+    _gameEndTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _game = null;
+      _selGame = null;
+      if (_phase == _Phase.game) _phase = _Phase.freeChat;
+    });
+  }
+
+  void _onGameResult(bool ok, bool first) {
+    final g = _game;
+    if (g == null) return;
+    final up = _progress.record(ok, first, _p);
+    final notes = GameNotes(_p);
+    _session?.sendText(
+        ok ? notes.correct(first: first, levelUp: up) : notes.failed(g));
+    setState(() {});
+    _gameEndTimer?.cancel();
+    _gameEndTimer = Timer(const Duration(milliseconds: 2400), _endGame);
+  }
+
+  void _react(String kind) {
+    _reactionTimer?.cancel();
+    setState(() => _reaction = kind);
+    _reactionTimer = Timer(Duration(milliseconds: kind == 'sad' ? 2000 : 3000), () {
+      if (mounted) setState(() => _reaction = null);
+    });
+  }
+
   void _skipMemory() {
     if (_session == null) return;
     if (_memoryIndex + 1 < _memories.length) {
@@ -291,11 +364,16 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
 
   Future<void> _end() async {
     _silence?.cancel();
+    _gameEndTimer?.cancel();
+    _reactionTimer?.cancel();
     await _mic.stop();
     await _player.dispose();
     await _session?.close();
     _session = null;
-    setState(() => _phase = _Phase.ended);
+    setState(() {
+      _callTime = DateTime.now().difference(_started);
+      _phase = _Phase.ended;
+    });
   }
 
   void _sendTyped() {
@@ -310,8 +388,9 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
   String _status(AppLocalizations l) {
     if (_statusOverride.isNotEmpty) return _statusOverride;
     if (_phase == _Phase.connecting) return l.mpConnecting;
-    if (_phase == _Phase.freeChat) return l.mpFreeChat;
     if (_speaking) return l.mpSpeaking;
+    if (_phase == _Phase.game) return l.mpWaitMsg;
+    if (_phase == _Phase.freeChat) return l.mpFreeChat;
     return l.mpListening;
   }
 
@@ -356,6 +435,10 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
                       ),
                   ]),
                 const Spacer(),
+                if (connected) ...[
+                  StarBadge(stars: _progress.stars),
+                  const SizedBox(width: 8),
+                ],
                 InkWell(
                   onTap: _pickPersonaSheet,
                   borderRadius: BorderRadius.circular(999),
@@ -382,12 +465,19 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
                 ),
               ]),
             ),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, box) => SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: box.maxHeight),
+                    child: IntrinsicHeight(
+                      child: Column(children: [
             const Spacer(),
             // companion avatar
             AnimatedContainer(
               duration: const Duration(milliseconds: 250),
-              width: _speaking ? 150 : 190,
-              height: _speaking ? 150 : 190,
+              width: _game != null ? 84 : (_speaking ? 150 : 190),
+              height: _game != null ? 84 : (_speaking ? 150 : 190),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: t.brandGradient,
@@ -448,8 +538,18 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
               ),
             ],
             const Spacer(),
+            // game (replaces the photo card while one is running)
+            if (_game != null)
+              GameCard(
+                key: ValueKey('game-$_gameSeq'),
+                game: _game!,
+                persona: _p,
+                onTell: (n) => _session?.sendText(n),
+                onResult: _onGameResult,
+                onReaction: _react,
+              ),
             // memory card
-            if (_card != null)
+            if (_card != null && _game == null)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Container(
@@ -482,7 +582,16 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
                   ]),
                 ),
               ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
+            if (connected)
+              GamePanel(
+                persona: _p,
+                category: _cat,
+                selected: _selGame,
+                title: l.mpPickGame,
+                onCategory: (c) => setState(() => _cat = c),
+                onPick: _launchGame,
+              ),
             // mic + skip
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               if (_phase == _Phase.asking || _phase == _Phase.greeting)
@@ -548,49 +657,21 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
                 ]),
               ),
             if (_error) const SizedBox(height: 8),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ]),
           // end overlay
           if (_phase == _Phase.ended)
-            Container(
-              color: OmegaPalette.navy,
-              child: Center(
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  const Icon(Icons.emoji_events_rounded,
-                      color: OmegaPalette.warning, size: 64),
-                  const SizedBox(height: 16),
-                  Text(l.mpEndTitle,
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 24,
-                          fontWeight: FontWeight.w900)),
-                  const SizedBox(height: 8),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 40),
-                    child: Text(l.mpEndDesc,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.7))),
-                  ),
-                  const SizedBox(height: 20),
-                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    _stat(
-                        '${DateTime.now().difference(_started).inMinutes}'
-                        ':${(DateTime.now().difference(_started).inSeconds % 60).toString().padLeft(2, '0')}',
-                        l.mpTime),
-                    const SizedBox(width: 32),
-                    _stat('$_recalled', l.mpRec),
-                  ]),
-                  const SizedBox(height: 24),
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                        backgroundColor: OmegaPalette.primary,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 28, vertical: 14)),
-                    onPressed: () => context.go(Routes.home),
-                    child: Text(l.mpHome),
-                  ),
-                ]),
-              ),
+            CallSummary(
+              kid: _persona == 'kid',
+              time: _callTime,
+              viewed: _viewed,
+              progress: _progress,
+              onHome: () => context.go(Routes.home),
             ),
         ]),
       ),
@@ -599,6 +680,8 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
 
   String get _avatarAsset {
     final set = _persona == 'kid' ? 'kid' : 'adult';
+    if (_reaction == 'sad') return 'assets/avatars/${set}_sad.jpg';
+    if (_reaction == 'happy') return 'assets/avatars/${set}_clap_2.jpg';
     if (_speaking) return 'assets/avatars/${set}_clap_1.jpg';
     return 'assets/avatars/${set}_encourage.jpg';
   }
@@ -616,17 +699,6 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
           child: Icon(icon, size: 18, color: Colors.white),
         ),
       );
-
-  Widget _stat(String value, String label) => Column(children: [
-        Text(value,
-            style: const TextStyle(
-                color: Colors.white,
-                fontSize: 22,
-                fontWeight: FontWeight.w900)),
-        Text(label,
-            style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.6), fontSize: 12)),
-      ]);
 
   Widget _cardPhoto(MemoryItem m) {
     const size = 56.0;

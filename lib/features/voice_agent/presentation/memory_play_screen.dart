@@ -9,6 +9,8 @@ import '../../../core/audio/sound.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/omega_tokens.dart';
+import '../../demo/data/demo_mode.dart';
+import '../../demo/domain/demo_memories.dart';
 import '../../memory_bank/data/memory_bank_controller.dart';
 import '../../memory_bank/domain/memory_bank.dart';
 import '../../profile/data/profile_controller.dart';
@@ -90,8 +92,12 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
     });
 
     // 1. memories from the bank (remote first, local fallback)
+    // Demo mode (admin only): the prototype's fixed photos come first, then
+    // the user's own bank, like the prototype's loadAllAdultMemories.
     final items = ref.read(memoryItemsProvider).value ?? const <MemoryItem>[];
-    _memories = items;
+    _memories = ref.read(demoModeActiveProvider)
+        ? [...demoMemories, ...items]
+        : items;
     if (_memories.isEmpty) {
       setState(() => _statusOverride = l.mpEmpty);
       return;
@@ -636,6 +642,15 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
         );
     final path = m.photoPath;
     if (path == null) return fallback();
+    if (m.isAsset) {
+      return ClipRRect(
+          borderRadius: radius,
+          child: Image.asset(m.assetPath!,
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => fallback()));
+    }
     if (m.local) {
       return ClipRRect(
           borderRadius: radius,

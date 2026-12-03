@@ -701,5 +701,7 @@
   "amHintNameDate": "مثال: عيد الميلاد، يوم الزفاف",
   "amHintDescPlace": "وصف قصير لهذا المكان...",
   "amHintDescEvent": "ماذا حدث؟ من كان هناك؟",
-  "amHintDescThing": "لماذا هو مميز؟"
+  "amHintDescThing": "لماذا هو مميز؟",
+  "demoModeTitle": "وضع العرض التجريبي",
+  "demoModeSub": "المرافق يستخدم الذكريات والصور التجريبية"
 }

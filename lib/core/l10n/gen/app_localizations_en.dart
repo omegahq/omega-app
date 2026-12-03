@@ -2196,4 +2196,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get amHintDescThing => 'Why is it special?';
+
+  @override
+  String get demoModeTitle => 'Demo mode';
+
+  @override
+  String get demoModeSub => 'Companion uses the sample memories and photos';
 }

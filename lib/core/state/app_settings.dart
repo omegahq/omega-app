@@ -11,6 +11,7 @@ class AppSettings {
     this.fontSize = 'medium',
     this.notifDaily = true,
     this.soundEnabled = true,
+    this.demoMode = false,
   });
 
   final bool voiceMode;
@@ -21,6 +22,10 @@ class AppSettings {
 
   /// Sound effects for assessments and games (Settings > App Settings).
   final bool soundEnabled;
+
+  /// Admin only. The voice companion uses the prototype's static memories
+  /// (lib/features/demo) instead of the user's own memory bank.
+  final bool demoMode;
 
   /// Matches the prototype's --fs-base values 12.5 / 14 / 16 against a 14 base.
   double get textScale => switch (fontSize) {
@@ -33,12 +38,14 @@ class AppSettings {
           {bool? voiceMode,
           String? fontSize,
           bool? notifDaily,
-          bool? soundEnabled}) =>
+          bool? soundEnabled,
+          bool? demoMode}) =>
       AppSettings(
         voiceMode: voiceMode ?? this.voiceMode,
         fontSize: fontSize ?? this.fontSize,
         notifDaily: notifDaily ?? this.notifDaily,
         soundEnabled: soundEnabled ?? this.soundEnabled,
+        demoMode: demoMode ?? this.demoMode,
       );
 }
 
@@ -51,6 +58,7 @@ class AppSettingsController extends Notifier<AppSettings> {
       fontSize: p.getString('omega_font_size') ?? 'medium',
       notifDaily: p.getBool('omega_notif_daily') ?? true,
       soundEnabled: p.getBool('omega_sound_enabled') ?? true,
+      demoMode: p.getBool('omega_demo_mode') ?? false,
     );
   }
 
@@ -67,6 +75,11 @@ class AppSettingsController extends Notifier<AppSettings> {
   void setSoundEnabled(bool v) {
     ref.read(sharedPrefsProvider).setBool('omega_sound_enabled', v);
     state = state.copyWith(soundEnabled: v);
+  }
+
+  void setDemoMode(bool v) {
+    ref.read(sharedPrefsProvider).setBool('omega_demo_mode', v);
+    state = state.copyWith(demoMode: v);
   }
 
   void setNotifDaily(bool v) {

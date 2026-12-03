@@ -4249,6 +4249,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Why is it special?'**
   String get amHintDescThing;
+
+  /// No description provided for @demoModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode'**
+  String get demoModeTitle;
+
+  /// No description provided for @demoModeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion uses the sample memories and photos'**
+  String get demoModeSub;
 }
 
 class _AppLocalizationsDelegate

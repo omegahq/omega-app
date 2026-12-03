@@ -122,6 +122,10 @@ class MemoryItem {
   /// True while the item lives only in the on-device store (offline).
   final bool local;
 
+  /// Demo-mode items point at a bundled asset (`asset:assets/demo/1.jpg`).
+  bool get isAsset => photoPath?.startsWith('asset:') ?? false;
+  String? get assetPath => isAsset ? photoPath!.substring(6) : null;
+
   Map<String, dynamic> toLocalJson() => {
         'id': id,
         'person_id': personId,

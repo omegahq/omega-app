@@ -2155,4 +2155,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get amHintDescThing => 'لماذا هو مميز؟';
+
+  @override
+  String get demoModeTitle => 'وضع العرض التجريبي';
+
+  @override
+  String get demoModeSub => 'المرافق يستخدم الذكريات والصور التجريبية';
 }

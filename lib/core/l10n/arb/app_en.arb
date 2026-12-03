@@ -839,5 +839,7 @@
   "amHintNameDate": "e.g. Birthday, Wedding Day",
   "amHintDescPlace": "A short description of this place...",
   "amHintDescEvent": "What happened? Who was there?",
-  "amHintDescThing": "Why is it special?"
+  "amHintDescThing": "Why is it special?",
+  "demoModeTitle": "Demo mode",
+  "demoModeSub": "Companion uses the sample memories and photos"
 }

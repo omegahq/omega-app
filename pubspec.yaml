@@ -38,6 +38,7 @@ flutter:
   generate: true
   assets:
     - assets/avatars/
+    - assets/demo/
   fonts:
     - family: Poppins
       fonts:

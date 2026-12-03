@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
@@ -20,13 +21,19 @@ class GeminiLiveSession {
   final WebSocketChannel _channel;
   final _events = StreamController<GeminiLiveEvent>.broadcast();
   StreamSubscription? _sub;
+  bool _loggedAudio = false;
 
   Stream<GeminiLiveEvent> get events => _events.stream;
 
   static const model = 'gemini-2.5-flash-native-audio-preview-12-2025';
 
+  /// Ephemeral tokens (`auth_tokens/...`, from the gemini-token function)
+  /// only work on the Constrained method, passed as `access_token`. The plain
+  /// BidiGenerateContent method with `?key=` expects an API key and rejects
+  /// them. Source: ai.google.dev/gemini-api/docs/ephemeral-tokens and the
+  /// Live API reference (BidiGenerateContentConstrained, v1alpha).
   static Uri endpoint(String token) => Uri.parse(
-      'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContent?key=$token');
+      'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token=${Uri.encodeQueryComponent(token)}');
 
   /// [systemInstruction] is the companion persona prompt (Egyptian Arabic in
   /// the prototype).
@@ -34,13 +41,43 @@ class GeminiLiveSession {
     required String token,
     required String systemInstruction,
     String? voiceName,
+    Uri? endpointOverride,
+    Duration setupTimeout = const Duration(seconds: 12),
   }) async {
-    final channel = WebSocketChannel.connect(endpoint(token));
+    final channel = WebSocketChannel.connect(endpointOverride ?? endpoint(token));
     final s = GeminiLiveSession._(channel);
+    // Fail here, with the reason, instead of silently later: a refused
+    // handshake (bad token, wrong endpoint, no network) lands in this catch.
+    try {
+      await channel.ready;
+    } catch (e) {
+      throw StateError('Could not reach the voice service: $e');
+    }
+    final setupDone = Completer<void>();
     s._sub = channel.stream.listen(
-      s._onMessage,
-      onDone: () => s._events.add(const GeminiClosed()),
-      onError: (Object e) => s._events.add(GeminiError('$e')),
+      (raw) {
+        if (!setupDone.isCompleted && s._isSetupComplete(raw)) {
+          debugPrint('Omega voice: setupComplete');
+          setupDone.complete();
+          return;
+        }
+        s._onMessage(raw);
+      },
+      onDone: () {
+        debugPrint('Omega voice: closed, code ${channel.closeCode} '
+            '${channel.closeReason ?? ''}');
+        if (!setupDone.isCompleted) {
+          setupDone.completeError(StateError(
+              'The voice service closed the connection (code ${channel.closeCode}'
+              '${(channel.closeReason ?? '').isEmpty ? '' : ': ${channel.closeReason}'}).'));
+        }
+        s._events.add(const GeminiClosed());
+      },
+      onError: (Object e) {
+        debugPrint('Omega voice: socket error $e');
+        if (!setupDone.isCompleted) setupDone.completeError(StateError('$e'));
+        s._events.add(GeminiError('$e'));
+      },
     );
     channel.sink.add(jsonEncode({
       'setup': {
@@ -63,17 +100,41 @@ class GeminiLiveSession {
         'outputAudioTranscription': {},
       }
     }));
+    // Audio may only be sent after the server answers the setup message.
+    try {
+      await setupDone.future.timeout(setupTimeout);
+    } catch (e) {
+      await s.close();
+      if (e is TimeoutException) {
+        throw StateError('The voice service did not answer the setup message.');
+      }
+      rethrow;
+    }
     return s;
   }
 
-  void _onMessage(dynamic raw) {
-    if (raw is! String) return;
-    final Map<String, dynamic> msg;
+  /// The server sends its JSON as text or as binary frames (the Live API
+  /// does the latter); both carry the same JSON.
+  static Map<String, dynamic>? _decode(dynamic raw) {
     try {
-      msg = jsonDecode(raw) as Map<String, dynamic>;
+      final text = raw is String
+          ? raw
+          : raw is List<int>
+              ? utf8.decode(raw)
+              : null;
+      if (text == null) return null;
+      return jsonDecode(text) as Map<String, dynamic>;
     } catch (_) {
-      return;
+      return null;
     }
+  }
+
+  bool _isSetupComplete(dynamic raw) =>
+      _decode(raw)?.containsKey('setupComplete') ?? false;
+
+  void _onMessage(dynamic raw) {
+    final msg = _decode(raw);
+    if (msg == null) return;
     final sc = msg['serverContent'] as Map<String, dynamic>?;
     if (sc == null) return;
     final inT = (sc['inputTranscription'] as Map?)?['text'] as String?;
@@ -84,6 +145,10 @@ class GeminiLiveSession {
     for (final p in parts) {
       final data = (p as Map)['inlineData']?['data'] as String?;
       if (data != null && data.isNotEmpty) {
+        if (!_loggedAudio) {
+          _loggedAudio = true;
+          debugPrint('Omega voice: first audio chunk received');
+        }
         _events.add(GeminiAudio(base64Decode(data)));
       }
     }

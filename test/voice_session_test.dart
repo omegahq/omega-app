@@ -2,13 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omega_app/features/voice_agent/data/gemini_live.dart';
 
 void main() {
-  test('live endpoint targets the v1alpha bidi stream with the key', () {
+  test('live endpoint targets the v1alpha Constrained stream with the token', () {
     final uri = GeminiLiveSession.endpoint('tok-123');
     expect(uri.scheme, 'wss');
     expect(uri.host, 'generativelanguage.googleapis.com');
     expect(uri.path,
-        '/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContent');
-    expect(uri.queryParameters['key'], 'tok-123');
+        '/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained');
+    expect(uri.queryParameters['access_token'], 'tok-123');
   });
 
   test('the native-audio model is the one the prototype uses', () {

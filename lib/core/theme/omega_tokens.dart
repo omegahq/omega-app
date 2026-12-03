@@ -105,19 +105,21 @@ class OmegaTokens extends ThemeExtension<OmegaTokens> {
     OmegaPalette.purple,
   ], const [0, 0.55, 1]);
 
+  // Prototype update (home.html --g-child / --g-memory / --g-heart): the
+  // purple and pink stops became teal and blue.
   static final _child = _g(const [
-    OmegaPalette.purple,
     OmegaPalette.blue,
+    OmegaPalette.primaryLight,
     OmegaPalette.primary,
   ], const [0, 0.5, 1]);
 
   static final _memory = _g(const [
-    OmegaPalette.purple,
-    OmegaPalette.pink,
-    OmegaPalette.purple,
-  ], const [0, 0.6, 1]);
+    OmegaPalette.primaryLight,
+    OmegaPalette.primary,
+    OmegaPalette.blue,
+  ], const [0, 0.5, 1]);
 
-  static final _heart = _g(const [OmegaPalette.pink, OmegaPalette.purple]);
+  static final _heart = _g(const [OmegaPalette.primary, OmegaPalette.blue]);
 
   /// Token set for a [ViewMode].
   factory OmegaTokens.of(ViewMode mode) {
@@ -142,7 +144,7 @@ class OmegaTokens extends ThemeExtension<OmegaTokens> {
         return OmegaTokens(
           accentGradient: _child,
           heroGradient: _child,
-          heroShadow: OmegaPalette.purple.withValues(alpha: 0.35),
+          heroShadow: OmegaPalette.blue.withValues(alpha: 0.35),
           textGradient: _child,
           accent: OmegaPalette.purple,
           brandGradient: _brand,
@@ -158,7 +160,7 @@ class OmegaTokens extends ThemeExtension<OmegaTokens> {
         return OmegaTokens(
           accentGradient: _memory,
           heroGradient: _memory,
-          heroShadow: OmegaPalette.purple.withValues(alpha: 0.35),
+          heroShadow: OmegaPalette.primary.withValues(alpha: 0.35),
           textGradient: _memory,
           accent: OmegaPalette.purple,
           brandGradient: _brand,

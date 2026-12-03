@@ -9,9 +9,9 @@ import '../../../core/widgets/gradient_button.dart';
 import '../../../core/widgets/top_bar.dart';
 import '../../ai_analysis/domain/analysis.dart';
 import '../../ai_analysis/presentation/widgets/flow_bits.dart';
-import '../../home/presentation/widgets/home_cards.dart';
 import '../../profile/data/profile_controller.dart';
 import '../domain/exercise_models.dart';
+import 'widgets/exercise_illustration.dart';
 
 class _SkillContent {
   const _SkillContent({
@@ -135,6 +135,7 @@ class ExerciseInstructionsScreen extends ConsumerWidget {
     final current = queue[idx];
     queueStore.currentIndex = idx;
     final c = _content(l, current.key);
+    final ar = Localizations.localeOf(context).languageCode == 'ar';
 
     return Scaffold(
       backgroundColor: OmegaPalette.bg,
@@ -151,19 +152,7 @@ class ExerciseInstructionsScreen extends ConsumerWidget {
                   Row(
                     children: [
                       for (var i = 0; i < queue.length; i++)
-                        Container(
-                          width: 8,
-                          height: 8,
-                          margin: const EdgeInsetsDirectional.only(start: 6),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: queue[i].done
-                                ? OmegaPalette.success
-                                : i == idx
-                                    ? OmegaPalette.primary
-                                    : OmegaPalette.border,
-                          ),
-                        ),
+                        _QueueDot(done: queue[i].done, active: i == idx),
                     ],
                   ),
                 ],
@@ -179,56 +168,54 @@ class ExerciseInstructionsScreen extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 6),
                         decoration: BoxDecoration(
-                          gradient: t.brandGradient,
+                          gradient: LinearGradient(colors: [
+                            OmegaPalette.primary.withValues(alpha: 0.12),
+                            OmegaPalette.blue.withValues(alpha: 0.12),
+                          ]),
+                          border: Border.all(
+                              color: OmegaPalette.primary.withValues(alpha: 0.25)),
                           borderRadius: BorderRadius.circular(999),
                         ),
-                        child: Text(c.badge,
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelMedium
-                                ?.copyWith(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w700)),
+                        child: Text(ar ? c.badge : c.badge.toUpperCase(),
+                            style: TextStyle(
+                                color: OmegaPalette.primary,
+                                fontSize: ar ? 12 : 10.5,
+                                letterSpacing: ar ? 0 : 0.6,
+                                fontWeight: FontWeight.w700)),
                       ),
                     ),
                   ),
                   const SizedBox(height: 18),
                   FadeUp(
                     delayMs: 80,
-                    child: Center(
-                      child: Container(
-                        width: 150,
-                        height: 150,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: OmegaPalette.primary.withValues(alpha: 0.08),
-                          border: Border.all(
-                              color: OmegaPalette.primary.withValues(alpha: 0.25)),
-                        ),
-                        child: Icon(skillIcon(current.key),
-                            size: 64, color: OmegaPalette.primary),
-                      ),
-                    ),
+                    child: Center(child: ExerciseIllustration(current.key)),
                   ),
                   const SizedBox(height: 18),
                   FadeUp(
                     delayMs: 140,
                     child: Text(c.title,
                         textAlign: TextAlign.center,
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineSmall
-                            ?.copyWith(fontWeight: FontWeight.w800)),
+                        style: TextStyle(
+                            fontSize: ar ? 25 : 26,
+                            fontWeight: FontWeight.w800,
+                            color: OmegaPalette.navy,
+                            letterSpacing: ar ? 0 : -0.5,
+                            height: 1.2)),
                   ),
                   const SizedBox(height: 6),
                   FadeUp(
                     delayMs: 180,
-                    child: Text(c.sub,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodyMedium
-                            ?.copyWith(color: OmegaPalette.slate)),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 300),
+                        child: Text(c.sub,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: ar ? 14.5 : 13.5,
+                                color: OmegaPalette.slate,
+                                height: 1.55)),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 18),
                   FadeUp(
@@ -236,12 +223,19 @@ class ExerciseInstructionsScreen extends ConsumerWidget {
                     child: Row(
                       children: [
                         _MetaCard(
+                            icon: Icons.schedule,
                             value: '${current.minutes} ${l.ixMin}',
                             label: l.ixDuration),
-                        const SizedBox(width: 10),
-                        _MetaCard(value: c.rounds, label: l.ixRounds),
-                        const SizedBox(width: 10),
-                        _MetaCard(value: l.ixAdaptive, label: l.ixMode),
+                        const SizedBox(width: 8),
+                        _MetaCard(
+                            icon: Icons.grid_view_rounded,
+                            value: c.rounds,
+                            label: l.ixRounds),
+                        const SizedBox(width: 8),
+                        _MetaCard(
+                            icon: Icons.bolt_rounded,
+                            value: l.ixAdaptive,
+                            label: l.ixMode),
                       ],
                     ),
                   ),
@@ -249,150 +243,218 @@ class ExerciseInstructionsScreen extends ConsumerWidget {
                   FadeUp(
                     delayMs: 260,
                     child: Container(
-                      padding: const EdgeInsets.all(14),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 12),
                       decoration: BoxDecoration(
-                        color: OmegaPalette.card,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: OmegaPalette.border),
+                        color: Colors.white,
+                        borderRadius: t.rMd,
+                        border:
+                            Border.all(color: OmegaPalette.border, width: 1.5),
                       ),
                       child: Row(
                         children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(l.ixDifficulty,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelMedium
-                                        ?.copyWith(color: OmegaPalette.slate)),
-                                const SizedBox(height: 2),
-                                Text('${l.ixLevel} 3',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleSmall
-                                        ?.copyWith(
-                                            fontWeight: FontWeight.w700)),
+                          Container(
+                            width: 30,
+                            height: 30,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(9),
+                              gradient: const LinearGradient(colors: [
+                                OmegaPalette.warning,
+                                Color(0xFFF59E0B)
+                              ]),
+                              boxShadow: [
+                                BoxShadow(
+                                    color: OmegaPalette.warning
+                                        .withValues(alpha: 0.28),
+                                    blurRadius: 12,
+                                    offset: const Offset(0, 4)),
                               ],
                             ),
+                            child: const Icon(Icons.star_border_rounded,
+                                size: 16, color: Colors.white),
                           ),
-                          Row(
-                            children: [
-                              for (var i = 0; i < 5; i++)
-                                Container(
-                                  width: 8,
-                                  height: 8,
-                                  margin:
-                                      const EdgeInsetsDirectional.only(start: 4),
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: i < 3
-                                        ? OmegaPalette.warning
-                                        : OmegaPalette.border,
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 18),
-                  FlowSectionHead(l.ixSectionTitle, delayMs: 300),
-                  const SizedBox(height: 10),
-                  FadeUp(
-                    delayMs: 340,
-                    child: Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: OmegaPalette.card,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: OmegaPalette.border),
-                      ),
-                      child: Column(
-                        children: [
-                          for (var i = 0; i < c.steps.length; i++) ...[
-                            if (i > 0) const SizedBox(height: 12),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  width: 28,
-                                  height: 28,
-                                  decoration: BoxDecoration(
-                                    gradient: t.brandGradient,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: Text('${i + 1}',
-                                      style: const TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w800,
-                                          fontSize: 13)),
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(c.steps[i].title,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleSmall
-                                              ?.copyWith(
-                                                  fontWeight:
-                                                      FontWeight.w700)),
-                                      const SizedBox(height: 2),
-                                      Text(c.steps[i].hint,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall
-                                              ?.copyWith(
-                                                  color:
-                                                      OmegaPalette.slate)),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  FadeUp(
-                    delayMs: 380,
-                    child: Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: OmegaPalette.warning.withValues(alpha: 0.10),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                            color: OmegaPalette.warning.withValues(alpha: 0.35)),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(Icons.lightbulb_outline_rounded,
-                              color: OmegaPalette.warning, size: 20),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(l.ixTipLabel,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelLarge
-                                        ?.copyWith(
-                                            fontWeight: FontWeight.w700)),
+                                Text(ar ? l.ixDifficulty : l.ixDifficulty.toUpperCase(),
+                                    style: TextStyle(
+                                        fontSize: ar ? 11.5 : 10.5,
+                                        fontWeight: FontWeight.w600,
+                                        letterSpacing: ar ? 0 : 0.3,
+                                        color: OmegaPalette.slate)),
+                                const SizedBox(height: 1),
+                                Text('${l.ixLevel} 3',
+                                    style: TextStyle(
+                                        fontSize: ar ? 15 : 14,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: ar ? 0 : -0.2,
+                                        color: OmegaPalette.navy)),
+                              ],
+                            ),
+                          ),
+                          for (var i = 0; i < 5; i++)
+                            Container(
+                              width: 10,
+                              height: 10,
+                              margin: const EdgeInsetsDirectional.only(start: 5),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                gradient: i < 3
+                                    ? const LinearGradient(colors: [
+                                        OmegaPalette.warning,
+                                        Color(0xFFF59E0B)
+                                      ])
+                                    : null,
+                                color: i < 3
+                                    ? null
+                                    : OmegaPalette.warning
+                                        .withValues(alpha: 0.15),
+                                boxShadow: i < 3
+                                    ? [
+                                        BoxShadow(
+                                            color: OmegaPalette.warning
+                                                .withValues(alpha: 0.5),
+                                            blurRadius: 8)
+                                      ]
+                                    : null,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  FlowSectionHead(l.ixSectionTitle, delayMs: 500),
+                  const SizedBox(height: 10),
+                  for (var i = 0; i < c.steps.length; i++) ...[
+                    if (i > 0) const SizedBox(height: 10),
+                    FadeUp(
+                      delayMs: 550 + i * 80,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 14),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: t.rLg,
+                          border: Border.all(
+                              color: OmegaPalette.border, width: 1.5),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 32,
+                              height: 32,
+                              decoration: BoxDecoration(
+                                gradient: t.brandGradient,
+                                borderRadius: BorderRadius.circular(10),
+                                boxShadow: [
+                                  BoxShadow(
+                                      color: OmegaPalette.primary
+                                          .withValues(alpha: 0.28),
+                                      blurRadius: 14,
+                                      offset: const Offset(0, 6)),
+                                ],
+                              ),
+                              alignment: Alignment.center,
+                              child: Text('${i + 1}',
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 14)),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 2),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(c.steps[i].title,
+                                        style: TextStyle(
+                                            fontSize: ar ? 14 : 13,
+                                            fontWeight: FontWeight.w700,
+                                            color: OmegaPalette.navy,
+                                            height: 1.4)),
+                                    const SizedBox(height: 3),
+                                    Text(c.steps[i].hint,
+                                        style: TextStyle(
+                                            fontSize: ar ? 12.5 : 11.5,
+                                            fontWeight: FontWeight.w500,
+                                            color: OmegaPalette.slate,
+                                            height: 1.5)),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 16),
+                  FadeUp(
+                    delayMs: 800,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 14),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            OmegaPalette.purple.withValues(alpha: 0.08),
+                            OmegaPalette.blue.withValues(alpha: 0.06),
+                          ],
+                        ),
+                        borderRadius: t.rLg,
+                        border: Border.all(
+                            color: OmegaPalette.purple.withValues(alpha: 0.22),
+                            width: 1.5),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            width: 30,
+                            height: 30,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(9),
+                              gradient: const LinearGradient(colors: [
+                                OmegaPalette.purple,
+                                OmegaPalette.blue
+                              ]),
+                              boxShadow: [
+                                BoxShadow(
+                                    color: OmegaPalette.purple
+                                        .withValues(alpha: 0.3),
+                                    blurRadius: 12,
+                                    offset: const Offset(0, 4)),
+                              ],
+                            ),
+                            child: const Icon(Icons.lightbulb_outline_rounded,
+                                size: 15, color: Colors.white),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(ar ? l.ixTipLabel : l.ixTipLabel.toUpperCase(),
+                                    style: TextStyle(
+                                        fontSize: ar ? 11.5 : 10.5,
+                                        fontWeight: FontWeight.w700,
+                                        letterSpacing: ar ? 0 : 0.5,
+                                        color: OmegaPalette.purple)),
                                 const SizedBox(height: 2),
                                 Text(c.tip,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodySmall),
+                                    style: TextStyle(
+                                        fontSize: ar ? 13 : 12,
+                                        fontWeight: FontWeight.w500,
+                                        color: OmegaPalette.navy,
+                                        height: 1.55)),
                               ],
                             ),
                           ),
@@ -418,34 +480,79 @@ class ExerciseInstructionsScreen extends ConsumerWidget {
 }
 
 class _MetaCard extends StatelessWidget {
-  const _MetaCard({required this.value, required this.label});
+  const _MetaCard(
+      {required this.icon, required this.value, required this.label});
+  final IconData icon;
   final String value, label;
   @override
   Widget build(BuildContext context) {
+    final ar = Localizations.localeOf(context).languageCode == 'ar';
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
         decoration: BoxDecoration(
-          color: OmegaPalette.card,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: OmegaPalette.border),
+          color: Colors.white,
+          borderRadius: context.tokens.rMd,
+          border: Border.all(color: OmegaPalette.border, width: 1.5),
         ),
         child: Column(
           children: [
+            Container(
+              width: 26,
+              height: 26,
+              decoration: BoxDecoration(
+                  color: OmegaPalette.primary.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(8)),
+              child: Icon(icon, size: 14, color: OmegaPalette.primary),
+            ),
+            const SizedBox(height: 6),
             Text(value,
                 textAlign: TextAlign.center,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleSmall
-                    ?.copyWith(fontWeight: FontWeight.w800)),
-            const SizedBox(height: 2),
-            Text(label,
-                style: Theme.of(context)
-                    .textTheme
-                    .labelSmall
-                    ?.copyWith(color: OmegaPalette.slate)),
+                style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.3,
+                    color: OmegaPalette.navy)),
+            const SizedBox(height: 6),
+            Text(ar ? label : label.toUpperCase(),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontSize: ar ? 10.5 : 9.5,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: ar ? 0 : 0.3,
+                    color: OmegaPalette.slate)),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Queue dot of renderQueueDots: done is green with a glow, the active one is
+/// a 22px gradient pill, the rest are faint teal.
+class _QueueDot extends StatelessWidget {
+  const _QueueDot({required this.done, required this.active});
+  final bool done, active;
+  @override
+  Widget build(BuildContext context) {
+    final glow = done
+        ? OmegaPalette.success.withValues(alpha: 0.4)
+        : OmegaPalette.primary.withValues(alpha: 0.4);
+    return Container(
+      width: active ? 22 : 8,
+      height: 8,
+      margin: const EdgeInsetsDirectional.only(start: 6),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(99),
+        gradient: active ? context.tokens.brandGradient : null,
+        color: active
+            ? null
+            : done
+                ? OmegaPalette.success
+                : OmegaPalette.primary.withValues(alpha: 0.15),
+        boxShadow: active || done
+            ? [BoxShadow(color: glow, blurRadius: active ? 10 : 8)]
+            : null,
       ),
     );
   }

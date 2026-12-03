@@ -26,7 +26,7 @@ Future<void> boot(WidgetTester tester, Map<String, Object> prefsInit) async {
 void main() {
   testWidgets('going back from profile setup and picking a type again works', (tester) async {
     await boot(tester, {});
-    await tester.enterText(find.byType(TextField).at(0), 'Lamiaa');
+    await tester.enterText(find.byType(TextField).at(0), 'Mohamed');
     await tester.enterText(find.byType(TextField).at(1), 'a@b.co');
     await tester.enterText(find.byType(TextField).at(2), 'secret1');
     await tester.tap(find.text('إنشاء الحساب'));

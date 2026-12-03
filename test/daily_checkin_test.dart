@@ -9,6 +9,7 @@ import 'package:omega_app/features/ai_analysis/data/ai_analysis_repository.dart'
 import 'package:omega_app/features/ai_analysis/data/sleep_stress_controller.dart';
 import 'package:omega_app/features/ai_analysis/domain/sleep_stress.dart';
 import 'package:omega_app/features/home/data/daily_checkin.dart';
+import 'package:omega_app/features/home/presentation/widgets/daily_checkin_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Stands in for the AI service so the sheet can show a report offline.
@@ -60,12 +61,22 @@ Future<SharedPreferences> _boot(WidgetTester tester,
   return prefs;
 }
 
+/// Drags the sheet up to its full height, the way a user would, so every
+/// question is on screen. It opens at half height, like the games hub.
+Future<void> _expandSheet(WidgetTester tester) async {
+  await tester.drag(find.byType(ListView).last, const Offset(0, -400));
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
 void main() {
   testWidgets('the check-in sheet asks sleep, stress and energy and saves',
       (tester) async {
     final prefs = await _boot(tester);
     expect(find.byKey(const Key('ciTitle')), findsOneWidget);
     expect(find.text('How are you doing today?'), findsOneWidget);
+    await _expandSheet(tester);
     expect(find.text('Energy Level'), findsOneWidget);
     await tester.tap(find.byKey(const Key('ci_energy_high')));
     await tester.tap(find.byKey(const Key('ci_sleep_low')));
@@ -90,6 +101,22 @@ void main() {
     }
     expect(find.byKey(const Key('ciTitle')), findsNothing);
     expect(prefs.getString(DailyCheckin.contextKey('me')), isNull);
+  });
+
+  testWidgets('the sheet opens at the games hub height, half the screen',
+      (tester) async {
+    await _boot(tester, sleepDate: '');
+    final screen = tester.getSize(find.byType(MaterialApp)).height;
+    final first = tester.getRect(find.byType(DailyCheckinSheet));
+    // The games hub uses initialChildSize 0.5, so this matches it.
+    expect(first.height, closeTo(screen * 0.5, 60));
+    await tester.tap(find.byKey(const Key('ciContinue')));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final second = tester.getRect(find.byType(DailyCheckinSheet));
+    expect(second.height, closeTo(first.height, 2));
+    expect(second.top, closeTo(first.top, 2));
   });
 
   testWidgets('continue swaps the same sheet to the sleep check',
@@ -125,8 +152,6 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    await tester.scrollUntilVisible(find.text('Get my report'), 200,
-        scrollable: find.byType(Scrollable).last);
     await tester.tap(find.text('Get my report'));
     for (var i = 0; i < 12; i++) {
       await tester.pump(const Duration(milliseconds: 100));

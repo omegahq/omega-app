@@ -215,7 +215,7 @@ abstract class AppLocalizations {
   /// No description provided for @phName.
   ///
   /// In en, this message translates to:
-  /// **'lamiaa elsheikh'**
+  /// **'Mohamed Mounir'**
   String get phName;
 
   /// No description provided for @phEmail.

@@ -170,7 +170,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                               onChanged: _formatCardNumber),
                           const SizedBox(height: 12),
                           _input(l.payLabelCardName, _cardName,
-                              hint: 'Lamiaa Elsheikh'),
+                              hint: 'Mohamed Mounir'),
                           const SizedBox(height: 12),
                           Row(children: [
                             Expanded(

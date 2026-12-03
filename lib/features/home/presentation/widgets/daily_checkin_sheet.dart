@@ -56,12 +56,22 @@ class _PromptState extends ConsumerState<DailyCheckinPrompt> {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      showDragHandle: true,
       backgroundColor: OmegaPalette.bg,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-      builder: (_) => DailyCheckinSheet(
-        name: child ? name : null,
-        onSave: (c) => svc.save(person, c),
+      // Same geometry as the games hub sheet: opens at half the screen and
+      // drags up to 92% before the list itself scrolls.
+      builder: (_) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.5,
+        minChildSize: 0.35,
+        maxChildSize: 0.92,
+        builder: (_, controller) => DailyCheckinSheet(
+          name: child ? name : null,
+          onSave: (c) => svc.save(person, c),
+          scrollController: controller,
+        ),
       ),
     );
   }
@@ -75,11 +85,16 @@ class _PromptState extends ConsumerState<DailyCheckinPrompt> {
 /// sleep & stress check. Skip or the close button closes everything and
 /// saves nothing.
 class DailyCheckinSheet extends ConsumerStatefulWidget {
-  const DailyCheckinSheet({super.key, this.name, required this.onSave});
+  const DailyCheckinSheet(
+      {super.key, this.name, required this.onSave, this.scrollController});
 
   /// Set when a care person is selected: the wording becomes "{name}'s ...".
   final String? name;
   final void Function(DailyContext) onSave;
+
+  /// The sheet's own scroll controller, so dragging the list resizes the
+  /// sheet instead of only scrolling it.
+  final ScrollController? scrollController;
 
   @override
   ConsumerState<DailyCheckinSheet> createState() => _SheetState();
@@ -113,6 +128,7 @@ class _SheetState extends ConsumerState<DailyCheckinSheet> {
       return _SleepStep(
         answers: _sleepAnswers,
         onClose: () => Navigator.of(context).pop(),
+        scrollController: widget.scrollController,
       );
     }
     final n = widget.name;
@@ -144,20 +160,8 @@ class _SheetState extends ConsumerState<DailyCheckinSheet> {
       ),
     ];
     return SafeArea(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-            maxHeight: MediaQuery.of(context).size.height * 0.92),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+      child: Column(
           children: [
-            Container(
-              width: 44,
-              height: 5,
-              margin: const EdgeInsets.only(top: 12, bottom: 8),
-              decoration: BoxDecoration(
-                  color: OmegaPalette.border,
-                  borderRadius: BorderRadius.circular(99)),
-            ),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(22, 6, 22, 12),
               child: Row(
@@ -213,9 +217,9 @@ class _SheetState extends ConsumerState<DailyCheckinSheet> {
                 ],
               ),
             ),
-            Flexible(
+            Expanded(
               child: ListView(
-                shrinkWrap: true,
+                controller: widget.scrollController,
                 padding: const EdgeInsets.fromLTRB(22, 4, 22, 12),
                 children: [
                   for (final q in qs) ...[
@@ -274,7 +278,6 @@ class _SheetState extends ConsumerState<DailyCheckinSheet> {
             ),
           ],
         ),
-      ),
     );
   }
 }
@@ -397,9 +400,13 @@ class _Question extends StatelessWidget {
 /// Step two of the same sheet: the sleep & stress check, the same questions
 /// and report as the standalone screen (sleep_stress_parts.dart).
 class _SleepStep extends ConsumerStatefulWidget {
-  const _SleepStep({required this.answers, required this.onClose});
+  const _SleepStep(
+      {required this.answers,
+      required this.onClose,
+      this.scrollController});
   final SleepStressAnswers answers;
   final VoidCallback onClose;
+  final ScrollController? scrollController;
 
   @override
   ConsumerState<_SleepStep> createState() => _SleepStepState();
@@ -427,20 +434,8 @@ class _SleepStepState extends ConsumerState<_SleepStep> {
     final showResult = _showResult && st.report != null;
 
     return SafeArea(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-            maxHeight: MediaQuery.of(context).size.height * 0.92),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+      child: Column(
           children: [
-            Container(
-              width: 44,
-              height: 5,
-              margin: const EdgeInsets.only(top: 12, bottom: 8),
-              decoration: BoxDecoration(
-                  color: OmegaPalette.border,
-                  borderRadius: BorderRadius.circular(99)),
-            ),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(22, 6, 22, 8),
               child: Row(
@@ -472,11 +467,11 @@ class _SleepStepState extends ConsumerState<_SleepStep> {
                 ],
               ),
             ),
-            Flexible(
+            Expanded(
               child: showResult
                   ? SleepStressResultView(report: st.report!)
                   : ListView(
-                      shrinkWrap: true,
+                      controller: widget.scrollController,
                       padding: const EdgeInsets.fromLTRB(22, 4, 22, 12),
                       children: [
                         Text(l.ssIntro,
@@ -526,7 +521,6 @@ class _SleepStepState extends ConsumerState<_SleepStep> {
             ),
           ],
         ),
-      ),
     );
   }
 }

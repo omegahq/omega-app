@@ -66,7 +66,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get labelPassword => 'كلمة المرور';
 
   @override
-  String get phName => 'لمياء الشيخ';
+  String get phName => 'محمد منير';
 
   @override
   String get phEmail => 'you@example.com';

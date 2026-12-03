@@ -28,7 +28,7 @@ void main() {
   testWidgets('local-mode signup -> account type -> self profile -> home',
       (tester) async {
     await boot(tester, {});
-    await tester.enterText(find.byType(TextField).at(0), 'Lamiaa Elsheikh');
+    await tester.enterText(find.byType(TextField).at(0), 'Mohamed Mounir');
     await tester.enterText(find.byType(TextField).at(1), 'a@b.co');
     await tester.enterText(find.byType(TextField).at(2), 'secret1');
     await tester.tap(find.text('إنشاء الحساب'));

@@ -2471,4 +2471,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get levelUpToast => 'ترقية مستوى!';
+
+  @override
+  String get wpSettingsLabel => 'الخطة الأسبوعية';
+
+  @override
+  String get wpSettingsValue => 'أيام التدريب والوقت اليومي';
+
+  @override
+  String wpFor(String name) {
+    return 'لـ $name';
+  }
 }

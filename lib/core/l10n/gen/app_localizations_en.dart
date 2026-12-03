@@ -2513,4 +2513,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get levelUpToast => 'Level Up!';
+
+  @override
+  String get wpSettingsLabel => 'Weekly plan';
+
+  @override
+  String get wpSettingsValue => 'Training days and time per day';
+
+  @override
+  String wpFor(String name) {
+    return 'For $name';
+  }
 }

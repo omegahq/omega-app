@@ -1022,5 +1022,15 @@
   "ciHigh": "High",
   "ciContinue": "Continue",
   "ciSkip": "Skip for now",
-  "levelUpToast": "Level Up!"
+  "levelUpToast": "Level Up!",
+  "wpSettingsLabel": "Weekly plan",
+  "wpSettingsValue": "Training days and time per day",
+  "wpFor": "For {name}",
+  "@wpFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

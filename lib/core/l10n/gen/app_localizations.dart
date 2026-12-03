@@ -4825,6 +4825,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Level Up!'**
   String get levelUpToast;
+
+  /// No description provided for @wpSettingsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly plan'**
+  String get wpSettingsLabel;
+
+  /// No description provided for @wpSettingsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Training days and time per day'**
+  String get wpSettingsValue;
+
+  /// No description provided for @wpFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For {name}'**
+  String wpFor(String name);
 }
 
 class _AppLocalizationsDelegate

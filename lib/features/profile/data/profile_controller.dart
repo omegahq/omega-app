@@ -147,6 +147,29 @@ class ProfileController extends Notifier<ProfileState> {
     ));
   }
 
+  /// Settings > Weekly plan: changes the training days and minutes per day
+  /// of whoever is active (the selected care person, or the owner).
+  Future<void> updatePlan(
+      {required List<String> days, required int minutes}) async {
+    final p = state.currentPerson;
+    if (p != null) {
+      await updateCarePerson(CarePerson(
+        id: p.id,
+        name: p.name,
+        relation: p.relation,
+        age: p.age,
+        gender: p.gender,
+        careMode: p.careMode,
+        photoPath: p.photoPath,
+        days: days,
+        dailyMinutes: minutes,
+      ));
+      return;
+    }
+    _commit(state.copyWith(days: days, dailyMinutes: minutes));
+    await _repo.saveProfile(state);
+  }
+
   /// Removes a care person; switches the current person like the prototype.
   Future<void> removeCarePerson(String id) async {
     final persons = state.persons.where((p) => p.id != id).toList();

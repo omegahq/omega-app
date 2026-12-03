@@ -797,5 +797,8 @@
   "ciHigh": "مرتفع",
   "ciContinue": "متابعة",
   "ciSkip": "تخطي الآن",
-  "levelUpToast": "ترقية مستوى!"
+  "levelUpToast": "ترقية مستوى!",
+  "wpSettingsLabel": "الخطة الأسبوعية",
+  "wpSettingsValue": "أيام التدريب والوقت اليومي",
+  "wpFor": "لـ {name}"
 }

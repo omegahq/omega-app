@@ -1,4 +1,5 @@
 
+import 'widgets/weekly_plan_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -131,6 +132,15 @@ class SettingsScreen extends ConsumerWidget {
                         },
                       ),
                     ),
+                    if (_hasPlan(profile))
+                      SettingRow(
+                        key: const ValueKey('weekly-plan'),
+                        icon: Icons.calendar_month_outlined,
+                        iconColors: const [Color(0xFF0E9487), Color(0xFF3B82F6)],
+                        label: l.wpSettingsLabel,
+                        value: l.wpSettingsValue,
+                        onTap: () => showWeeklyPlanSheet(context),
+                      ),
                     SettingRow(
                       icon: Icons.bedtime_outlined,
                       iconColors: const [Color(0xFF8B5CF6), Color(0xFF3B82F6)],
@@ -281,3 +291,6 @@ class _ProfileCard extends StatelessWidget {
     );
   }
 }
+
+/// Memory-mode care people have no training plan, so there is nothing to edit.
+bool _hasPlan(ProfileState p) => p.currentPerson?.careMode != CareMode.memory;

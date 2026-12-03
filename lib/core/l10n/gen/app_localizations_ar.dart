@@ -2290,4 +2290,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ssEnglishNote =>
       'نص التقرير يأتي من خدمة الذكاء الاصطناعي بالإنجليزية.';
+
+  @override
+  String get aqStudyText => 'نص الحفظ (يظهر أثناء الحفظ)';
+
+  @override
+  String get aqStudyTextAr => 'نص الحفظ (عربي)';
 }

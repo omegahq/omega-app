@@ -37,6 +37,8 @@ class BankQuestion {
     this.explanationAr = '',
     this.story = '',
     this.storyAr = '',
+    this.studyText = '',
+    this.studyTextAr = '',
     this.ageGroup = '',
     this.difficulty = '',
     this.points,
@@ -60,6 +62,10 @@ class BankQuestion {
   /// Index into options (0-based), as the game expects.
   final int answer;
   final String hint, hintAr, explanation, explanationAr, story, storyAr;
+
+  /// Text shown only while the study content is up (instead of the question
+  /// text, which is shown after it hides). Optional.
+  final String studyText, studyTextAr;
   final String ageGroup, difficulty;
   final int? points, exposureSeconds, timeLimitSeconds;
   /// imageId is the sheet's key for the picture, imageUrl the original share
@@ -79,7 +85,8 @@ class BankQuestion {
 
   static const _owned = {
     'text', 'textAR', 'options', 'optionsAR', 'answer', 'hint', 'hintAR',
-    'explanation', 'explanationAR', 'story', 'storyAR', 'ageGroup',
+    'explanation', 'explanationAR', 'story', 'storyAR', 'studyText',
+    'studyTextAR', 'ageGroup',
     'difficulty', 'points', 'exposureSeconds', 'timeLimitSeconds', 'imageId',
     'imageUrl', 'imagePath', 'bankId', 'repaired', 'needsReview',
   };
@@ -102,6 +109,8 @@ class BankQuestion {
         explanationAr: explanationAr,
         story: story,
         storyAr: storyAr,
+        studyText: studyText,
+        studyTextAr: studyTextAr,
         ageGroup: ageGroup,
         difficulty: difficulty,
         points: points,
@@ -129,6 +138,8 @@ class BankQuestion {
         'explanationAR': explanationAr,
         'story': story,
         'storyAR': storyAr,
+        if (studyText.isNotEmpty) 'studyText': studyText,
+        if (studyTextAr.isNotEmpty) 'studyTextAR': studyTextAr,
         'ageGroup': ageGroup,
         'difficulty': difficulty,
         'points': points,
@@ -166,6 +177,8 @@ class BankQuestion {
       explanationAr: s('explanationAR'),
       story: s('story'),
       storyAr: s('storyAR'),
+      studyText: s('studyText'),
+      studyTextAr: s('studyTextAR'),
       ageGroup: s('ageGroup'),
       difficulty: s('difficulty'),
       points: n('points'),

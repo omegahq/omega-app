@@ -202,6 +202,9 @@ class _BankState extends ConsumerState<BankAssessmentScreen> with AsmTimers {
     final useAr = ar && q.optionsAr.every((o) => o.trim().isNotEmpty);
     final opts = useAr ? q.optionsAr : q.options;
     final story = ar && q.storyAr.trim().length > 1 ? q.storyAr : q.story;
+    final studyText = ar && q.studyTextAr.trim().isNotEmpty
+        ? q.studyTextAr
+        : q.studyText;
     final studying = _phase == _Phase.study;
     final reveal = _phase == _Phase.reveal;
     final hasTimer = studying || (_phase == _Phase.ask && (q.timeLimitSeconds ?? 0) > 0);
@@ -241,10 +244,13 @@ class _BankState extends ConsumerState<BankAssessmentScreen> with AsmTimers {
                   style: const TextStyle(
                       fontSize: 15, color: OmegaPalette.slate, height: 1.5)),
             ),
-          if (studying)
+          // While studying, the question text is hidden: it often describes
+          // the items and would give the answer away. Only the optional
+          // study text is shown; the question appears when the study hides.
+          if (studying && studyText.trim().isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text(text,
+              child: Text(studyText,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                       fontSize: 13, color: OmegaPalette.slate, height: 1.4)),

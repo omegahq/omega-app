@@ -81,6 +81,22 @@ void main() {
       expect(r.length, 2);
     });
 
+    test('study text is a payload key and counts as study content', () {
+      const b = BankQuestion(
+          text: 't', studyText: 'abc', studyTextAr: 'ابج', exposureSeconds: 5);
+      final p = b.toPayload();
+      expect(p['studyText'], 'abc');
+      expect(p['studyTextAR'], 'ابج');
+      final back =
+          BankQuestion.fromRow({'kind': 'assessment-memory', 'payload': p});
+      expect(back.studyText, 'abc');
+      expect(back.studyTextAr, 'ابج');
+      expect(back.extra.containsKey('studyText'), isFalse);
+      expect(studySeconds(b), 5);
+      expect(const BankQuestion(text: 't').toPayload().containsKey('studyText'),
+          isFalse);
+    });
+
     test('study seconds only when there is something to hide', () {
       expect(studySeconds(q('t', exposure: 8)), 0);
       expect(
@@ -183,6 +199,31 @@ void main() {
       await tester.pump(const Duration(milliseconds: 2300));
       expect(find.text('Remember: red key'), findsNothing);
       expect(find.byKey(const ValueKey('bank-opt-0')), findsOneWidget);
+    });
+
+    testWidgets('the question text stays hidden while studying', (tester) async {
+      final rows = [
+        for (var i = 0; i < 4; i++)
+          const BankQuestion(
+            kind: 'assessment-memory',
+            text: 'What colour was the key?',
+            options: ['a', 'b', 'c', 'd'],
+            answer: 0,
+            story: 'A red key lay on the table.',
+            studyText: 'Look closely',
+            exposureSeconds: 2,
+            ageGroup: 'adult',
+          ),
+      ];
+      await boot(tester, rows: rows);
+      await tester.tap(find.text('ابدأ التحدي'));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.text('A red key lay on the table.'), findsOneWidget);
+      expect(find.text('Look closely'), findsOneWidget);
+      expect(find.text('What colour was the key?'), findsNothing);
+      await tester.pump(const Duration(milliseconds: 2300));
+      expect(find.text('Look closely'), findsNothing);
+      expect(find.text('What colour was the key?'), findsOneWidget);
     });
   });
 }

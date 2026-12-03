@@ -2330,4 +2330,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ssEnglishNote => 'The AI report text is in English.';
+
+  @override
+  String get aqStudyText => 'Study text (shown while memorising)';
+
+  @override
+  String get aqStudyTextAr => 'Study text (AR)';
 }

@@ -4501,6 +4501,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The AI report text is in English.'**
   String get ssEnglishNote;
+
+  /// No description provided for @aqStudyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Study text (shown while memorising)'**
+  String get aqStudyText;
+
+  /// No description provided for @aqStudyTextAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Study text (AR)'**
+  String get aqStudyTextAr;
 }
 
 class _AppLocalizationsDelegate

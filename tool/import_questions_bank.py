@@ -15,6 +15,11 @@ One row of the sheet becomes one row of public.questions:
              is not hosted yet, or when the sheet is inconsistent
     bank_id  omega-bank-NNN, stable and used for idempotent seeding
 
+Optional sheet columns study_text_en and study_text_ar become payload keys
+studyText and studyTextAR: text shown only while the picture or story is up
+(the question text is shown after it hides). Without them nothing extra is
+shown while studying.
+
 The payload keeps the keys the reasoning game already reads
 (text, textAR, options, optionsAR, answer) so one shape serves every kind.
 """
@@ -154,6 +159,11 @@ def convert(record, index, assets, notes):
         'imageUrl': image_url,
         'bankId': f'omega-bank-{index:03d}',
     }
+    # Optional sheet columns: text shown only while the picture or story is up.
+    for col, key in (('study_text_en', 'studyText'), ('study_text_ar', 'studyTextAR')):
+        value = text(record.get(col))
+        if value:
+            payload[key] = value
     if repaired:
         payload['repaired'] = True
     if unresolved:

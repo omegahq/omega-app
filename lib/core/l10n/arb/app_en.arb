@@ -902,5 +902,7 @@
   "ssDone": "Done",
   "ssSettingsLabel": "Sleep & stress",
   "ssSettingsValue": "Daily check",
-  "ssEnglishNote": "The AI report text is in English."
+  "ssEnglishNote": "The AI report text is in English.",
+  "aqStudyText": "Study text (shown while memorising)",
+  "aqStudyTextAr": "Study text (AR)"
 }

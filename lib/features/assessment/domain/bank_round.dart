@@ -83,9 +83,11 @@ List<BankQuestion> pickRound(List<BankQuestion> eligible,
 }
 
 /// Study content is what a memory question shows first and then hides:
-/// the picture and the story.
+/// the picture, the story and the study text.
 bool hasStudyContent(BankQuestion q) =>
-    q.imagePath.isNotEmpty || q.story.trim().isNotEmpty;
+    q.imagePath.isNotEmpty ||
+    q.story.trim().isNotEmpty ||
+    q.studyText.trim().isNotEmpty;
 
 /// Seconds the study content stays up, or 0 when the question is asked
 /// straight away.

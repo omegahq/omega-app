@@ -5,7 +5,9 @@ import 'omega_logo.dart';
 /// Shown by `main()` before Supabase and preferences are ready. It must not
 /// depend on providers, localisation or the router, so it uses plain colours.
 /// The mark pulses gently and three dots bounce underneath as the "waiting"
-/// animation. With reduced motion on, it stays still.
+/// animation. The dots keep moving even when the OS "remove animations" or
+/// battery-saver setting is on, because they are the only sign that the app
+/// is still starting; only the logo pulse stops then.
 class OmegaSplash extends StatelessWidget {
   const OmegaSplash({super.key});
 
@@ -31,16 +33,14 @@ class _SplashScreenState extends State<SplashScreen>
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1400),
+    // Do not let the OS "remove animations" setting speed this up or skip it.
+    animationBehavior: AnimationBehavior.preserve,
   );
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (MediaQuery.of(context).disableAnimations) {
-      _c.stop();
-    } else if (!_c.isAnimating) {
-      _c.repeat();
-    }
+  void initState() {
+    super.initState();
+    _c.repeat();
   }
 
   @override
@@ -60,7 +60,8 @@ class _SplashScreenState extends State<SplashScreen>
           builder: (context, _) {
             // 0 -> 1 -> 0 over one cycle.
             final wave = (1 - (2 * _c.value - 1).abs());
-            final eased = Curves.easeInOut.transform(wave);
+            final still = MediaQuery.of(context).disableAnimations;
+            final eased = still ? 1.0 : Curves.easeInOut.transform(wave);
             return Stack(
               children: [
                 Center(

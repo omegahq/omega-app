@@ -9,7 +9,7 @@ import 'core/state/prefs.dart';
 import 'core/widgets/splash_screen.dart';
 
 /// The splash stays at least this long, so it does not flash by on a fast start.
-const _minSplash = Duration(milliseconds: 1200);
+const _minSplash = Duration(milliseconds: 1800);
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

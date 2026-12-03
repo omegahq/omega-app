@@ -10,7 +10,7 @@ class LocaleController extends Notifier<Locale> {
   @override
   Locale build() {
     final saved = ref.read(sharedPrefsProvider).getString(_key);
-    return Locale(saved == 'en' ? 'en' : 'ar');
+    return Locale(saved == 'ar' ? 'ar' : 'en');
   }
 
   void toggle() => set(state.languageCode == 'ar' ? 'en' : 'ar');

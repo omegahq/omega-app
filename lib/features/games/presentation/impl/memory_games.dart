@@ -85,28 +85,33 @@ class _MemoryMatchGameState extends State<MemoryMatchGame> {
                 child: GestureDetector(
                   key: Key('match_$i'),
                   onTap: () => _tap(i),
-                  child: Container(
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      gradient: _open.contains(i) || _ok.contains(i)
-                          ? null
-                          : context.tokens.accentGradient,
-                      color: _ok.contains(i)
-                          ? OmegaPalette.success.withValues(alpha: 0.15)
-                          : Colors.white,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        width: 2,
-                        color: _ok.contains(i)
-                            ? OmegaPalette.success
-                            : _open.contains(i)
-                                ? OmegaPalette.purple
-                                : Colors.transparent,
+                  child: FlipCard(
+                    faceUp: _open.contains(i) || _ok.contains(i),
+                    // face down: the gradient back, nothing shown
+                    back: Container(
+                      decoration: BoxDecoration(
+                        gradient: context.tokens.accentGradient,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(width: 2, color: Colors.transparent),
                       ),
                     ),
-                    child: Opacity(
-                      opacity: _open.contains(i) || _ok.contains(i) ? 1 : 0,
-                      child: Text(cards[i], style: const TextStyle(fontSize: 28)),
+                    // face up: the emoji, green once matched
+                    front: Container(
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: _ok.contains(i)
+                            ? OmegaPalette.success.withValues(alpha: 0.15)
+                            : Colors.white,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          width: 2,
+                          color: _ok.contains(i)
+                              ? OmegaPalette.success
+                              : OmegaPalette.purple,
+                        ),
+                      ),
+                      child: Text(cards[i],
+                          style: const TextStyle(fontSize: 28)),
                     ),
                   ),
                 ),

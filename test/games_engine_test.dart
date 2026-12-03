@@ -137,6 +137,34 @@ void main() {
     expect(result, isTrue);
   });
 
+  testWidgets('Memory Match: a tapped card turns over in 3D', (tester) async {
+    final host = GameHost(
+        level: 1, arabic: false, rng: Random(3), onEnd: (_) {});
+    final cards = (() {
+      const e = ['🍎', '🐱', '🌙', '⭐'];
+      return [...e, ...e]..shuffle(Random(3));
+    })();
+    await _pump(tester, Scaffold(body: kGameBuilders['match']!(host)));
+    // face down: the emoji is not drawn
+    expect(find.text(cards[0]), findsNothing);
+    await tester.tap(find.byKey(const Key('match_0')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    // mid-turn: the card has a perspective rotation and no face yet
+    final mid = tester.widget<Transform>(find
+        .descendant(
+            of: find.byKey(const Key('match_0')),
+            matching: find.byType(Transform))
+        .first);
+    expect(mid.transform.entry(3, 2), isNot(0));
+    expect(mid.transform.entry(0, 0), lessThan(1));
+    expect(find.text(cards[0]), findsNothing);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text(cards[0]), findsOneWidget);
+    // let the mismatch timer finish
+    await tester.pump(const Duration(milliseconds: 1200));
+  });
+
   testWidgets('Memory Match: running out of moves loses', (tester) async {
     bool? result;
     final host = GameHost(

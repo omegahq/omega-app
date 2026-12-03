@@ -83,3 +83,43 @@ const kLitGradient = LinearGradient(
   end: Alignment.bottomRight,
   colors: [OmegaPalette.purple, OmegaPalette.blue],
 );
+
+/// A card that turns over around its vertical axis (3D flip, 350 ms).
+/// [faceUp] shows [front]; otherwise [back]. The face swaps at the halfway
+/// point, when the card is edge-on.
+class FlipCard extends StatelessWidget {
+  const FlipCard(
+      {super.key,
+      required this.faceUp,
+      required this.front,
+      required this.back});
+  final bool faceUp;
+  final Widget front, back;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: faceUp ? 1 : 0, end: faceUp ? 1 : 0),
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeInOut,
+      builder: (_, v, __) {
+        final showFront = v >= 0.5;
+        // 0 = back, 1 = front; angle runs 0 to pi across the flip.
+        final angle = v * 3.141592653589793;
+        return Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, 0.0012)
+            ..rotateY(angle),
+          child: showFront
+              // the front is drawn mirrored by the rotation, flip it back
+              ? Transform(
+                  alignment: Alignment.center,
+                  transform: Matrix4.identity()..rotateY(3.141592653589793),
+                  child: front)
+              : back,
+        );
+      },
+    );
+  }
+}

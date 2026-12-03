@@ -29,8 +29,21 @@ class _MemoryMatchGameState extends State<MemoryMatchGame> {
   int _done = 0;
   bool _lock = false;
 
+  /// All cards start face up so the player can memorise them; they turn
+  /// down after 1000 ms + 200 ms per card (8 cards 2.6 s, 16 cards 4.2 s).
+  late final int previewMs = 1000 + cards.length * 200;
+  bool _preview = true;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.host.after(previewMs, () {
+      if (mounted) setState(() => _preview = false);
+    });
+  }
+
   void _tap(int i) {
-    if (_lock || _open.contains(i) || _ok.contains(i)) return;
+    if (_preview || _lock || _open.contains(i) || _ok.contains(i)) return;
     final h = widget.host;
     setState(() => _open.add(i));
     if (_open.length < 2) return;
@@ -67,7 +80,9 @@ class _MemoryMatchGameState extends State<MemoryMatchGame> {
     final h = widget.host;
     return Column(
       children: [
-        GInfo('${h.t('Moves', 'الحركات')} $_moves/$limit'),
+        GInfo(_preview
+            ? h.t('Memorize the cards', 'احفظ البطاقات')
+            : '${h.t('Moves', 'الحركات')} $_moves/$limit'),
         const SizedBox(height: 16),
         GridView.count(
           crossAxisCount: 4,
@@ -86,7 +101,7 @@ class _MemoryMatchGameState extends State<MemoryMatchGame> {
                   key: Key('match_$i'),
                   onTap: () => _tap(i),
                   child: FlipCard(
-                    faceUp: _open.contains(i) || _ok.contains(i),
+                    faceUp: _preview || _open.contains(i) || _ok.contains(i),
                     // face down: the gradient back, nothing shown
                     back: Container(
                       decoration: BoxDecoration(

@@ -125,6 +125,7 @@ void main() {
       return [...e, ...e]..shuffle(Random(3));
     })();
     await _pump(tester, Scaffold(body: kGameBuilders['match']!(host)));
+    await _advance(tester, 2700); // preview: 8 cards face up 2.6 s
     for (final e in cards.toSet()) {
       final idx = [for (var i = 0; i < cards.length; i++) if (cards[i] == e) i];
       for (final i in idx) {
@@ -145,6 +146,13 @@ void main() {
       return [...e, ...e]..shuffle(Random(3));
     })();
     await _pump(tester, Scaffold(body: kGameBuilders['match']!(host)));
+    // preview: every card starts face up for 1000 + 200 * 8 = 2600 ms
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text(cards[0]), findsNWidgets(2));
+    expect(find.text('Memorize the cards'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('match_0'))); // ignored
+    await _advance(tester, 2200);
+    expect(find.text('Memorize the cards'), findsNothing);
     // face down: the emoji is not drawn
     expect(find.text(cards[0]), findsNothing);
     await tester.tap(find.byKey(const Key('match_0')));
@@ -174,6 +182,7 @@ void main() {
       return [...e, ...e]..shuffle(Random(3));
     })();
     await _pump(tester, Scaffold(body: kGameBuilders['match']!(host)));
+    await _advance(tester, 2700); // preview: 8 cards face up 2.6 s
     // 12 moves allowed; always flip two cards that differ.
     var a = 0;
     final b = [for (var i = 1; i < 8; i++) if (cards[i] != cards[0]) i].first;

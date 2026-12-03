@@ -61,7 +61,7 @@ SUPABASE_URL=https://<ref>.supabase.co
 SUPABASE_ANON_KEY=<anon or publishable key>
 ```
 
-Optional: `OMEGA_AI_URL` (dev only, local mode). With no Supabase defines the app
+With no Supabase defines the app
 runs in local mode: auth is simulated and data lives in SharedPreferences.
 Every repository must keep working with a null client (it no-ops or returns
 empty), and new code must too. Tests rely on it.

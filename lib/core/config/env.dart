@@ -16,11 +16,6 @@ class Env {
   /// Name of the Edge Function that proxies the Python AI services.
   static const aiAnalysisFunction = 'ai-analysis';
 
-  /// Dev only: call docker compose's omega-ai directly (no auth), e.g.
-  /// `--dart-define=OMEGA_AI_URL=http://10.0.2.2:8001` on the Android emulator.
-  /// Used only when Supabase is not configured.
-  static const omegaAiUrl = String.fromEnvironment('OMEGA_AI_URL');
-
   /// Storage bucket for memory photos (created by the SQL migration).
   static const memoryBucket = 'memory-photos';
 

@@ -116,7 +116,6 @@ exercised.
 | Name | Purpose |
 |---|---|
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Backend. Both empty means local mode. |
-| `OMEGA_AI_URL` | Dev only, local mode: call a local omega-ai directly. |
 
 Never put the service-role key, `GEMINI_API_KEY` or an OAuth secret in a define.
 
@@ -165,8 +164,8 @@ docker compose up --build       # omega-ai :8001, sleep-stress :8002
 
 Ports bind to localhost on purpose; neither service has auth. The `ai-analysis`
 Edge Function checks the user's JWT and forwards `{kind, payload}`. The client
-tries the Edge Function, then (local mode only) `OMEGA_AI_URL`, then a
-deterministic Dart report with no AI text. `OmegaReport.source` records which
+calls the Edge Function and falls back to a deterministic Dart report with no
+AI text when the call fails or Supabase is not configured. `OmegaReport.source` records which
 one was used and the profile screen says so.
 
 Reaction speed is required by omega-ai. The median response time is mapped to a

@@ -2404,4 +2404,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chartNeedTwoWeeks =>
       'The trend line appears once two different weeks have sessions.';
+
+  @override
+  String get personMe => 'Me';
 }

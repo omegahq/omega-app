@@ -132,13 +132,29 @@ class ProfileController extends Notifier<ProfileState> {
     _commit(state.copyWith(
       persons: [...state.persons, saved],
       currentPersonId: saved.id,
+      accountType: AccountType.caregiver,
       onboardingComplete: true,
     ));
     await _repo.saveProfile(state);
   }
 
+  /// Picking a person in the home switcher also switches the account to
+  /// caregiver mode, like the prototype's switcher.
   void selectPerson(String id) {
-    _commit(state.copyWith(currentPersonId: id, skillScores: const {}, skillResponses: const {}));
+    _commit(state.copyWith(
+        accountType: AccountType.caregiver,
+        currentPersonId: id,
+        skillScores: const {},
+        skillResponses: const {}));
+  }
+
+  /// The "Me" row of the switcher: back to the account owner's own view.
+  Future<void> selectSelf() async {
+    _commit(state.copyWith(
+        accountType: AccountType.myself,
+        skillScores: const {},
+        skillResponses: const {}));
+    await _repo.saveProfile(state);
   }
 
   Future<void> recordSkill(String skill, int accuracy,

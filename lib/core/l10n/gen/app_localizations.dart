@@ -4645,6 +4645,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The trend line appears once two different weeks have sessions.'**
   String get chartNeedTwoWeeks;
+
+  /// No description provided for @personMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get personMe;
 }
 
 class _AppLocalizationsDelegate

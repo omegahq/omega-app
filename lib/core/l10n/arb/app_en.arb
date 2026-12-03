@@ -926,5 +926,6 @@
   "memBannerFullSub": "Add more info to your memory bank",
   "memBannerTrainTitle": "Want to train too?",
   "memBannerTrainSub": "Start the assessment to build a training plan",
-  "chartNeedTwoWeeks": "The trend line appears once two different weeks have sessions."
+  "chartNeedTwoWeeks": "The trend line appears once two different weeks have sessions.",
+  "personMe": "Me"
 }

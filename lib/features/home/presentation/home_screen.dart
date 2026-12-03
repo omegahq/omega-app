@@ -105,9 +105,7 @@ class HomeScreen extends ConsumerWidget {
                       Expanded(
                         child: InkWell(
                           borderRadius: t.rMd,
-                          onTap: profile.isCaregiver
-                              ? () => showPersonSwitcher(context)
-                              : null,
+                          onTap: () => showPersonSwitcher(context),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -126,9 +124,8 @@ class HomeScreen extends ConsumerWidget {
                                               fontSize: 18, fontWeight: FontWeight.w800)),
                                     ),
                                   ),
-                                  if (profile.isCaregiver)
-                                    const Icon(Icons.keyboard_arrow_down,
-                                        size: 18, color: OmegaPalette.slate),
+                                  const Icon(Icons.keyboard_arrow_down,
+                                      size: 18, color: OmegaPalette.slate),
                                 ],
                               ),
                             ],

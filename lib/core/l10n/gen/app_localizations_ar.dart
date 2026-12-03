@@ -2363,4 +2363,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get chartNeedTwoWeeks =>
       'يظهر خط التقدم عندما يكون لديك جلسات في أسبوعين مختلفين.';
+
+  @override
+  String get personMe => 'أنا';
 }

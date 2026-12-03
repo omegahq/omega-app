@@ -640,10 +640,10 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
                             color: Colors.white.withValues(alpha: 0.4)),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.10),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(999),
-                          borderSide: BorderSide.none,
-                        ),
+                        // Dark call screen: keep the borderless pill.
+                        border: _pill,
+                        enabledBorder: _pill,
+                        focusedBorder: _pill,
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 12),
                       ),
@@ -804,3 +804,8 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
     );
   }
 }
+
+const _pill = OutlineInputBorder(
+  borderRadius: BorderRadius.all(Radius.circular(999)),
+  borderSide: BorderSide.none,
+);

@@ -61,6 +61,24 @@ class AppTheme {
         backgroundColor: OmegaPalette.navy,
         shape: RoundedRectangleBorder(borderRadius: tokens.rMd),
       ),
+      // Every text input in the app: a white box with a visible border that
+      // turns teal when focused and red on error.
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: Colors.white,
+        isDense: false,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        hintStyle: const TextStyle(
+          color: Color(0xFFB0B8C1),
+          fontWeight: FontWeight.w400,
+        ),
+        border: _inputBorder(tokens, OmegaPalette.border),
+        enabledBorder: _inputBorder(tokens, OmegaPalette.border),
+        disabledBorder: _inputBorder(tokens, OmegaPalette.border),
+        focusedBorder: _inputBorder(tokens, OmegaPalette.primary, 2),
+        errorBorder: _inputBorder(tokens, OmegaPalette.error),
+        focusedErrorBorder: _inputBorder(tokens, OmegaPalette.error, 2),
+      ),
       bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
@@ -71,4 +89,10 @@ class AppTheme {
       ),
     );
   }
+
+  static OutlineInputBorder _inputBorder(OmegaTokens t, Color c, [double w = 1.5]) =>
+      OutlineInputBorder(
+        borderRadius: t.rMd,
+        borderSide: BorderSide(color: c, width: w),
+      );
 }

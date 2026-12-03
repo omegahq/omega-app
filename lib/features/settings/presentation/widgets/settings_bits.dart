@@ -138,7 +138,6 @@ class EditDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.tokens;
     final l = AppLocalizations.of(context);
     return OmegaDialog(
       title: title,
@@ -150,16 +149,7 @@ class EditDialog extends StatelessWidget {
         keyboardType: keyboardType,
         autofocus: true,
         onSubmitted: (_) => onConfirm(),
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: const Color(0xFFF8FAFC),
-          border: OutlineInputBorder(
-              borderRadius: t.rMd,
-              borderSide: const BorderSide(color: OmegaPalette.border, width: 1.5)),
-          enabledBorder: OutlineInputBorder(
-              borderRadius: t.rMd,
-              borderSide: const BorderSide(color: OmegaPalette.border, width: 1.5)),
-        ),
+        // White box, border and focus colour come from the app theme.
       ),
     );
   }

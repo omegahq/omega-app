@@ -115,7 +115,14 @@ class _OmegaTextFieldState extends State<OmegaTextField> {
                       color: Color(0xFFB0B8C1),
                       fontWeight: FontWeight.w400,
                     ),
+                    // The surrounding box draws the border and focus ring.
+                    filled: false,
                     border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    disabledBorder: InputBorder.none,
+                    errorBorder: InputBorder.none,
+                    focusedErrorBorder: InputBorder.none,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 14,
                       vertical: 16,

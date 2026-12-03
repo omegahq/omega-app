@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Plain white on purpose: the animated logo splash is drawn by Flutter
-     (lib/core/widgets/splash_screen.dart), so this must not show a logo. -->
+<!-- Bridge until the Flutter engine draws its first frame: the mark on white,
+     same size and place as the in-app splash (lib/core/widgets/splash_screen.dart). -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@android:color/white" />
+    <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/launch_mark" />
+    </item>
 </layer-list>

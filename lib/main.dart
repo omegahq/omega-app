@@ -15,6 +15,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Draw the splash first, then do the slow start-up work behind it.
   runApp(const OmegaSplash());
+  debugPrint(
+      'Omega: splash runApp called at ${DateTime.now().toIso8601String()}');
   final clock = Stopwatch()..start();
 
   if (Env.hasSupabase) {
@@ -32,6 +34,8 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   final left = _minSplash - clock.elapsed;
   if (left > Duration.zero) await Future<void>.delayed(left);
+  debugPrint(
+      'Omega: init done at ${DateTime.now().toIso8601String()}, starting app');
   runApp(
     ProviderScope(
       overrides: [sharedPrefsProvider.overrideWithValue(prefs)],

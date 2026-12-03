@@ -140,18 +140,28 @@ void showGamesHub(BuildContext context) {
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (sheet) => _GamesHub(
-      onPick: (id) {
-        Navigator.of(sheet).pop();
-        openGame(context, id);
-      },
+    // Opens at half the screen; dragging the list up grows the sheet to 92%
+    // before the list itself scrolls.
+    builder: (sheet) => DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.5,
+      minChildSize: 0.35,
+      maxChildSize: 0.92,
+      builder: (_, controller) => _GamesHub(
+        controller: controller,
+        onPick: (id) {
+          Navigator.of(sheet).pop();
+          openGame(context, id);
+        },
+      ),
     ),
   );
 }
 
 class _GamesHub extends ConsumerWidget {
-  const _GamesHub({required this.onPick});
+  const _GamesHub({required this.onPick, required this.controller});
   final void Function(String id) onPick;
+  final ScrollController controller;
 
   static const _cats = [
     (GameCat.memory, 'Memory', 'الذاكرة'),
@@ -165,11 +175,11 @@ class _GamesHub extends ConsumerWidget {
     final progress = ref.watch(gamesProvider);
     final ar = _ar(context);
     return ConstrainedBox(
-      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.85),
+      constraints: const BoxConstraints(),
       child: ListView(
         key: const Key('gamesHub'),
+        controller: controller,
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-        shrinkWrap: true,
         children: [
           Row(
             children: [

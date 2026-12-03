@@ -95,6 +95,26 @@ void main() {
     expect(find.byKey(const Key('gamesGrid')), findsOneWidget);
   });
 
+  testWidgets('hub sheet opens at half height and grows when dragged up',
+      (tester) async {
+    await _boot(tester);
+    await tester.scrollUntilVisible(find.byKey(const Key('gamesViewAll')), 300,
+        scrollable: find.byType(Scrollable).first);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -400));
+    await _settle(tester);
+    await tester.tap(find.byKey(const Key('gamesViewAll')));
+    await _settle(tester);
+    final screenH = tester.view.physicalSize.height / tester.view.devicePixelRatio;
+    final hub = find.byKey(const Key('gamesHub'));
+    final before = tester.getSize(hub).height;
+    expect(before, closeTo(screenH * 0.5, screenH * 0.05));
+    await tester.drag(hub, const Offset(0, -300));
+    await _settle(tester);
+    final after = tester.getSize(hub).height;
+    expect(after, greaterThan(before));
+    expect(after, lessThanOrEqualTo(screenH * 0.92 + 1));
+  });
+
   testWidgets('a grid card opens its game', (tester) async {
     await _boot(tester);
     await tester.scrollUntilVisible(find.byKey(const Key('gameCard_math')), 300,

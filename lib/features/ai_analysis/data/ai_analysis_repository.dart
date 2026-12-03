@@ -9,6 +9,7 @@ import '../../assessment/domain/response_log.dart';
 import '../../profile/data/profile_controller.dart';
 import '../../profile/data/profile_repository.dart';
 import '../domain/analysis.dart';
+import '../domain/sleep_stress.dart';
 
 /// Builds an [OmegaReport] for the current scores.
 ///
@@ -55,6 +56,26 @@ class AiAnalysisRepository {
       // fall through to the local report
     }
     return OmegaReport.local(scores, previous: previous);
+  }
+
+  /// Sleep & stress check, Edge Function only (kind "sleep_stress"). Null
+  /// when Supabase is not configured or the call fails; the UI shows its
+  /// unavailable state then.
+  Future<SleepStressReport?> analyzeSleepStress(
+      SleepStressSurvey survey) async {
+    final client = _ref.read(supabaseProvider);
+    if (client == null) return null;
+    try {
+      final res = await client.functions
+          .invoke(Env.aiAnalysisFunction,
+              body: {'kind': 'sleep_stress', 'payload': survey.toJson()})
+          .timeout(_timeout);
+      if (res.data is! Map) return null;
+      return SleepStressReport.fromService(
+          Map<String, dynamic>.from(res.data as Map));
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<Map<String, dynamic>?> _remote(Map<String, dynamic> payload) async {

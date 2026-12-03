@@ -2231,4 +2231,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mpViewed => 'Memories seen';
+
+  @override
+  String get ssPromptTitle => 'How did you sleep?';
+
+  @override
+  String get ssPromptBody =>
+      'Five quick questions about your sleep and stress, then you get today\'s tips.';
+
+  @override
+  String get ssPromptConfirm => 'Take the check';
+
+  @override
+  String get ssTitle => 'Sleep & stress check';
+
+  @override
+  String get ssIntro => 'Five quick questions about last night and today.';
+
+  @override
+  String get ssQDuration => 'How long did you sleep?';
+
+  @override
+  String ssHoursValue(String hours) {
+    return '$hours hours';
+  }
+
+  @override
+  String get ssQRegularity => 'How regular is your sleep schedule?';
+
+  @override
+  String get ssRegRegular => 'Regular';
+
+  @override
+  String get ssRegSlight => 'Slightly irregular';
+
+  @override
+  String get ssRegIrregular => 'Irregular';
+
+  @override
+  String get ssQCaffeine => 'Did you have caffeine after 4 pm?';
+
+  @override
+  String get ssQStress => 'How stressed do you feel right now?';
+
+  @override
+  String ssStressValue(String n) {
+    return '$n of 10';
+  }
+
+  @override
+  String get ssQTired => 'Did you wake up tired?';
+
+  @override
+  String get ssYes => 'Yes';
+
+  @override
+  String get ssNo => 'No';
+
+  @override
+  String get ssSubmit => 'Get my report';
+
+  @override
+  String get ssFailed =>
+      'The AI service is unreachable right now. Check your connection and try again.';
+
+  @override
+  String get ssOutOf => 'of 100';
+
+  @override
+  String get ssCatHealthy => 'Healthy sleep & low stress';
+
+  @override
+  String get ssCatModerate => 'Moderate sleep/stress issues';
+
+  @override
+  String get ssCatPoor => 'Poor sleep & high stress';
+
+  @override
+  String get ssSummary => 'Summary';
+
+  @override
+  String get ssHabits => 'Habits to watch';
+
+  @override
+  String get ssTips => 'Try today';
+
+  @override
+  String get ssSupplements => 'Suggested supplements';
+
+  @override
+  String get ssDone => 'Done';
+
+  @override
+  String get ssSettingsLabel => 'Sleep & stress';
+
+  @override
+  String get ssSettingsValue => 'Daily check';
+
+  @override
+  String get ssEnglishNote => 'The AI report text is in English.';
 }

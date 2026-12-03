@@ -3,13 +3,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omega_app/app.dart';
 import 'package:omega_app/core/state/prefs.dart';
+import 'package:omega_app/features/ai_analysis/data/sleep_stress_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> boot(WidgetTester tester, Map<String, Object> prefsInit) async {
   tester.view.physicalSize = const Size(375, 812) * 2;
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues(prefsInit);
+  SharedPreferences.setMockInitialValues({
+    'sleep_stress_prompt_date': SleepStressPromptGate.stamp(DateTime.now()),
+    ...prefsInit,
+  });
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(ProviderScope(
     overrides: [sharedPrefsProvider.overrideWithValue(prefs)],

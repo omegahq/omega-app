@@ -4315,6 +4315,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Memories seen'**
   String get mpViewed;
+
+  /// No description provided for @ssPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How did you sleep?'**
+  String get ssPromptTitle;
+
+  /// No description provided for @ssPromptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Five quick questions about your sleep and stress, then you get today\'s tips.'**
+  String get ssPromptBody;
+
+  /// No description provided for @ssPromptConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the check'**
+  String get ssPromptConfirm;
+
+  /// No description provided for @ssTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep & stress check'**
+  String get ssTitle;
+
+  /// No description provided for @ssIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Five quick questions about last night and today.'**
+  String get ssIntro;
+
+  /// No description provided for @ssQDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'How long did you sleep?'**
+  String get ssQDuration;
+
+  /// No description provided for @ssHoursValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hours'**
+  String ssHoursValue(String hours);
+
+  /// No description provided for @ssQRegularity.
+  ///
+  /// In en, this message translates to:
+  /// **'How regular is your sleep schedule?'**
+  String get ssQRegularity;
+
+  /// No description provided for @ssRegRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get ssRegRegular;
+
+  /// No description provided for @ssRegSlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Slightly irregular'**
+  String get ssRegSlight;
+
+  /// No description provided for @ssRegIrregular.
+  ///
+  /// In en, this message translates to:
+  /// **'Irregular'**
+  String get ssRegIrregular;
+
+  /// No description provided for @ssQCaffeine.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you have caffeine after 4 pm?'**
+  String get ssQCaffeine;
+
+  /// No description provided for @ssQStress.
+  ///
+  /// In en, this message translates to:
+  /// **'How stressed do you feel right now?'**
+  String get ssQStress;
+
+  /// No description provided for @ssStressValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of 10'**
+  String ssStressValue(String n);
+
+  /// No description provided for @ssQTired.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you wake up tired?'**
+  String get ssQTired;
+
+  /// No description provided for @ssYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get ssYes;
+
+  /// No description provided for @ssNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get ssNo;
+
+  /// No description provided for @ssSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Get my report'**
+  String get ssSubmit;
+
+  /// No description provided for @ssFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI service is unreachable right now. Check your connection and try again.'**
+  String get ssFailed;
+
+  /// No description provided for @ssOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of 100'**
+  String get ssOutOf;
+
+  /// No description provided for @ssCatHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy sleep & low stress'**
+  String get ssCatHealthy;
+
+  /// No description provided for @ssCatModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate sleep/stress issues'**
+  String get ssCatModerate;
+
+  /// No description provided for @ssCatPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor sleep & high stress'**
+  String get ssCatPoor;
+
+  /// No description provided for @ssSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get ssSummary;
+
+  /// No description provided for @ssHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits to watch'**
+  String get ssHabits;
+
+  /// No description provided for @ssTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Try today'**
+  String get ssTips;
+
+  /// No description provided for @ssSupplements.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested supplements'**
+  String get ssSupplements;
+
+  /// No description provided for @ssDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get ssDone;
+
+  /// No description provided for @ssSettingsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep & stress'**
+  String get ssSettingsLabel;
+
+  /// No description provided for @ssSettingsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily check'**
+  String get ssSettingsValue;
+
+  /// No description provided for @ssEnglishNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI report text is in English.'**
+  String get ssEnglishNote;
 }
 
 class _AppLocalizationsDelegate

@@ -131,6 +131,13 @@ class SettingsScreen extends ConsumerWidget {
                         },
                       ),
                     ),
+                    SettingRow(
+                      icon: Icons.bedtime_outlined,
+                      iconColors: const [Color(0xFF8B5CF6), Color(0xFF3B82F6)],
+                      label: l.ssSettingsLabel,
+                      value: l.ssSettingsValue,
+                      onTap: () => context.push(Routes.sleepStress),
+                    ),
                   ]),
                   if (profile.isAdmin) ...[
                     const SizedBox(height: 22),

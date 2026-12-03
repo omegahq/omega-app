@@ -13,6 +13,7 @@ import '../../profile/domain/models.dart';
 import '../domain/session_plan.dart';
 import 'widgets/home_cards.dart';
 import 'widgets/person_switcher_sheet.dart';
+import 'widgets/sleep_stress_prompt.dart';
 
 /// Port of home.html, the hub. The three `body[data-view]` experiences are
 /// driven by [viewModeProvider]; the Theme (incl. OmegaTokens) is swapped by
@@ -42,6 +43,8 @@ class HomeScreen extends ConsumerWidget {
     return OmegaScaffold(
       body: Column(
         children: [
+          // Once-a-day sleep & stress survey prompt (renders nothing).
+          const SleepStressPrompt(),
           // ---- header -------------------------------------------------
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(22, 12, 22, 14),

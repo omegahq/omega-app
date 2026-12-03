@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omega_app/app.dart';
 import 'package:omega_app/core/state/prefs.dart';
+import 'package:omega_app/features/ai_analysis/data/sleep_stress_controller.dart';
 import 'package:omega_app/features/exercise/presentation/exercise_instructions_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -29,7 +30,7 @@ Future<void> _boot(WidgetTester tester, List<String> days) async {
     },
   });
   SharedPreferences.setMockInitialValues(
-      {'omega_local_signed_in': true, 'omega_profile_v1': profile});
+      {'omega_local_signed_in': true, 'sleep_stress_prompt_date': SleepStressPromptGate.stamp(DateTime.now()), 'omega_profile_v1': profile});
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(ProviderScope(
     overrides: [sharedPrefsProvider.overrideWithValue(prefs)],

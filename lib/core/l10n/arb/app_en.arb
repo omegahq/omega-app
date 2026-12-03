@@ -857,5 +857,50 @@
   "mpCorrect": "Correct",
   "mpStars": "Stars",
   "mpLevel": "Level",
-  "mpViewed": "Memories seen"
+  "mpViewed": "Memories seen",
+  "ssPromptTitle": "How did you sleep?",
+  "ssPromptBody": "Five quick questions about your sleep and stress, then you get today's tips.",
+  "ssPromptConfirm": "Take the check",
+  "ssTitle": "Sleep & stress check",
+  "ssIntro": "Five quick questions about last night and today.",
+  "ssQDuration": "How long did you sleep?",
+  "ssHoursValue": "{hours} hours",
+  "@ssHoursValue": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "ssQRegularity": "How regular is your sleep schedule?",
+  "ssRegRegular": "Regular",
+  "ssRegSlight": "Slightly irregular",
+  "ssRegIrregular": "Irregular",
+  "ssQCaffeine": "Did you have caffeine after 4 pm?",
+  "ssQStress": "How stressed do you feel right now?",
+  "ssStressValue": "{n} of 10",
+  "@ssStressValue": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ssQTired": "Did you wake up tired?",
+  "ssYes": "Yes",
+  "ssNo": "No",
+  "ssSubmit": "Get my report",
+  "ssFailed": "The AI service is unreachable right now. Check your connection and try again.",
+  "ssOutOf": "of 100",
+  "ssCatHealthy": "Healthy sleep & low stress",
+  "ssCatModerate": "Moderate sleep/stress issues",
+  "ssCatPoor": "Poor sleep & high stress",
+  "ssSummary": "Summary",
+  "ssHabits": "Habits to watch",
+  "ssTips": "Try today",
+  "ssSupplements": "Suggested supplements",
+  "ssDone": "Done",
+  "ssSettingsLabel": "Sleep & stress",
+  "ssSettingsValue": "Daily check",
+  "ssEnglishNote": "The AI report text is in English."
 }

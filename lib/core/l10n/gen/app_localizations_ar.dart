@@ -2190,4 +2190,104 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mpViewed => 'ذكريات اتشافت';
+
+  @override
+  String get ssPromptTitle => 'كيف كان نومك؟';
+
+  @override
+  String get ssPromptBody =>
+      'خمس أسئلة سريعة عن نومك وتوترك، وبعدها تحصل على نصائح اليوم.';
+
+  @override
+  String get ssPromptConfirm => 'ابدأ الفحص';
+
+  @override
+  String get ssTitle => 'فحص النوم والتوتر';
+
+  @override
+  String get ssIntro => 'خمس أسئلة سريعة عن الليلة الماضية واليوم.';
+
+  @override
+  String get ssQDuration => 'كم ساعة نمت؟';
+
+  @override
+  String ssHoursValue(String hours) {
+    return '$hours ساعة';
+  }
+
+  @override
+  String get ssQRegularity => 'هل مواعيد نومك منتظمة؟';
+
+  @override
+  String get ssRegRegular => 'منتظمة';
+
+  @override
+  String get ssRegSlight => 'غير منتظمة قليلاً';
+
+  @override
+  String get ssRegIrregular => 'غير منتظمة';
+
+  @override
+  String get ssQCaffeine => 'هل شربت كافيين بعد الساعة 4 عصراً؟';
+
+  @override
+  String get ssQStress => 'ما مستوى توترك الآن؟';
+
+  @override
+  String ssStressValue(String n) {
+    return '$n من 10';
+  }
+
+  @override
+  String get ssQTired => 'هل استيقظت متعباً؟';
+
+  @override
+  String get ssYes => 'نعم';
+
+  @override
+  String get ssNo => 'لا';
+
+  @override
+  String get ssSubmit => 'اعرض التقرير';
+
+  @override
+  String get ssFailed =>
+      'خدمة الذكاء الاصطناعي غير متاحة الآن. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get ssOutOf => 'من 100';
+
+  @override
+  String get ssCatHealthy => 'نوم صحي وتوتر منخفض';
+
+  @override
+  String get ssCatModerate => 'مشاكل متوسطة في النوم أو التوتر';
+
+  @override
+  String get ssCatPoor => 'نوم ضعيف وتوتر مرتفع';
+
+  @override
+  String get ssSummary => 'الملخص';
+
+  @override
+  String get ssHabits => 'عادات انتبه لها';
+
+  @override
+  String get ssTips => 'جرب اليوم';
+
+  @override
+  String get ssSupplements => 'مكملات مقترحة';
+
+  @override
+  String get ssDone => 'تم';
+
+  @override
+  String get ssSettingsLabel => 'النوم والتوتر';
+
+  @override
+  String get ssSettingsValue => 'الفحص اليومي';
+
+  @override
+  String get ssEnglishNote =>
+      'نص التقرير يأتي من خدمة الذكاء الاصطناعي بالإنجليزية.';
 }

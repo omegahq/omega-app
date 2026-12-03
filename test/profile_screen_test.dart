@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omega_app/app.dart';
 import 'package:omega_app/core/router/app_router.dart';
 import 'package:omega_app/core/state/prefs.dart';
+import 'package:omega_app/features/ai_analysis/data/sleep_stress_controller.dart';
 import 'package:omega_app/core/widgets/profile_avatar.dart';
 import 'package:omega_app/features/profile/data/profile_controller.dart';
 import 'package:omega_app/features/profile/presentation/profile_screen.dart';
@@ -15,6 +16,7 @@ Future<void> _boot(WidgetTester tester, {String extra = ''}) async {
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({
     'omega_local_signed_in': true,
+    'sleep_stress_prompt_date': SleepStressPromptGate.stamp(DateTime.now()),
     'omega_profile_v1':
         '{"account_type":"myself","user_name":"Lina","age":30,"onboarding_complete":true$extra}',
   });

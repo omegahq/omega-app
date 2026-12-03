@@ -17,6 +17,7 @@ class Routes {
   static const assessmentReasoning = '/assessment/reasoning';
   static const assessmentComplete = '/assessment-complete';
   static const aiAnalysis = '/ai-analysis';
+  static const sleepStress = '/sleep-stress';
   static const cognitiveProfile = '/cognitive-profile';
   static const personalizedPlan = '/personalized-plan';
   static const weeklySchedule = '/weekly-schedule';

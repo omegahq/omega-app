@@ -18,8 +18,8 @@ const _palette = [
   Color(0xFF22C55E),
 ];
 
-class _VisualShape {
-  const _VisualShape(this.kind, this.colorIdx,
+class VisualShape {
+  const VisualShape(this.kind, this.colorIdx,
       {this.roofColorIdx = 0, this.rotated = 0, this.mirrored = false});
   final String kind; // heart | house | star5 | star6
   final int colorIdx, roofColorIdx;
@@ -38,10 +38,56 @@ class VisualGame extends ConsumerStatefulWidget {
   ConsumerState<VisualGame> createState() => _VisualGameState();
 }
 
+/// One generated round: the target, four options (exactly one equal to the
+/// target, all four pairwise different) and the index of the match.
+/// A heart or a house is left-right symmetric, so a mirrored copy is the same
+/// picture and is never used as a distractor.
+@visibleForTesting
+({VisualShape target, List<VisualShape> options, int correctIdx})
+    buildVisualRound(Random rng) {
+  final color = _rnd(rng, 0, _palette.length - 1);
+  final roof = _rnd(rng, 0, _palette.length - 1);
+  final other = (color + 2) % _palette.length;
+  final otherRoof = (roof + 3) % _palette.length;
+  final v = _rnd(rng, 0, 2);
+  final VisualShape target;
+  final List<VisualShape> wrongs;
+  if (v == 0) {
+    target = VisualShape('heart', color);
+    wrongs = [
+      VisualShape('heart', other),
+      VisualShape('heart', color, rotated: 180),
+      VisualShape('heart', color, rotated: 90),
+    ];
+  } else if (v == 1) {
+    target = VisualShape('house', color, roofColorIdx: roof);
+    wrongs = [
+      VisualShape('house', color, roofColorIdx: otherRoof),
+      VisualShape('house', color, roofColorIdx: roof, rotated: 180),
+      VisualShape('house', other, roofColorIdx: roof),
+    ];
+  } else {
+    target = VisualShape('star5', color);
+    wrongs = [
+      VisualShape('star6', color),
+      VisualShape('star5', other),
+      VisualShape('star6', other),
+    ];
+  }
+  final options = [target, ...wrongs]..shuffle(rng);
+  return (target: target, options: options, correctIdx: options.indexOf(target));
+}
+
+/// Two shapes draw the same picture when this matches.
+extension VisualShapeLook on VisualShape {
+  String get look =>
+      '$kind/$colorIdx/${kind == 'house' ? roofColorIdx : 0}/$rotated/$mirrored';
+}
+
 class _VisualGameState extends ConsumerState<VisualGame> {
   final _rng = Random();
-  late _VisualShape target;
-  late List<_VisualShape> options;
+  late VisualShape target;
+  late List<VisualShape> options;
   late int correctIdx;
   int? picked;
 
@@ -54,39 +100,10 @@ class _VisualGameState extends ConsumerState<VisualGame> {
   }
 
   void _gen() {
-    final color = _rnd(_rng, 0, _palette.length - 1);
-    final roof = _rnd(_rng, 0, _palette.length - 1);
-    final other = (color + 2) % _palette.length;
-    final v = _rnd(_rng, 0, 2);
-    _VisualShape correct;
-    List<_VisualShape> wrongs;
-    if (v == 0) {
-      target = _VisualShape('heart', color);
-      correct = target;
-      wrongs = [
-        _VisualShape('heart', color, mirrored: true),
-        _VisualShape('heart', other),
-        _VisualShape('heart', color, rotated: 180),
-      ];
-    } else if (v == 1) {
-      target = _VisualShape('house', color, roofColorIdx: roof);
-      correct = target;
-      wrongs = [
-        _VisualShape('house', color, roofColorIdx: roof, mirrored: true),
-        _VisualShape('house', color, roofColorIdx: roof, rotated: 180),
-        _VisualShape('house', other, roofColorIdx: roof),
-      ];
-    } else {
-      target = const _VisualShape('star5', 0).copyColor(color);
-      correct = target;
-      wrongs = [
-        const _VisualShape('star6', 0).copyColor(color),
-        const _VisualShape('star5', 0).copyColor(other),
-        const _VisualShape('star6', 0).copyColor(color),
-      ];
-    }
-    options = [correct, ...wrongs]..shuffle(_rng);
-    correctIdx = options.indexOf(correct);
+    final r = buildVisualRound(_rng);
+    target = r.target;
+    options = r.options;
+    correctIdx = r.correctIdx;
   }
 
   void _pick(int i) {
@@ -146,17 +163,12 @@ class _VisualGameState extends ConsumerState<VisualGame> {
   }
 }
 
-extension on _VisualShape {
-  _VisualShape copyColor(int c) =>
-      _VisualShape(kind, c, roofColorIdx: roofColorIdx);
-}
-
 enum _VOpt { idle, correct, wrong }
 
 class _VisualOpt extends StatelessWidget {
   const _VisualOpt(
       {required this.shape, required this.state, required this.onTap});
-  final _VisualShape shape;
+  final VisualShape shape;
   final _VOpt state;
   final VoidCallback onTap;
 
@@ -190,12 +202,16 @@ class _VisualOpt extends StatelessWidget {
 /// viewBox, with rotate/mirror transforms like the original.
 class _VisualPainter extends CustomPainter {
   _VisualPainter(this.shape);
-  final _VisualShape shape;
+  final VisualShape shape;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final scale = size.width / 100;
+    // Fit the 100x100 box inside the cell on the short side and center it,
+    // so the shape is never cut off in a wide, short card.
+    final scale = min(size.width, size.height) / 100;
     canvas.save();
+    canvas.translate((size.width - 100 * scale) / 2,
+        (size.height - 100 * scale) / 2);
     canvas.scale(scale);
     if (shape.rotated != 0) {
       canvas.translate(50, 50);

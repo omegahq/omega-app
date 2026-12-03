@@ -124,9 +124,13 @@ class LangToggle extends ConsumerWidget {
 }
 
 class OmegaTopBar extends StatelessWidget {
-  const OmegaTopBar({super.key, this.onBack, this.showBack = true});
+  const OmegaTopBar(
+      {super.key, this.onBack, this.showBack = true, this.showLang = false});
   final VoidCallback? onBack;
   final bool showBack;
+
+  /// The language switcher lives only on login/signup and in Settings.
+  final bool showLang;
 
   @override
   Widget build(BuildContext context) {
@@ -136,7 +140,7 @@ class OmegaTopBar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           showBack ? OmegaBackButton(onTap: onBack) : const SizedBox(width: 44),
-          const LangToggle(),
+          if (showLang) const LangToggle() else const SizedBox(width: 44),
         ],
       ),
     );

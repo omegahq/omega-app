@@ -174,7 +174,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         children: [
           // No back arrow: the prototype's onboarding welcome screen was folded
           // into this screen, so there is nothing to go back to.
-          const OmegaTopBar(showBack: false),
+          const OmegaTopBar(showBack: false, showLang: true),
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(22, 20, 22, 40),

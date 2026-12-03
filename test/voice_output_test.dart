@@ -33,6 +33,6 @@ void main() {
   test('signup screen hides the back arrow', () {
     final src = File('lib/features/auth/presentation/signup_screen.dart')
         .readAsStringSync();
-    expect(src, contains('OmegaTopBar(showBack: false)'));
+    expect(src, contains('OmegaTopBar(showBack: false, showLang: true)'));
   });
 }

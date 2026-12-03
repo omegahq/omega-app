@@ -197,7 +197,7 @@ class FlowScaffold extends StatelessWidget {
                       back == null
                           ? const SizedBox(width: 44)
                           : OmegaBackButton(onTap: back),
-                      const LangToggle(),
+                      const SizedBox(width: 44),
                     ],
                   ),
                 ),

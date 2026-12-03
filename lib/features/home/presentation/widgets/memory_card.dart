@@ -35,21 +35,82 @@ class PersonalMemoryCard extends ConsumerWidget {
         borderColor: OmegaPalette.pink.withValues(alpha: 0.25),
         child: Column(
           children: [
-            _heartIcon(t, 46, 14, 22),
-            const SizedBox(height: 10),
-            Text(l.memoryEmptyTitle, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 4),
-            Text(l.memoryEmptyText,
+            Row(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                        color: OmegaPalette.pink.withValues(alpha: 0.35),
+                        blurRadius: 16,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: _heartIcon(t, 34, 10, 17),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    l.memoryEmptyTitle,
+                    style: const TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.2,
+                        color: OmegaPalette.navy),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 260),
+              child: Text(
+                l.memoryEmptyText,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall),
-            const SizedBox(height: 12),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: OmegaPalette.pink,
-                shape: RoundedRectangleBorder(borderRadius: t.rMd),
+                style: const TextStyle(
+                    fontSize: 12, height: 1.5, color: OmegaPalette.slate),
               ),
-              onPressed: () => showAddMemorySheet(context),
-              child: Text(l.memoryEmptyBtn),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              decoration: BoxDecoration(
+                gradient: t.heartGradient,
+                borderRadius: t.rMd,
+                boxShadow: [
+                  BoxShadow(
+                    color: OmegaPalette.pink.withValues(alpha: 0.35),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
+              ),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  key: const Key('memoryEmptyBtn'),
+                  borderRadius: t.rMd,
+                  onTap: () => showAddMemorySheet(context),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.add, size: 14, color: Colors.white),
+                        const SizedBox(width: 6),
+                        Text(
+                          l.memoryEmptyBtn,
+                          style: const TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ),
           ],
         ),

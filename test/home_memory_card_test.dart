@@ -63,6 +63,28 @@ void main() {
     expect(find.byKey(const Key('memoryManageBtn')), findsNothing);
   });
 
+  testWidgets('empty card: header row, description and the + button open the add sheet',
+      (tester) async {
+    await _boot(tester, items: []);
+    expect(
+        find.text(
+            'Add important people and moments to unlock personalized memory training.'),
+        findsOneWidget);
+    expect(find.text('Add First Person'), findsOneWidget);
+    expect(find.byIcon(Icons.add), findsWidgets);
+    final icon = tester.getTopLeft(find.byIcon(Icons.favorite).first);
+    final title = tester.getTopLeft(find.text('Build Your Memory Bank'));
+    // icon tile left of the title, same row (prototype .memory-head)
+    expect(icon.dx, lessThan(title.dx));
+    expect((icon.dy - title.dy).abs(), lessThan(20));
+    await tester.ensureVisible(find.byKey(const Key('memoryEmptyBtn')));
+    await tester.tap(find.byKey(const Key('memoryEmptyBtn')));
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('What would you like to add?'), findsOneWidget);
+  });
+
   testWidgets('populated card shows chips, counts and the three buttons',
       (tester) async {
     await _boot(tester, voice: true, items: [

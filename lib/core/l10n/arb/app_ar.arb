@@ -806,5 +806,7 @@
   "plAttemptsLabel": "المحاولات",
   "plHint1Label": "تلميح ١",
   "plHint2Label": "تلميح ٢",
-  "plExplainLabel": "الشرح"
+  "plExplainLabel": "الشرح",
+  "plVisualInstr": "أي خيار يطابق الهدف؟",
+  "plVisualTarget": "الهدف"
 }

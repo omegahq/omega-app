@@ -2500,4 +2500,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get plExplainLabel => 'الشرح';
+
+  @override
+  String get plVisualInstr => 'أي خيار يطابق الهدف؟';
+
+  @override
+  String get plVisualTarget => 'الهدف';
 }

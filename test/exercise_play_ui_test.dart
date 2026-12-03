@@ -170,4 +170,30 @@ void main() {
       }
     }
   });
+
+  testWidgets('visual: instruction, target card, square options, Question N',
+      (t) async {
+    final n = DateTime.now();
+    final today = '${n.year.toString().padLeft(4, '0')}-'
+        '${n.month.toString().padLeft(2, '0')}-'
+        '${n.day.toString().padLeft(2, '0')}';
+    await _pump(t, prefs: {
+      'omega_workout_date': today,
+      'omega_workout_queue':
+          '[{"key":"visual","minutes":10,"rank":1,"done":false}]',
+    });
+    await _advance(t, 4300);
+    expect(find.byKey(const Key('visualInstr')), findsOneWidget);
+    expect(find.text('Which option matches the target?'), findsOneWidget);
+    expect(find.text('TARGET'), findsOneWidget);
+    expect(find.byKey(const Key('visualTargetCard')), findsOneWidget);
+    expect(find.text('Question 1'), findsOneWidget);
+    for (var i = 0; i < 4; i++) {
+      final sz = t.getSize(find.byKey(Key('visualOpt$i')));
+      expect((sz.width - sz.height).abs() < 0.5, isTrue);
+    }
+    await t.tap(find.byKey(const Key('visualOpt0')));
+    await _advance(t, 1500);
+    expect(find.text('Question 2'), findsOneWidget);
+  });
 }

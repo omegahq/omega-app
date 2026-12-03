@@ -4879,6 +4879,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Explanation'**
   String get plExplainLabel;
+
+  /// No description provided for @plVisualInstr.
+  ///
+  /// In en, this message translates to:
+  /// **'Which option matches the target?'**
+  String get plVisualInstr;
+
+  /// No description provided for @plVisualTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get plVisualTarget;
 }
 
 class _AppLocalizationsDelegate

@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/audio/sound.dart';
+import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../../../core/theme/omega_tokens.dart';
 import '../exercise_play_screen.dart';
+import 'play_widgets.dart';
 
 int _rnd(Random r, int min, int max) => min + r.nextInt(max - min + 1);
 
@@ -118,46 +120,99 @@ class _VisualGameState extends ConsumerState<VisualGame> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final ar = Localizations.localeOf(context).languageCode == 'ar';
+    final t = context.tokens;
+    const blue = OmegaPalette.blue;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+      padding: const EdgeInsets.fromLTRB(22, 0, 22, 24),
       children: [
-        Center(
-          child: Container(
-            width: 120,
-            height: 120,
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: OmegaPalette.card,
-              borderRadius: BorderRadius.circular(20),
-              border:
-                  Border.all(color: OmegaPalette.primary, width: 2),
+        // .visual-instr
+        Container(
+          key: const Key('visualInstr'),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            color: blue.withValues(alpha: 0.08),
+            borderRadius: t.rMd,
+            border: Border.all(color: blue.withValues(alpha: 0.2)),
+          ),
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            const Icon(Icons.help_outline_rounded, size: 14, color: blue),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(l.plVisualInstr,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontSize: ar ? 13 : 12,
+                      fontWeight: FontWeight.w600,
+                      color: blue)),
             ),
-            child: CustomPaint(painter: _VisualPainter(target)),
+          ]),
+        ),
+        const SizedBox(height: 12),
+        Text(ar ? l.plVisualTarget : l.plVisualTarget.toUpperCase(),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                fontSize: ar ? 11.5 : 10.5,
+                fontWeight: FontWeight.w700,
+                letterSpacing: ar ? 0 : 0.5,
+                color: OmegaPalette.purple)),
+        const SizedBox(height: 12),
+        // .visual-target-card: 2:1, purple/blue tint
+        AspectRatio(
+          aspectRatio: 2,
+          child: Container(
+            key: const Key('visualTargetCard'),
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                  colors: [
+                    OmegaPalette.purple.withValues(alpha: 0.08),
+                    blue.withValues(alpha: 0.08)
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight),
+              borderRadius: t.rXl,
+              border: Border.all(
+                  color: OmegaPalette.purple.withValues(alpha: 0.25),
+                  width: 1.5),
+            ),
+            child: Center(
+              child: SizedBox(
+                width: 160,
+                height: 90,
+                child: CustomPaint(painter: _VisualPainter(target)),
+              ),
+            ),
           ),
         ),
-        const SizedBox(height: 22),
-        GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 10,
-          crossAxisSpacing: 10,
-          childAspectRatio: 1.4,
-          children: [
-            for (var i = 0; i < options.length; i++)
-              _VisualOpt(
-                shape: options[i],
-                state: picked == null
-                    ? _VOpt.idle
-                    : i == correctIdx
-                        ? _VOpt.correct
-                        : picked == i
-                            ? _VOpt.wrong
-                            : _VOpt.idle,
-                onTap: () => _pick(i),
-              ),
-          ],
-        ),
+        const SizedBox(height: 16),
+        for (var r = 0; r < options.length; r += 2)
+          Padding(
+            padding: EdgeInsets.only(top: r == 0 ? 0 : 12),
+            child: Row(children: [
+              for (var i = r; i < r + 2 && i < options.length; i++) ...[
+                if (i > r) const SizedBox(width: 12),
+                Expanded(
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: _VisualOpt(
+                      key: Key('visualOpt$i'),
+                      shape: options[i],
+                      state: picked == null
+                          ? _VOpt.idle
+                          : i == correctIdx
+                              ? _VOpt.correct
+                              : picked == i
+                                  ? _VOpt.wrong
+                                  : _VOpt.idle,
+                      onTap: () => _pick(i),
+                    ),
+                  ),
+                ),
+              ],
+            ]),
+          ),
       ],
     );
   }
@@ -165,36 +220,66 @@ class _VisualGameState extends ConsumerState<VisualGame> {
 
 enum _VOpt { idle, correct, wrong }
 
+/// .visual-opt: square white tile. Correct lifts 3px with a green glow;
+/// wrong is red, shakes once and fades to 70%.
 class _VisualOpt extends StatelessWidget {
   const _VisualOpt(
-      {required this.shape, required this.state, required this.onTap});
+      {super.key,
+      required this.shape,
+      required this.state,
+      required this.onTap});
   final VisualShape shape;
   final _VOpt state;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final border = switch (state) {
-      _VOpt.correct => OmegaPalette.success,
-      _VOpt.wrong => OmegaPalette.error,
-      _VOpt.idle => OmegaPalette.border,
-    };
-    return Material(
-      color: OmegaPalette.card,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: border, width: 2),
-          ),
-          child: CustomPaint(painter: _VisualPainter(shape)),
-        ),
+    final t = context.tokens;
+    final correct = state == _VOpt.correct, wrong = state == _VOpt.wrong;
+    Widget tile = AnimatedContainer(
+      duration: const Duration(milliseconds: 250),
+      curve: const Cubic(0.65, 0, 0.35, 1),
+      transform: Matrix4.translationValues(0, correct ? -3 : 0, 0),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: correct || wrong ? null : Colors.white,
+        gradient: correct
+            ? LinearGradient(colors: [
+                OmegaPalette.success.withValues(alpha: 0.10),
+                OmegaPalette.success.withValues(alpha: 0.05)
+              ], begin: Alignment.topLeft, end: Alignment.bottomRight)
+            : wrong
+                ? LinearGradient(colors: [
+                    OmegaPalette.error.withValues(alpha: 0.10),
+                    OmegaPalette.error.withValues(alpha: 0.05)
+                  ], begin: Alignment.topLeft, end: Alignment.bottomRight)
+                : null,
+        borderRadius: t.rLg,
+        border: Border.all(
+            color: correct
+                ? OmegaPalette.success
+                : wrong
+                    ? OmegaPalette.error
+                    : OmegaPalette.border,
+            width: correct || wrong ? 2.5 : 1.5),
+        boxShadow: correct
+            ? [
+                BoxShadow(
+                    color: OmegaPalette.success.withValues(alpha: 0.25),
+                    blurRadius: 30,
+                    offset: const Offset(0, 12))
+              ]
+            : null,
+      ),
+      child: FractionallySizedBox(
+        widthFactor: 0.7,
+        heightFactor: 0.7,
+        child: CustomPaint(painter: _VisualPainter(shape)),
       ),
     );
+    if (wrong) tile = ShakeOnce(child: Opacity(opacity: 0.7, child: tile));
+    return GestureDetector(
+        behavior: HitTestBehavior.opaque, onTap: onTap, child: tile);
   }
 }
 

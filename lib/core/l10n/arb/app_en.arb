@@ -1038,5 +1038,7 @@
   "plAttemptsLabel": "Attempts",
   "plHint1Label": "Hint 1",
   "plHint2Label": "Hint 2",
-  "plExplainLabel": "Explanation"
+  "plExplainLabel": "Explanation",
+  "plVisualInstr": "Which option matches the target?",
+  "plVisualTarget": "Target"
 }

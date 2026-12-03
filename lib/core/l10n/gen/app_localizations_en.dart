@@ -2542,4 +2542,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plExplainLabel => 'Explanation';
+
+  @override
+  String get plVisualInstr => 'Which option matches the target?';
+
+  @override
+  String get plVisualTarget => 'Target';
 }

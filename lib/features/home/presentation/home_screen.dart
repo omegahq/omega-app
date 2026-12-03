@@ -18,7 +18,6 @@ import 'widgets/memory_card.dart';
 import 'widgets/person_switcher_sheet.dart';
 import 'widgets/trend_chart.dart';
 import 'widgets/daily_checkin_sheet.dart';
-import 'widgets/sleep_stress_prompt.dart';
 import '../../demo/data/demo_mode.dart';
 
 /// Port of home.html, the hub. The three `body[data-view]` experiences are
@@ -51,7 +50,6 @@ class HomeScreen extends ConsumerWidget {
       body: Column(
         children: [
           // Once-a-day sleep & stress survey prompt (renders nothing).
-          const SleepStressPrompt(),
           // Daily "How are you doing today?" sheet (renders nothing).
           const DailyCheckinPrompt(),
           // ---- header -------------------------------------------------

@@ -4316,24 +4316,6 @@ abstract class AppLocalizations {
   /// **'Memories seen'**
   String get mpViewed;
 
-  /// No description provided for @ssPromptTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'How did you sleep?'**
-  String get ssPromptTitle;
-
-  /// No description provided for @ssPromptBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Five quick questions about your sleep and stress, then you get today\'s tips.'**
-  String get ssPromptBody;
-
-  /// No description provided for @ssPromptConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Take the check'**
-  String get ssPromptConfirm;
-
   /// No description provided for @ssTitle.
   ///
   /// In en, this message translates to:

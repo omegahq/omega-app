@@ -4,14 +4,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/gen/app_localizations.dart';
+import '../../../ai_analysis/data/sleep_stress_controller.dart';
+import '../../../ai_analysis/presentation/widgets/sleep_stress_parts.dart';
 import '../../../profile/data/profile_controller.dart';
 import '../../../../core/theme/omega_tokens.dart';
+import '../../../../core/widgets/gradient_button.dart';
+import '../../../demo/data/demo_mode.dart';
 import '../../data/daily_checkin.dart';
 
 /// Invisible home widget: once per calendar day and person, opens the
 /// "How are you doing today?" sheet (prototype shouldShowCheckin, 1.2 s
-/// after load). If another dialog is on top (the sleep & stress prompt) it
-/// waits and tries again, so the two never stack.
+/// after load). The sleep & stress check follows inside the same sheet, on
+/// Continue, so nothing is ever stacked on top of it.
 class DailyCheckinPrompt extends ConsumerStatefulWidget {
   const DailyCheckinPrompt({super.key});
   @override
@@ -67,8 +71,10 @@ class _PromptState extends ConsumerState<DailyCheckinPrompt> {
 }
 
 /// The three questions (sleep, stress, energy), each low / mid / high.
-/// Continue saves the answers, Skip or the close button saves nothing.
-class DailyCheckinSheet extends StatefulWidget {
+/// Continue saves the answers and, once a day, swaps the sheet over to the
+/// sleep & stress check. Skip or the close button closes everything and
+/// saves nothing.
+class DailyCheckinSheet extends ConsumerStatefulWidget {
   const DailyCheckinSheet({super.key, this.name, required this.onSave});
 
   /// Set when a care person is selected: the wording becomes "{name}'s ...".
@@ -76,15 +82,39 @@ class DailyCheckinSheet extends StatefulWidget {
   final void Function(DailyContext) onSave;
 
   @override
-  State<DailyCheckinSheet> createState() => _SheetState();
+  ConsumerState<DailyCheckinSheet> createState() => _SheetState();
 }
 
-class _SheetState extends State<DailyCheckinSheet> {
+class _SheetState extends ConsumerState<DailyCheckinSheet> {
   DailyContext _ctx = const DailyContext();
+  final _sleepAnswers = SleepStressAnswers();
+  bool _sleepStep = false;
+
+  /// Continue: save the answers, then either swap to the sleep check in this
+  /// same sheet (once a day, and only if it has not been done today) or close.
+  Future<void> _continue() async {
+    if (!_ctx.isEmpty) widget.onSave(_ctx);
+    final prefs = ref.read(dataPrefsProvider);
+    final now = DateTime.now();
+    if (SleepStressPromptGate.due(prefs, now)) {
+      // Marked now, so a closed sheet still counts as asked today.
+      await SleepStressPromptGate.markShown(prefs, now);
+      if (!mounted) return;
+      setState(() => _sleepStep = true);
+      return;
+    }
+    if (mounted) Navigator.of(context).pop();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    if (_sleepStep) {
+      return _SleepStep(
+        answers: _sleepAnswers,
+        onClose: () => Navigator.of(context).pop(),
+      );
+    }
     final n = widget.name;
     final t = context.tokens;
     final qs = [
@@ -217,10 +247,7 @@ class _SheetState extends State<DailyCheckinSheet> {
                 children: [
                   GestureDetector(
                     key: const Key('ciContinue'),
-                    onTap: () {
-                      if (!_ctx.isEmpty) widget.onSave(_ctx);
-                      Navigator.of(context).pop();
-                    },
+                    onTap: _continue,
                     child: Container(
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 15),
@@ -362,6 +389,143 @@ class _Question extends StatelessWidget {
             ],
           ]),
         ],
+      ),
+    );
+  }
+}
+
+/// Step two of the same sheet: the sleep & stress check, the same questions
+/// and report as the standalone screen (sleep_stress_parts.dart).
+class _SleepStep extends ConsumerStatefulWidget {
+  const _SleepStep({required this.answers, required this.onClose});
+  final SleepStressAnswers answers;
+  final VoidCallback onClose;
+
+  @override
+  ConsumerState<_SleepStep> createState() => _SleepStepState();
+}
+
+class _SleepStepState extends ConsumerState<_SleepStep> {
+  bool _showResult = false;
+
+  void _submit() =>
+      ref.read(sleepStressProvider.notifier).submit(widget.answers.toSurvey());
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final t = context.tokens;
+    ref.listen(sleepStressProvider, (prev, next) {
+      if (prev?.busy == true &&
+          !next.busy &&
+          !next.failed &&
+          next.report != null) {
+        setState(() => _showResult = true);
+      }
+    });
+    final st = ref.watch(sleepStressProvider);
+    final showResult = _showResult && st.report != null;
+
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.92),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 44,
+              height: 5,
+              margin: const EdgeInsets.only(top: 12, bottom: 8),
+              decoration: BoxDecoration(
+                  color: OmegaPalette.border,
+                  borderRadius: BorderRadius.circular(99)),
+            ),
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(22, 6, 22, 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(l.ssTitle,
+                        key: const Key('ssTitle'),
+                        style: const TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w800,
+                            color: OmegaPalette.navy,
+                            height: 1.25)),
+                  ),
+                  InkWell(
+                    key: const Key('ssClose'),
+                    customBorder: const CircleBorder(),
+                    onTap: widget.onClose,
+                    child: Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: OmegaPalette.primary.withValues(alpha: 0.08)),
+                      child: const Icon(Icons.close,
+                          size: 15, color: OmegaPalette.slate),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Flexible(
+              child: showResult
+                  ? SleepStressResultView(report: st.report!)
+                  : ListView(
+                      shrinkWrap: true,
+                      padding: const EdgeInsets.fromLTRB(22, 4, 22, 12),
+                      children: [
+                        Text(l.ssIntro,
+                            style: const TextStyle(
+                                fontSize: 13,
+                                color: OmegaPalette.slate,
+                                height: 1.5)),
+                        const SizedBox(height: 14),
+                        if (st.failed) ...[
+                          const SleepStressFailedNotice(),
+                          const SizedBox(height: 14),
+                        ],
+                        SleepStressQuestions(answers: widget.answers),
+                        const SizedBox(height: 14),
+                        Text(l.ssEnglishNote,
+                            style: const TextStyle(
+                                fontSize: 11.5, color: OmegaPalette.slate)),
+                      ],
+                    ),
+            ),
+            Container(
+              padding: const EdgeInsets.fromLTRB(22, 12, 22, 14),
+              decoration: const BoxDecoration(
+                  border: Border(top: BorderSide(color: Color(0x80E2E8F0)))),
+              child: showResult
+                  ? GestureDetector(
+                      key: const Key('ssDone'),
+                      onTap: widget.onClose,
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(vertical: 15),
+                        decoration: BoxDecoration(
+                            gradient: t.brandGradient, borderRadius: t.rMd),
+                        alignment: Alignment.center,
+                        child: Text(l.ssDone,
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w600)),
+                      ),
+                    )
+                  : GradientButton(
+                      label: l.ssSubmit,
+                      loading: st.busy,
+                      onPressed: st.busy ? null : _submit,
+                    ),
+            ),
+          ],
+        ),
       ),
     );
   }

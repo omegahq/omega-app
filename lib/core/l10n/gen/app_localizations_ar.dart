@@ -2192,16 +2192,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mpViewed => 'ذكريات اتشافت';
 
   @override
-  String get ssPromptTitle => 'كيف كان نومك؟';
-
-  @override
-  String get ssPromptBody =>
-      'خمس أسئلة سريعة عن نومك وتوترك، وبعدها تحصل على نصائح اليوم.';
-
-  @override
-  String get ssPromptConfirm => 'ابدأ الفحص';
-
-  @override
   String get ssTitle => 'فحص النوم والتوتر';
 
   @override

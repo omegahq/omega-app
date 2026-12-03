@@ -2233,16 +2233,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mpViewed => 'Memories seen';
 
   @override
-  String get ssPromptTitle => 'How did you sleep?';
-
-  @override
-  String get ssPromptBody =>
-      'Five quick questions about your sleep and stress, then you get today\'s tips.';
-
-  @override
-  String get ssPromptConfirm => 'Take the check';
-
-  @override
   String get ssTitle => 'Sleep & stress check';
 
   @override

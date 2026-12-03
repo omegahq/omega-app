@@ -159,7 +159,7 @@ void main() {
         prefs.getString('sleep_stress_report_v1'), contains('"score":85'));
   });
 
-  testWidgets('home shows the daily prompt once, then not again',
+  testWidgets('the sleep check rides on the daily check-in, once a day',
       (tester) async {
     // English home cards overflow a 375pt-wide phone; use a tablet width.
     tester.view.physicalSize = const Size(900, 1800);
@@ -179,12 +179,21 @@ void main() {
     await tester.pumpAndSettle();
     final c = ProviderScope.containerOf(tester.element(find.byType(OmegaApp)));
     c.read(routerProvider).go('/home');
-    await tester.pumpAndSettle();
-    expect(find.text('How did you sleep?'), findsOneWidget);
-    expect(prefs.getString(SleepStressPromptGate.key), isNotNull);
-    // Dismiss; it does not come back on a rebuild.
-    await tester.tap(find.text('Cancel'));
-    await tester.pumpAndSettle();
+    // The sheet opens 1.2 s after the home screen is built.
+    for (var i = 0; i < 25; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    // No sleep dialog on its own: the check-in sheet comes first.
     expect(find.text('How did you sleep?'), findsNothing);
+    expect(find.byKey(const Key('ciTitle')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('ciContinue')));
+    await tester.pumpAndSettle();
+    // Continue turns the same sheet into the sleep check.
+    expect(find.byKey(const Key('ssTitle')), findsOneWidget);
+    expect(prefs.getString(SleepStressPromptGate.key), isNotNull);
+    await tester.tap(find.byKey(const Key('ssClose')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('ssTitle')), findsNothing);
+    expect(find.byKey(const Key('ciTitle')), findsNothing);
   });
 }

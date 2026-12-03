@@ -2482,4 +2482,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String wpFor(String name) {
     return 'لـ $name';
   }
+
+  @override
+  String get pgDailyChartTitle => 'التقدم اليومي';
 }

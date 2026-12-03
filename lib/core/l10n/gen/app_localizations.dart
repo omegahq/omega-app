@@ -4843,6 +4843,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For {name}'**
   String wpFor(String name);
+
+  /// No description provided for @pgDailyChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Progress'**
+  String get pgDailyChartTitle;
 }
 
 class _AppLocalizationsDelegate

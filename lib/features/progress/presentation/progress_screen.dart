@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show listEquals;
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -107,6 +109,20 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
               )),
           const SizedBox(height: 14),
           FadeUp(delayMs: 300, durationMs: 500, child: _stats(context, l, d)),
+          if (d.dailyAccuracy.any((v) => v != null)) ...[
+            const SizedBox(height: 18),
+            FlowSectionHead(l.pgDailyChartTitle, delayMs: 350),
+            const SizedBox(height: 10),
+            FadeUp(
+              delayMs: 450,
+              durationMs: 500,
+              child: _ChartCard(
+                  key: const Key('dailyChart'),
+                  values: d.dailyAccuracy,
+                  labels: _dayLabels(context, d.dailyAccuracy.length),
+                  ar: ar),
+            ),
+          ],
           if (d.weeklyAccuracy.isNotEmpty) ...[
             const SizedBox(height: 18),
             FlowSectionHead(l.pgChartSectionTitle, delayMs: 400),
@@ -115,8 +131,12 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
               delayMs: 500,
               durationMs: 500,
               child: _ChartCard(
+                  key: const Key('chartCard'),
                   values: d.weeklyAccuracy,
-                  weekLabel: l.pgWeekLabel,
+                  labels: [
+                    for (var i = 0; i < d.weeklyAccuracy.length; i++)
+                      '${l.pgWeekLabel} ${i + 1}'
+                  ],
                   ar: ar),
             ),
           ],
@@ -178,6 +198,17 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
         ],
       ),
     );
+  }
+
+  /// Short weekday names for the last [n] days, today last.
+  List<String> _dayLabels(BuildContext context, int n) {
+    final locale = Localizations.localeOf(context).toString();
+    final today = DateTime.now();
+    return [
+      for (var i = n - 1; i >= 0; i--)
+        DateFormat.E(locale).format(
+            DateTime(today.year, today.month, today.day - i, 12)),
+    ];
   }
 
   Widget _stats(BuildContext context, AppLocalizations l, ProgressData d) {
@@ -836,9 +867,14 @@ class _SkillBarState extends State<_SkillBar> {
 /// .chart-card: xl radius, 4px gradient bar on top, animated line chart.
 class _ChartCard extends StatefulWidget {
   const _ChartCard(
-      {required this.values, required this.weekLabel, required this.ar});
-  final List<int> values;
-  final String weekLabel;
+      {super.key,
+      required this.values,
+      required this.labels,
+      required this.ar});
+
+  /// One value per point; null is an empty period (a gap in the line).
+  final List<int?> values;
+  final List<String> labels;
   final bool ar;
   @override
   State<_ChartCard> createState() => _ChartCardState();
@@ -860,7 +896,6 @@ class _ChartCardState extends State<_ChartCard>
   @override
   Widget build(BuildContext context) {
     return Container(
-      key: const Key('chartCard'),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: context.tokens.rXl,
@@ -893,9 +928,9 @@ class _ChartCardState extends State<_ChartCard>
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
               child: Row(children: [
-                for (var i = 0; i < widget.values.length; i++)
+                for (var i = 0; i < widget.labels.length; i++)
                   Expanded(
-                    child: Text('${widget.weekLabel} ${i + 1}',
+                    child: Text(widget.labels[i],
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             fontSize: widget.ar ? 10.5 : 9.5,
@@ -1048,7 +1083,7 @@ class _ReassessCardState extends State<_ReassessCard>
 /// then the value labels. [t] is seconds since the card appeared.
 class _ChartPainter extends CustomPainter {
   _ChartPainter(this.values, this.t);
-  final List<int> values;
+  final List<int?> values;
   final double t;
 
   static double _ease(double v) => const Cubic(0.65, 0, 0.35, 1).transform(v.clamp(0.0, 1.0));
@@ -1076,34 +1111,54 @@ class _ChartPainter extends CustomPainter {
 
     final n = values.length;
     final stepX = n == 1 ? 0.0 : (300 - padX * 2) / (n - 1);
-    final pts = <Offset>[
+    final pts = <Offset?>[
       for (var i = 0; i < n; i++)
-        pt(
-          n == 1 ? 150 : padX + i * stepX,
-          140 - padY - (values[i].clamp(0, 100) / 100) * (140 - padY * 2),
-        ),
+        values[i] == null
+            ? null
+            : pt(
+                n == 1 ? 150 : padX + i * stepX,
+                140 -
+                    padY -
+                    (values[i]!.clamp(0, 100) / 100) * (140 - padY * 2),
+              ),
     ];
     final baseY = (140 - padY) * sy;
 
+    // Runs of consecutive non-empty periods. An empty period breaks the
+    // line; a run of one is just a dot.
+    final runs = <List<Offset>>[];
+    var cur = <Offset>[];
+    for (final p in pts) {
+      if (p == null) {
+        if (cur.isNotEmpty) runs.add(cur);
+        cur = <Offset>[];
+      } else {
+        cur.add(p);
+      }
+    }
+    if (cur.isNotEmpty) runs.add(cur);
+
     // area: fades in at 1.8 s (0.8 s)
     final areaT = ((t - 1.3) / 0.8).clamp(0.0, 1.0);
-    if (areaT > 0 && n > 1) {
-      final area = Path()
-        ..moveTo(pts.first.dx, baseY)
-        ..addPolygon(pts, false)
-        ..lineTo(pts.last.dx, baseY)
-        ..close();
-      canvas.drawPath(
-          area,
-          Paint()
-            ..shader = LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                OmegaPalette.primary.withValues(alpha: 0.22 * areaT),
-                OmegaPalette.primary.withValues(alpha: 0),
-              ],
-            ).createShader(Rect.fromLTWH(0, 0, size.width, size.height)));
+    if (areaT > 0) {
+      final areaPaint = Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            OmegaPalette.primary.withValues(alpha: 0.22 * areaT),
+            OmegaPalette.primary.withValues(alpha: 0),
+          ],
+        ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
+      for (final run in runs) {
+        if (run.length < 2) continue;
+        final area = Path()
+          ..moveTo(run.first.dx, baseY)
+          ..addPolygon(run, false)
+          ..lineTo(run.last.dx, baseY)
+          ..close();
+        canvas.drawPath(area, areaPaint);
+      }
     }
 
     final lineShader = const LinearGradient(colors: [
@@ -1114,8 +1169,11 @@ class _ChartPainter extends CustomPainter {
 
     // line: draws over 1.6 s from 0.2 s
     final lineT = _ease((t - 0.2) / 1.6);
-    if (n > 1 && lineT > 0) {
-      final full = Path()..addPolygon(pts, false);
+    if (lineT > 0) {
+      final full = Path();
+      for (final run in runs) {
+        if (run.length >= 2) full.addPolygon(run, false);
+      }
       final partial = Path();
       for (final m in full.computeMetrics()) {
         partial.addPath(m.extractPath(0, m.length * lineT), Offset.zero);
@@ -1130,14 +1188,24 @@ class _ChartPainter extends CustomPainter {
             ..strokeJoin = StrokeJoin.round);
     }
 
-    // dots pop in 0.2 s apart starting 0.3 s; values fade in from 1.5 s
+    // dots pop in 0.2 s apart starting 0.3 s; values fade in from 1.5 s.
+    // An empty period gets a small faint dot on the baseline.
     for (var i = 0; i < n; i++) {
       final dt = ((t - (0.3 + 0.2 * i)) / 0.5).clamp(0.0, 1.0);
+      final p = pts[i];
+      if (p == null) {
+        if (dt > 0) {
+          final x = (n == 1 ? 150 : padX + i * stepX) * sx;
+          canvas.drawCircle(Offset(x, baseY), 2,
+              Paint()..color = OmegaPalette.slate.withValues(alpha: 0.25 * dt));
+        }
+        continue;
+      }
       if (dt > 0) {
         final r = dt < 0.6 ? 5 * (dt / 0.6) : 5 - 1.5 * ((dt - 0.6) / 0.4);
-        canvas.drawCircle(pts[i], r, Paint()..color = Colors.white);
+        canvas.drawCircle(p, r, Paint()..color = Colors.white);
         canvas.drawCircle(
-            pts[i],
+            p,
             r,
             Paint()
               ..shader = lineShader
@@ -1157,11 +1225,11 @@ class _ChartPainter extends CustomPainter {
           textDirection: TextDirection.ltr,
         )..layout();
         tp.paint(canvas,
-            Offset(pts[i].dx - tp.width / 2, pts[i].dy - 8 * sy - tp.height + 2));
+            Offset(p.dx - tp.width / 2, p.dy - 8 * sy - tp.height + 2));
       }
     }
   }
 
   @override
-  bool shouldRepaint(_ChartPainter o) => o.values != values || o.t != t;
+  bool shouldRepaint(_ChartPainter o) => !listEquals(o.values, values) || o.t != t;
 }

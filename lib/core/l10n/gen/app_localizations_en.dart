@@ -2524,4 +2524,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String wpFor(String name) {
     return 'For $name';
   }
+
+  @override
+  String get pgDailyChartTitle => 'Daily Progress';
 }

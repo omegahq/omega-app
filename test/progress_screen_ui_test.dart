@@ -102,4 +102,35 @@ void main() {
     expect(find.byKey(const Key('reassessCard')), findsOneWidget);
     expect(find.byType(ListView), findsNothing);
   });
+
+  testWidgets('daily chart sits above the weekly chart, with weekday labels',
+      (t) async {
+    await _pump(t, _rows());
+    expect(find.byKey(const Key('dailyChart')), findsOneWidget);
+    expect(find.text('Daily Progress'), findsOneWidget);
+    final daily = t.getTopLeft(find.byKey(const Key('dailyChart'))).dy;
+    final weekly = t.getTopLeft(find.byKey(const Key('chartCard'))).dy;
+    expect(daily, lessThan(weekly));
+    // seven weekday labels, today's last
+    final today = DateTime.now();
+    final names = [
+      for (var i = 6; i >= 0; i--)
+        ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+            [DateTime(today.year, today.month, today.day - i).weekday - 1],
+    ];
+    for (final n in names.toSet()) {
+      expect(find.text(n), findsWidgets);
+    }
+  });
+
+  testWidgets('no sessions in the last 7 days: no daily chart, weekly stays',
+      (t) async {
+    final old = DateTime.now().subtract(const Duration(days: 20));
+    await _pump(t, [
+      SessionRow(
+          skill: 'memory', score: 1, accuracy: 60, minutes: 5, playedAt: old)
+    ]);
+    expect(find.byKey(const Key('dailyChart')), findsNothing);
+    expect(find.byKey(const Key('chartCard')), findsOneWidget);
+  });
 }

@@ -800,5 +800,6 @@
   "levelUpToast": "ترقية مستوى!",
   "wpSettingsLabel": "الخطة الأسبوعية",
   "wpSettingsValue": "أيام التدريب والوقت اليومي",
-  "wpFor": "لـ {name}"
+  "wpFor": "لـ {name}",
+  "pgDailyChartTitle": "التقدم اليومي"
 }

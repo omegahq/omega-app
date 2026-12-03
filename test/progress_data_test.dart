@@ -101,4 +101,24 @@ void main() {
     expect(d.totalSessions, 2);
     expect(d.totalMinutes, 30);
   });
+
+  test('daily accuracy: last 7 days, today last, empty days are null', () {
+    final now = DateTime(2026, 12, 3, 20);
+    SessionRow row(int daysAgo, int acc) => SessionRow(
+        skill: 'memory',
+        score: 0,
+        accuracy: acc,
+        minutes: 5,
+        playedAt: DateTime(2026, 12, 3 - daysAgo, 9));
+    final d = trailingDailyAccuracy([
+      row(0, 80),
+      row(0, 60), // two sessions today average to 70
+      row(2, 50),
+      row(6, 90), // oldest day in the window
+      row(7, 10), // outside the window
+    ], now: now);
+    expect(d, [90, null, null, null, 50, null, 70]);
+    expect(trailingDailyAccuracy(const [], now: now), everyElement(isNull));
+    expect(computeProgress([row(0, 80)], now: now).dailyAccuracy.last, 80);
+  });
 }

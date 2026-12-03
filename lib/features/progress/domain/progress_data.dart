@@ -48,6 +48,7 @@ class ProgressData {
     required this.skills,
     required this.weeklyAccuracy,
     required this.history,
+    this.dailyAccuracy = const [],
   });
   final int totalSessions, totalMinutes, streak, avgImprove;
   final List<SkillProgress> skills;
@@ -55,6 +56,10 @@ class ProgressData {
   /// Average accuracy per week, oldest first, at most [weeks] entries.
   final List<int> weeklyAccuracy;
   final List<HistoryItem> history;
+
+  /// Average accuracy for each of the last 7 calendar days, oldest first,
+  /// today last. A day with no sessions is null (a gap, not a zero).
+  final List<int?> dailyAccuracy;
 
   static const empty = ProgressData(
     totalSessions: 0,
@@ -144,6 +149,7 @@ ProgressData computeProgress(List<SessionRow> sessions,
     skills: skills,
     weeklyAccuracy: weeklyAccuracy,
     history: history,
+    dailyAccuracy: trailingDailyAccuracy(sessions, now: now),
   );
 }
 
@@ -162,6 +168,26 @@ List<int?> trailingWeeklyAccuracy(List<SessionRow> sessions,
     final back = (thisWeek.difference(ws).inHours / (24 * 7)).round();
     if (back < 0 || back >= weeks) continue;
     buckets[weeks - 1 - back].add(s.accuracy);
+  }
+  return [
+    for (final b in buckets)
+      b.isEmpty ? null : (b.fold<int>(0, (a, v) => a + v) / b.length).round(),
+  ];
+}
+
+/// Average accuracy for each of the last [days] calendar days (oldest first,
+/// today last). A day with no sessions is null, so the chart shows a gap
+/// instead of invented data.
+List<int?> trailingDailyAccuracy(List<SessionRow> sessions,
+    {int days = 7, DateTime? now}) {
+  final n = _day(now ?? DateTime.now());
+  final buckets = List<List<int>>.generate(days, (_) => []);
+  for (final s in sessions) {
+    final d = _day(s.playedAt);
+    // Whole days back (rounded to absorb DST shifts).
+    final back = (n.difference(d).inHours / 24).round();
+    if (back < 0 || back >= days) continue;
+    buckets[days - 1 - back].add(s.accuracy);
   }
   return [
     for (final b in buckets)

@@ -1032,5 +1032,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "pgDailyChartTitle": "Daily Progress"
 }

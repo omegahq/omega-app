@@ -132,6 +132,36 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                     ),
                   ]),
+                  if (profile.isAdmin) ...[
+                    const SizedBox(height: 22),
+                    SettingsSectionTitle(l.stSectionAdmin),
+                    SettingsCardGroup(children: [
+                      SettingRow(
+                        key: const ValueKey('admin-question-bank'),
+                        icon: Icons.quiz_outlined,
+                        iconColors: const [Color(0xFF0E9487), Color(0xFF3B82F6)],
+                        label: l.aqSettingsLabel,
+                        value: l.aqSettingsValue,
+                        onTap: () => context.push(Routes.adminQuestions),
+                      ),
+                      SettingRow(
+                        key: const ValueKey('demo-mode'),
+                        icon: Icons.slideshow_outlined,
+                        iconColors: const [Color(0xFF3B82F6), Color(0xFF2EC4B6)],
+                        label: l.demoModeTitle,
+                        value: l.demoModeSub,
+                        onTap: () => ref
+                            .read(appSettingsProvider.notifier)
+                            .setDemoMode(!settings.demoMode),
+                        trailing: SettingsToggle(
+                          on: settings.demoMode,
+                          onChanged: (v) => ref
+                              .read(appSettingsProvider.notifier)
+                              .setDemoMode(v),
+                        ),
+                      ),
+                    ]),
+                  ],
                   const SizedBox(height: 22),
                 SettingsSectionTitle(l.stSectionAccount),
                   Container(

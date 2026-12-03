@@ -8,7 +8,6 @@ import '../../../core/theme/omega_tokens.dart';
 import '../../../core/widgets/omega_scaffold.dart';
 import '../../../core/widgets/profile_avatar.dart';
 import '../../../core/widgets/top_bar.dart';
-import '../../../core/state/app_settings.dart';
 import '../../profile/data/profile_controller.dart';
 import '../../profile/domain/models.dart';
 import '../domain/session_plan.dart';
@@ -152,29 +151,6 @@ class HomeScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(22, 4, 22, 40),
               children: [
                 ..._content(context, ref, profile, mode, shownName),
-                if (profile.isAdmin) ...[
-                  const SizedBox(height: 14),
-                  _QuickButton(
-                    icon: Icons.quiz_outlined,
-                    title: l.aqSettingsLabel,
-                    sub: l.aqSettingsValue,
-                    onTap: () => context.push(Routes.adminQuestions),
-                  ),
-                  const SizedBox(height: 10),
-                  _QuickButton(
-                    key: const ValueKey('demo-mode'),
-                    icon: Icons.slideshow_outlined,
-                    title: l.demoModeTitle,
-                    sub: l.demoModeSub,
-                    trailing: Switch(
-                      value: ref.watch(appSettingsProvider.select((s) => s.demoMode)),
-                      onChanged: (v) =>
-                          ref.read(appSettingsProvider.notifier).setDemoMode(v),
-                    ),
-                    onTap: () => ref.read(appSettingsProvider.notifier).setDemoMode(
-                        !ref.read(appSettingsProvider).demoMode),
-                  ),
-                ],
               ],
             ),
           ),
@@ -321,8 +297,7 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _QuickButton extends StatelessWidget {
-  const _QuickButton({super.key, required this.icon, required this.title, required this.sub, required this.onTap, this.trailing});
-  final Widget? trailing;
+  const _QuickButton({required this.icon, required this.title, required this.sub, required this.onTap});
   final IconData icon;
   final String title;
   final String sub;
@@ -363,7 +338,6 @@ class _QuickButton extends StatelessWidget {
                   ],
                 ),
               ),
-              if (trailing != null) trailing!,
             ],
           ),
         ),

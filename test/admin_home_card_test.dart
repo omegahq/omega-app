@@ -26,32 +26,32 @@ Future<ProviderContainer> _boot(WidgetTester tester, String role) async {
   return ProviderScope.containerOf(tester.element(find.byType(OmegaApp)));
 }
 
+Future<void> _openSettings(WidgetTester tester, ProviderContainer c) async {
+  c.read(routerProvider).go('/settings');
+  await tester.pump(const Duration(milliseconds: 100));
+  await tester.pump(const Duration(milliseconds: 500));
+}
+
 void main() {
-  testWidgets('admins get the question bank card on home', (tester) async {
-    await _boot(tester, 'admin');
-    expect(find.text('بنك الأسئلة'), findsOneWidget);
-    await tester.tap(find.text('بنك الأسئلة'));
+  testWidgets('admins get the question bank row in Settings, not on home',
+      (tester) async {
+    final c = await _boot(tester, 'admin');
+    expect(find.text('بنك الأسئلة'), findsNothing);
+    await _openSettings(tester, c);
+    await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('admin-question-bank')), 200);
+    await tester.tap(find.byKey(const ValueKey('admin-question-bank')));
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byType(AdminQuestionsScreen), findsOneWidget);
   });
 
-  testWidgets('other users do not see it, and settings no longer has it',
+  testWidgets('other users see no admin rows in Settings or on home',
       (tester) async {
     final c = await _boot(tester, 'user');
     expect(find.text('بنك الأسئلة'), findsNothing);
-    c.read(routerProvider).go('/settings');
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.pump(const Duration(milliseconds: 500));
+    await _openSettings(tester, c);
     expect(find.text('بنك الأسئلة'), findsNothing);
-  });
-
-  testWidgets('settings has no question bank row even for admins',
-      (tester) async {
-    final c = await _boot(tester, 'admin');
-    c.read(routerProvider).go('/settings');
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('بنك الأسئلة'), findsNothing);
+    expect(find.byKey(const ValueKey('demo-mode')), findsNothing);
   });
 }

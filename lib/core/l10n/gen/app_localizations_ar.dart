@@ -842,7 +842,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wsPaymentStub => 'شاشة الدفع غير متاحة في هذه النسخة بعد.';
 
   @override
-  String get stSectionAdmin => 'بيانات المسؤول';
+  String get stSectionAdmin => 'المسؤول';
 
   @override
   String get stSectionPeople => 'الأشخاص الذين أعتني بهم';

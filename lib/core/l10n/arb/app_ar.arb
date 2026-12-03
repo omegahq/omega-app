@@ -265,7 +265,7 @@
   "wsSessionsLabel": "الجلسات",
   "wsMinutesLabel": "الوقت الإجمالي",
   "wsPaymentStub": "شاشة الدفع غير متاحة في هذه النسخة بعد.",
-  "stSectionAdmin": "بيانات المسؤول",
+  "stSectionAdmin": "المسؤول",
   "stSectionPeople": "الأشخاص الذين أعتني بهم",
   "stSectionApp": "إعدادات التطبيق",
   "stSectionAccount": "الحساب",

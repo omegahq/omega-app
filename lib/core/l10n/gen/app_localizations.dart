@@ -1691,7 +1691,7 @@ abstract class AppLocalizations {
   /// No description provided for @stSectionAdmin.
   ///
   /// In en, this message translates to:
-  /// **'Admin Profile'**
+  /// **'Admin'**
   String get stSectionAdmin;
 
   /// No description provided for @stSectionPeople.

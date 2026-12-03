@@ -335,7 +335,7 @@
   "wsSessionsLabel": "Sessions",
   "wsMinutesLabel": "Total Time",
   "wsPaymentStub": "The payment screen is not part of this build yet.",
-  "stSectionAdmin": "Admin Profile",
+  "stSectionAdmin": "Admin",
   "stSectionPeople": "People I Care For",
   "stSectionApp": "App Settings",
   "stSectionAccount": "Account",

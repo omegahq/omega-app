@@ -852,7 +852,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The payment screen is not part of this build yet.';
 
   @override
-  String get stSectionAdmin => 'Admin Profile';
+  String get stSectionAdmin => 'Admin';
 
   @override
   String get stSectionPeople => 'People I Care For';

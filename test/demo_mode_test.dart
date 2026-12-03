@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omega_app/app.dart';
+import 'package:omega_app/core/router/app_router.dart';
 import 'package:omega_app/core/state/prefs.dart';
 import 'package:omega_app/core/state/app_settings.dart';
 import 'package:omega_app/features/demo/data/demo_mode.dart';
@@ -40,18 +41,22 @@ void main() {
     expect({for (final m in demoMemories) m.id}.length, 12);
   });
 
-  testWidgets('admin sees the Demo mode switch, and it turns demo mode on',
+  testWidgets('admin sees the Demo mode row in Settings, and it turns demo mode on',
       (tester) async {
     final c = await _boot(tester, 'admin');
     expect(c.read(demoModeActiveProvider), isFalse);
+    expect(find.byKey(const ValueKey('demo-mode')), findsNothing); // not on home
+    c.read(routerProvider).go('/settings');
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 500));
     final tile = find.byKey(const ValueKey('demo-mode'));
+    await tester.scrollUntilVisible(tile, 200);
     expect(tile, findsOneWidget);
     await tester.tap(tile);
     await tester.pump(const Duration(milliseconds: 100));
     expect(c.read(appSettingsProvider).demoMode, isTrue);
     expect(c.read(demoModeActiveProvider), isTrue);
-    expect(find.byType(Switch), findsOneWidget);
-  });
+      });
 
   testWidgets('regular users have no switch and demo mode never applies',
       (tester) async {

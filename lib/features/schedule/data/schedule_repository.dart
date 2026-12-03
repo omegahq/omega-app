@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/network/supabase_client.dart';
+import '../../demo/data/demo_mode.dart';
 
 /// Persists the weekly schedule to the `schedules` table (one row per
 /// subject, upserted). The screen still computes the plan locally from the
@@ -49,4 +49,4 @@ class ScheduleRepository {
 }
 
 final scheduleRepositoryProvider =
-    Provider<ScheduleRepository>((ref) => ScheduleRepository(ref.watch(supabaseProvider)));
+    Provider<ScheduleRepository>((ref) => ScheduleRepository(ref.watch(dataClientProvider)));

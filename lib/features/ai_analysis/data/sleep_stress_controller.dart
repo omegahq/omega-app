@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../core/state/prefs.dart';
 import '../domain/sleep_stress.dart';
 import 'ai_analysis_repository.dart';
+import '../../demo/data/demo_mode.dart';
 
 /// Once-per-calendar-day gating for the home-screen survey prompt, stored in
 /// SharedPreferences as a yyyy-MM-dd stamp of the last day it was shown. A
@@ -55,7 +55,7 @@ class SleepStressController extends Notifier<SleepStressState> {
 
   @override
   SleepStressState build() {
-    final raw = ref.read(sharedPrefsProvider).getString(_reportKey);
+    final raw = ref.read(dataPrefsProvider).getString(_reportKey);
     if (raw == null) return const SleepStressState();
     try {
       final j = jsonDecode(raw) as Map<String, dynamic>;
@@ -82,7 +82,7 @@ class SleepStressController extends Notifier<SleepStressState> {
     }
     final date = SleepStressPromptGate.stamp(DateTime.now());
     state = SleepStressState(report: r, date: date);
-    await ref.read(sharedPrefsProvider).setString(
+    await ref.read(dataPrefsProvider).setString(
         _reportKey, jsonEncode({'date': date, 'report': r.toJson()}));
   }
 }

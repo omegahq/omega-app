@@ -8,12 +8,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/audio/sound.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
-import '../../../core/state/prefs.dart';
 import '../../../core/theme/omega_tokens.dart';
 import '../../../core/widgets/gradient_button.dart';
 import '../../ai_analysis/presentation/widgets/flow_bits.dart';
 import '../../home/presentation/widgets/home_cards.dart';
 import '../domain/exercise_models.dart';
+import '../../demo/data/demo_mode.dart';
 
 final _rng = Random();
 int _rnd(int min, int max) => min + _rng.nextInt(max - min + 1);
@@ -34,7 +34,7 @@ class SessionCompleteScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final t = context.tokens;
-    final prefs = ref.read(sharedPrefsProvider);
+    final prefs = ref.watch(dataPrefsProvider);
     final history = ref.read(exerciseHistoryStoreProvider);
     final queueStore = ref.read(workoutQueueStoreProvider);
 

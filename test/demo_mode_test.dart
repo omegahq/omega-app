@@ -7,7 +7,11 @@ import 'package:omega_app/core/router/app_router.dart';
 import 'package:omega_app/core/state/prefs.dart';
 import 'package:omega_app/features/ai_analysis/data/sleep_stress_controller.dart';
 import 'package:omega_app/core/state/app_settings.dart';
+import 'package:omega_app/features/demo/data/demo_data.dart';
 import 'package:omega_app/features/demo/data/demo_mode.dart';
+import 'package:omega_app/features/exercise/domain/exercise_models.dart';
+import 'package:omega_app/features/memory_bank/data/memory_bank_controller.dart';
+import 'package:omega_app/features/progress/data/progress_provider.dart';
 import 'package:omega_app/features/demo/domain/demo_memories.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -68,5 +72,34 @@ void main() {
     expect(find.byKey(const ValueKey('demo-mode')), findsNothing);
     c.read(appSettingsProvider.notifier).setDemoMode(true);
     expect(c.read(demoModeActiveProvider), isFalse);
+  });
+
+  testWidgets('demo mode: static data, and nothing reaches the real prefs',
+      (tester) async {
+    final c = await _boot(tester, 'admin');
+    final real = c.read(sharedPrefsProvider);
+    c.read(appSettingsProvider.notifier).setDemoMode(true);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(c.read(demoModeActiveProvider), isTrue);
+    // memories: the 12 prototype ones only
+    expect((await c.read(memoryItemsProvider.future)).length, 12);
+    // progress sessions: the sample rows (13 exercises over 5 days)
+    expect((await c.read(progressSessionsProvider.future)).length, 13);
+    // skill scores: the sample ones
+    expect(c.read(effectiveProfileProvider).skillScores['memory'], 82);
+    expect(demoProgressData().weeklyAccuracy, [45, 58, 70, 82]);
+    expect(demoProgressData().totalSessions, 15);
+    expect(demoProgressData().streak, 7);
+    // a write goes to the throwaway store, not the real one
+    final before = real.getKeys().toSet();
+    c.read(exerciseHistoryStoreProvider).saveSessionLog(
+        skill: 'memory', score: 1, accuracy: 50, minutes: 1);
+    c.read(exerciseHistoryStoreProvider).saveExerciseResult('memory', 50, 1);
+    expect(real.getKeys().toSet(), before);
+    expect(real.getString('omega_session_log'), isNull);
+    // turning demo off brings the real (empty) data back
+    c.read(appSettingsProvider.notifier).setDemoMode(false);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(c.read(exerciseHistoryStoreProvider).sessionLog(), isEmpty);
   });
 }

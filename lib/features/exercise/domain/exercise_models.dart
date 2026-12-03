@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../core/state/prefs.dart';
+import '../../demo/data/demo_mode.dart';
 
 /// One entry in today's workout queue (port of the items stored in
 /// `omega_workout_queue` by exercise-instructions.html).
@@ -111,7 +111,7 @@ class WorkoutQueueStore {
 }
 
 final workoutQueueStoreProvider = Provider<WorkoutQueueStore>(
-    (ref) => WorkoutQueueStore(ref.read(sharedPrefsProvider)));
+    (ref) => WorkoutQueueStore(ref.watch(dataPrefsProvider)));
 
 /// A single round outcome, appended to `omega_history_<skill>` exactly like
 /// the prototype's saveRoundResult() (last 20 days kept).
@@ -266,4 +266,4 @@ class ExerciseHistoryStore {
 }
 
 final exerciseHistoryStoreProvider = Provider<ExerciseHistoryStore>(
-    (ref) => ExerciseHistoryStore(ref.read(sharedPrefsProvider)));
+    (ref) => ExerciseHistoryStore(ref.watch(dataPrefsProvider)));

@@ -19,6 +19,7 @@ import 'widgets/person_switcher_sheet.dart';
 import 'widgets/trend_chart.dart';
 import 'widgets/daily_checkin_sheet.dart';
 import 'widgets/sleep_stress_prompt.dart';
+import '../../demo/data/demo_mode.dart';
 
 /// Port of home.html, the hub. The three `body[data-view]` experiences are
 /// driven by [viewModeProvider]; the Theme (incl. OmegaTokens) is swapped by
@@ -38,7 +39,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final profile = ref.watch(profileProvider);
+    final profile = ref.watch(effectiveProfileProvider);
     final mode = ref.watch(viewModeProvider);
     final person = profile.currentPerson;
     final isCaregiver = profile.isCaregiver && person != null;

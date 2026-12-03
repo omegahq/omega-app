@@ -10,10 +10,10 @@ import '../../ai_analysis/domain/analysis.dart';
 import '../../ai_analysis/presentation/widgets/flow_bits.dart';
 import '../../home/domain/session_plan.dart';
 import '../../home/presentation/widgets/home_cards.dart';
-import '../../profile/data/profile_controller.dart';
 import '../../schedule/domain/week_schedule.dart';
 import '../data/progress_provider.dart';
 import '../domain/progress_data.dart';
+import '../../demo/data/demo_mode.dart';
 
 /// Port of parent-dashboard.html, backed by real data: the prototype uses a
 /// legacy `memento_*` storage namespace and simulated stats; here the stats
@@ -52,7 +52,7 @@ class ParentDashboardScreen extends ConsumerWidget {
   Widget _body(BuildContext context, WidgetRef ref, AppLocalizations l,
       List<SessionRow> rows) {
     final t = context.tokens;
-    final profile = ref.watch(profileProvider);
+    final profile = ref.watch(effectiveProfileProvider);
     final person = profile.currentPerson;
     final name = person?.name ?? profile.userName;
     final rawAge = person != null ? person.age : profile.age;

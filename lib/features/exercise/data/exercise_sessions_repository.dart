@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/network/supabase_client.dart';
+import '../../demo/data/demo_mode.dart';
 
 /// Syncs finished exercise sessions to the `exercise_sessions` table
 /// (migration 20261201000001). Local prefs stay the fast cache; Supabase is
@@ -76,4 +76,4 @@ class ExerciseSessionsRepository {
 
 final exerciseSessionsRepositoryProvider =
     Provider<ExerciseSessionsRepository>(
-        (ref) => ExerciseSessionsRepository(ref.watch(supabaseProvider)));
+        (ref) => ExerciseSessionsRepository(ref.watch(dataClientProvider)));

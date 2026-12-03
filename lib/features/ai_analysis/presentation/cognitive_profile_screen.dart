@@ -8,11 +8,11 @@ import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/omega_tokens.dart';
 import '../../home/presentation/widgets/home_cards.dart' show skillName;
-import '../../profile/data/profile_controller.dart';
 import '../../profile/domain/models.dart';
 import '../data/ai_analysis_repository.dart';
 import '../domain/analysis.dart';
 import 'widgets/flow_bits.dart';
+import '../../demo/data/demo_mode.dart';
 
 /// cognitive-profile.html
 ///
@@ -25,7 +25,7 @@ class CognitiveProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final p = ref.watch(profileProvider);
+    final p = ref.watch(effectiveProfileProvider);
     final report = ref.watch(analysisProvider);
     final scores = p.skillScores;
     final overall = overallScore(scores);

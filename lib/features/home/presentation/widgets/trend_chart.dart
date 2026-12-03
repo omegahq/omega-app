@@ -8,6 +8,8 @@ import '../../../../core/theme/omega_tokens.dart';
 import '../../../progress/data/progress_provider.dart';
 import '../../../progress/domain/progress_data.dart';
 import 'home_cards.dart';
+import '../../../demo/data/demo_mode.dart';
+import '../../../demo/data/demo_data.dart';
 
 /// Home "Weekly Trend" card (renderChart in home.html): a 4 week line with
 /// area fill, white dots and a percent label per point. The prototype's
@@ -21,7 +23,9 @@ class WeeklyTrendCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final rows = ref.watch(progressSessionsProvider).value ?? const <SessionRow>[];
-    final values = trailingWeeklyAccuracy(rows);
+    final values = ref.watch(demoModeActiveProvider)
+        ? <int?>[...demoWeeklyAccuracy]
+        : trailingWeeklyAccuracy(rows);
     if (values.every((v) => v == null)) {
       return StripCard(
         child: Text(l.chartStub,

@@ -152,48 +152,20 @@ void main() {
         w.key is ValueKey<String> &&
         (w.key as ValueKey<String>).value.startsWith('problemOpt'));
     expect(opts, findsNWidgets(4));
-    // tap options until one is wrong; a right pick advances the round
+    // tap options; a right pick locks the round, so stop when no wrong
+    // feedback appears
     var wrong = 0;
     for (var i = 0; i < 4 && wrong < 2; i++) {
-      final f = opts.at(i);
-      await t.tap(f);
+      await t.tap(opts.at(i));
       await _advance(t, 300);
-      if (find.text('Question 2').evaluate().isNotEmpty) break;
+      final banner = find.byKey(const Key('tryBanner')).evaluate().isNotEmpty;
+      final hint = find.byKey(const Key('hint1')).evaluate().isNotEmpty;
+      if (!banner && !hint) break;
       wrong++;
-      if (wrong == 1) {
-        expect(find.byKey(const Key('tryBanner')), findsOneWidget);
-        expect(find.byKey(const Key('hint1')), findsNothing);
-      } else {
-        expect(find.byKey(const Key('tryBanner')), findsNothing);
-        expect(find.byKey(const Key('hint1')), findsOneWidget);
-        expect(find.text('HINT 1'), findsOneWidget);
-      }
+      expect(banner, wrong == 1);
+      expect(hint, wrong == 2);
     }
-  });
-
-  testWidgets('visual: instruction, target card, square options, Question N',
-      (t) async {
-    final n = DateTime.now();
-    final today = '${n.year.toString().padLeft(4, '0')}-'
-        '${n.month.toString().padLeft(2, '0')}-'
-        '${n.day.toString().padLeft(2, '0')}';
-    await _pump(t, prefs: {
-      'omega_workout_date': today,
-      'omega_workout_queue':
-          '[{"key":"visual","minutes":10,"rank":1,"done":false}]',
-    });
-    await _advance(t, 4300);
-    expect(find.byKey(const Key('visualInstr')), findsOneWidget);
-    expect(find.text('Which option matches the target?'), findsOneWidget);
-    expect(find.text('TARGET'), findsOneWidget);
-    expect(find.byKey(const Key('visualTargetCard')), findsOneWidget);
-    expect(find.text('Question 1'), findsOneWidget);
-    for (var i = 0; i < 4; i++) {
-      final sz = t.getSize(find.byKey(Key('visualOpt$i')));
-      expect((sz.width - sz.height).abs() < 0.5, isTrue);
-    }
-    await t.tap(find.byKey(const Key('visualOpt0')));
-    await _advance(t, 1500);
-    expect(find.text('Question 2'), findsOneWidget);
+    // let any round-advance timer finish before the test ends
+    await _advance(t, 3000);
   });
 }

@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omega_app/core/l10n/gen/app_localizations.dart';
+import 'package:omega_app/core/state/prefs.dart';
 import 'package:omega_app/core/theme/app_theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:omega_app/core/theme/omega_tokens.dart';
 import 'package:omega_app/features/home/presentation/widgets/trend_chart.dart';
 import 'package:omega_app/features/progress/data/progress_provider.dart';
@@ -27,8 +29,13 @@ void main() {
   });
 
   Future<void> pumpCard(WidgetTester tester, List<SessionRow> rows) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(ProviderScope(
-      overrides: [progressSessionsProvider.overrideWith((_) async => rows)],
+      overrides: [
+        sharedPrefsProvider.overrideWithValue(prefs),
+        progressSessionsProvider.overrideWith((_) async => rows),
+      ],
       child: MaterialApp(
         theme: AppTheme.build(ViewMode.self, const Locale('en')),
         locale: const Locale('en'),

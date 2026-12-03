@@ -9,6 +9,7 @@ import '../../assessment/domain/response_log.dart';
 import '../../auth/data/auth_repository.dart';
 import '../domain/models.dart';
 import 'profile_repository.dart';
+import '../../demo/data/demo_mode.dart';
 
 /// App-wide profile state: local cache (SharedPreferences, replaces the
 /// `omega_*` localStorage keys) written through to Supabase when configured.
@@ -253,6 +254,8 @@ class ProfileController extends Notifier<ProfileState> {
 
   Future<void> recordSkill(String skill, int accuracy,
       {List<ResponseSample> responses = const []}) async {
+    // Demo mode never records a score on the real account.
+    if (ref.read(demoModeActiveProvider)) return;
     _commit(state.copyWith(
       skillScores: {...state.skillScores, skill: accuracy},
       skillResponses: {...state.skillResponses, skill: responses},

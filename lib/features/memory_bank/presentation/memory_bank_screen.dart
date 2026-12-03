@@ -381,6 +381,16 @@ class _MemoryBankScreenState extends ConsumerState<MemoryBankScreen> {
     );
     final path = item.photoPath;
     if (path == null) return fallback;
+    if (item.isAsset) {
+      return ClipRRect(
+        borderRadius: radius,
+        child: Image.asset(item.assetPath!,
+            width: size,
+            height: size,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => fallback),
+      );
+    }
     if (item.local) {
       return ClipRRect(
         borderRadius: radius,

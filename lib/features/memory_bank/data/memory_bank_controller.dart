@@ -3,18 +3,21 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../../core/state/prefs.dart';
 import '../../profile/data/profile_controller.dart';
 import '../domain/memory_bank.dart';
 import 'memory_repository.dart';
+import '../../demo/data/demo_mode.dart';
+import '../../demo/domain/demo_memories.dart';
 
 final memoryBankStoreProvider =
-    Provider<MemoryBankStore>((ref) => MemoryBankStore(ref.read(sharedPrefsProvider)));
+    Provider<MemoryBankStore>((ref) => MemoryBankStore(ref.watch(dataPrefsProvider)));
 
 /// Items for the current subject: remote memory_items when Supabase is
 /// configured, else the on-device store. Remote wins (cross-device); any
 /// remote failure falls back to local.
 final memoryItemsProvider = FutureProvider<List<MemoryItem>>((ref) async {
+  // Demo mode: the prototype's static memories, never the user's own bank.
+  if (ref.watch(demoModeActiveProvider)) return demoMemories;
   final personId = ref.watch(profileProvider).currentPerson?.id;
   final repo = ref.read(memoryRepositoryProvider);
   try {
@@ -44,6 +47,17 @@ class MemoryBankActions {
     String? description,
     File? photo,
   }) async {
+    if (_ref.read(demoModeActiveProvider)) {
+      // Demo mode writes nothing: the item is returned but not stored.
+      return MemoryItem(
+          id: 'demo-new',
+          category: category,
+          title: title,
+          relationship: relationship,
+          itemDate: itemDate,
+          description: description,
+          local: true);
+    }
     final personId = _ref.read(profileProvider).currentPerson?.id;
     final repo = _ref.read(memoryRepositoryProvider);
     final id = const Uuid().v4();
@@ -81,6 +95,7 @@ class MemoryBankActions {
   }
 
   Future<void> remove(MemoryItem item) async {
+    if (_ref.read(demoModeActiveProvider)) return;
     if (item.local) {
       await _ref.read(memoryBankStoreProvider).remove(item.id);
     } else {

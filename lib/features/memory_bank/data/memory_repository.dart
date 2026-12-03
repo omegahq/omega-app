@@ -5,7 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/config/env.dart';
-import '../../../core/network/supabase_client.dart';
+import '../../demo/data/demo_mode.dart';
 
 /// Memory bank data access. Replaces `POST /api/memories` (multer upload) and
 /// `GET /api/memories`: photos go to the `memory-photos` Storage bucket under
@@ -90,4 +90,4 @@ class MemoryRepository {
 }
 
 final memoryRepositoryProvider =
-    Provider<MemoryRepository>((ref) => MemoryRepository(ref.watch(supabaseProvider)));
+    Provider<MemoryRepository>((ref) => MemoryRepository(ref.watch(dataClientProvider)));

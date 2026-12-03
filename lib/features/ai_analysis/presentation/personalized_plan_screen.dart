@@ -6,9 +6,9 @@ import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/omega_tokens.dart';
 import '../../home/presentation/widgets/home_cards.dart' show skillName;
-import '../../profile/data/profile_controller.dart';
 import '../domain/analysis.dart';
 import 'widgets/flow_bits.dart';
+import '../../demo/data/demo_mode.dart';
 
 LinearGradient _rankGradient(int rank) => LinearGradient(
       begin: Alignment.topLeft,
@@ -27,7 +27,7 @@ class PersonalizedPlanScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final p = ref.watch(profileProvider);
+    final p = ref.watch(effectiveProfileProvider);
     final plan = buildPriorities(p.skillScores,
         dailyMinutes: p.activeDailyMinutes, trainingDayCount: p.activeDays.length);
     return FlowScaffold(

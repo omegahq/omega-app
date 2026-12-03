@@ -4,16 +4,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
-import '../../../core/state/prefs.dart';
 import '../../../core/theme/omega_tokens.dart';
 import '../../ai_analysis/domain/analysis.dart';
 import '../../ai_analysis/presentation/widgets/flow_bits.dart';
 import '../../home/presentation/widgets/home_cards.dart' show skillName;
 import '../../onboarding/presentation/widgets/setup_widgets.dart' show dayLabel;
-import '../../profile/data/profile_controller.dart';
 import '../data/purchase_gate.dart';
 import '../data/schedule_repository.dart';
 import '../domain/week_schedule.dart';
+import '../../demo/data/demo_mode.dart';
 
 const _premium = LinearGradient(
   begin: Alignment.topLeft,
@@ -88,7 +87,7 @@ class _Paywall extends ConsumerWidget {
               ),
               onPressed: () {
                 ref
-                    .read(sharedPrefsProvider)
+                    .read(dataPrefsProvider)
                     .setBool('omega_weekly_plan_skipped', true);
                 context.go(Routes.home);
               },
@@ -402,7 +401,7 @@ class _Schedule extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final p = ref.watch(profileProvider);
+    final p = ref.watch(effectiveProfileProvider);
     final plan = buildPriorities(p.skillScores,
         dailyMinutes: p.activeDailyMinutes,
         trainingDayCount: p.activeDays.length);

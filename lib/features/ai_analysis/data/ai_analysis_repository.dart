@@ -3,13 +3,11 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/config/env.dart';
-import '../../../core/network/supabase_client.dart';
-import '../../../core/state/prefs.dart';
 import '../../assessment/domain/response_log.dart';
-import '../../profile/data/profile_controller.dart';
 import '../../profile/data/profile_repository.dart';
 import '../domain/analysis.dart';
 import '../domain/sleep_stress.dart';
+import '../../demo/data/demo_mode.dart';
 
 /// Builds an [OmegaReport] for the current scores.
 ///
@@ -63,7 +61,7 @@ class AiAnalysisRepository {
   /// unavailable state then.
   Future<SleepStressReport?> analyzeSleepStress(
       SleepStressSurvey survey) async {
-    final client = _ref.read(supabaseProvider);
+    final client = _ref.read(dataClientProvider);
     if (client == null) return null;
     try {
       final res = await client.functions
@@ -79,7 +77,7 @@ class AiAnalysisRepository {
   }
 
   Future<Map<String, dynamic>?> _remote(Map<String, dynamic> payload) async {
-    final client = _ref.read(supabaseProvider);
+    final client = _ref.read(dataClientProvider);
     if (client == null) return null;
     final res = await client.functions
         .invoke(Env.aiAnalysisFunction,
@@ -98,7 +96,7 @@ class AnalysisController extends Notifier<OmegaReport?> {
 
   @override
   OmegaReport? build() {
-    final raw = ref.read(sharedPrefsProvider).getString(_key);
+    final raw = ref.read(dataPrefsProvider).getString(_key);
     if (raw == null) return null;
     try {
       return OmegaReport.fromJson(jsonDecode(raw) as Map<String, dynamic>);
@@ -108,19 +106,22 @@ class AnalysisController extends Notifier<OmegaReport?> {
   }
 
   Future<OmegaReport> refresh() async {
-    final p = ref.read(profileProvider);
+    final p = ref.read(effectiveProfileProvider);
+    final demo = ref.read(demoModeActiveProvider);
     // Previous run's scores power the before/after comparison; empty when
     // this is the subject's first assessment.
-    final prev = await ref
-        .read(profileRepositoryProvider)
-        .previousScores(personId: p.currentPerson?.id)
-        .catchError((_) => <String, int>{});
+    final prev = demo
+        ? <String, int>{}
+        : await ref
+            .read(profileRepositoryProvider)
+            .previousScores(personId: p.currentPerson?.id)
+            .catchError((_) => <String, int>{});
     final r = await ref.read(aiAnalysisRepositoryProvider).analyze(
         p.skillScores,
         responses: p.skillResponses,
         previous: prev.isEmpty ? null : prev);
     state = r;
-    await ref.read(sharedPrefsProvider).setString(_key, jsonEncode(r.toJson()));
+    await ref.read(dataPrefsProvider).setString(_key, jsonEncode(r.toJson()));
     return r;
   }
 }

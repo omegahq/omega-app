@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../../../core/router/routes.dart';
-import '../../../../core/state/prefs.dart';
 import '../../../ai_analysis/data/sleep_stress_controller.dart';
+import '../../../demo/data/demo_mode.dart';
 import '../../../settings/presentation/widgets/settings_bits.dart'
     show OmegaDialog;
 
@@ -28,7 +28,7 @@ class _State extends ConsumerState<SleepStressPrompt> {
   }
 
   Future<void> _maybeAsk() async {
-    final prefs = ref.read(sharedPrefsProvider);
+    final prefs = ref.read(dataPrefsProvider);
     final now = DateTime.now();
     if (!SleepStressPromptGate.due(prefs, now) || !mounted) return;
     await SleepStressPromptGate.markShown(prefs, now);

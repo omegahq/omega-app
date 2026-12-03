@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/state/prefs.dart';
 import '../../profile/data/profile_controller.dart';
+import '../../demo/data/demo_mode.dart';
 
 class GamesProgress {
   const GamesProgress({this.levels = const {}, this.best = const {}, this.xp = 0});
@@ -26,7 +26,7 @@ class GamesController extends Notifier<GamesProgress> {
   GamesProgress build() {
     // Rebuild (and reload) when the active person changes.
     final person = ref.watch(profileProvider.select((p) => p.currentPersonId)) ?? 'me';
-    final prefs = ref.read(sharedPrefsProvider);
+    final prefs = ref.watch(dataPrefsProvider);
     final levels = <String, int>{};
     final best = <String, int>{};
     try {
@@ -48,7 +48,7 @@ class GamesController extends Notifier<GamesProgress> {
     final best = {...state.best};
     best[id] = level + 1 > (best[id] ?? 0) ? level + 1 : best[id]!;
     state = GamesProgress(levels: levels, best: best, xp: state.xp + xp);
-    final prefs = ref.read(sharedPrefsProvider);
+    final prefs = ref.read(dataPrefsProvider);
     prefs.setString(
       _stateKey,
       jsonEncode({

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/state/prefs.dart';
+import '../../demo/data/demo_mode.dart';
 
 /// Whether the weekly schedule is unlocked (`omega_weekly_plan_purchased`).
 ///
@@ -13,16 +13,16 @@ class PurchaseGate extends Notifier<bool> {
   static const _key = 'omega_weekly_plan_purchased';
 
   @override
-  bool build() => ref.read(sharedPrefsProvider).getBool(_key) ?? false;
+  bool build() => ref.read(dataPrefsProvider).getBool(_key) ?? false;
 
   Future<void> unlock() async {
     state = true;
-    await ref.read(sharedPrefsProvider).setBool(_key, true);
+    await ref.read(dataPrefsProvider).setBool(_key, true);
   }
 
   Future<void> lock() async {
     state = false;
-    await ref.read(sharedPrefsProvider).setBool(_key, false);
+    await ref.read(dataPrefsProvider).setBool(_key, false);
   }
 }
 

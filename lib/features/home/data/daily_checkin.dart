@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/state/prefs.dart';
+import '../../demo/data/demo_mode.dart';
 import '../../ai_analysis/data/sleep_stress_controller.dart'
     show SleepStressPromptGate;
 
@@ -54,19 +54,19 @@ class DailyCheckin {
   static String contextKey(String person) => 'omega_daily_context_$person';
 
   bool due(String person, DateTime now) =>
-      _ref.read(sharedPrefsProvider).getString(dateKey(person)) !=
+      _ref.read(dataPrefsProvider).getString(dateKey(person)) !=
       SleepStressPromptGate.stamp(now);
 
   Future<void> markShown(String person, DateTime now) => _ref
-      .read(sharedPrefsProvider)
+      .read(dataPrefsProvider)
       .setString(dateKey(person), SleepStressPromptGate.stamp(now));
 
   Future<void> save(String person, DailyContext c) => _ref
-      .read(sharedPrefsProvider)
+      .read(dataPrefsProvider)
       .setString(contextKey(person), jsonEncode(c.toJson()));
 
   DailyContext? load(String person) {
-    final raw = _ref.read(sharedPrefsProvider).getString(contextKey(person));
+    final raw = _ref.read(dataPrefsProvider).getString(contextKey(person));
     if (raw == null) return null;
     try {
       return DailyContext.fromJson(jsonDecode(raw) as Map<String, dynamic>);

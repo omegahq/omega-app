@@ -15,6 +15,8 @@ import '../../ai_analysis/presentation/widgets/flow_bits.dart';
 import '../../home/presentation/widgets/home_cards.dart';
 import '../data/progress_provider.dart';
 import '../domain/progress_data.dart';
+import '../../demo/data/demo_mode.dart';
+import '../../demo/data/demo_data.dart';
 
 /// Port of progress.html. The prototype ships hardcoded sample data; this
 /// screen computes everything from real exercise sessions (remote
@@ -33,6 +35,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final sessions = ref.watch(progressSessionsProvider);
+    final demo = ref.watch(demoModeActiveProvider);
 
     return Scaffold(
       backgroundColor: OmegaPalette.bg,
@@ -50,8 +53,12 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                 loading: () =>
                     const Center(child: CircularProgressIndicator()),
                 error: (_, __) => _body(context, l, ProgressData.empty),
-                data: (rows) =>
-                    _body(context, l, computeProgress(rows, weeks: _weeks)),
+                data: (rows) => _body(
+                    context,
+                    l,
+                    demo
+                        ? demoProgressData()
+                        : computeProgress(rows, weeks: _weeks)),
               ),
             ),
           ],

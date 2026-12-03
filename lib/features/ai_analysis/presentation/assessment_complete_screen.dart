@@ -7,8 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/omega_tokens.dart';
-import '../../profile/data/profile_controller.dart';
 import 'widgets/flow_bits.dart';
+import '../../demo/data/demo_mode.dart';
 
 /// assessment-complete.html
 class AssessmentCompleteScreen extends ConsumerStatefulWidget {
@@ -32,7 +32,7 @@ class _State extends ConsumerState<AssessmentCompleteScreen>
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final scores = ref.watch(profileProvider).skillScores;
+    final scores = ref.watch(effectiveProfileProvider).skillScores;
     final reduce = MediaQuery.of(context).disableAnimations;
     return FlowScaffold(
       overlay: reduce

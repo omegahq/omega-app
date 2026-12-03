@@ -9,9 +9,9 @@ import '../../../core/widgets/gradient_button.dart';
 import '../../../core/widgets/top_bar.dart';
 import '../../ai_analysis/domain/analysis.dart';
 import '../../ai_analysis/presentation/widgets/flow_bits.dart';
-import '../../profile/data/profile_controller.dart';
 import '../domain/exercise_models.dart';
 import 'widgets/exercise_illustration.dart';
+import '../../demo/data/demo_mode.dart';
 
 class _SkillContent {
   const _SkillContent({
@@ -101,7 +101,7 @@ class ExerciseInstructionsScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final t = context.tokens;
     final queueStore = ref.read(workoutQueueStoreProvider);
-    final profile = ref.read(profileProvider);
+    final profile = ref.read(effectiveProfileProvider);
 
     final plan = [
       for (final p in buildPriorities(profile.skillScores))

@@ -2400,4 +2400,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get memBannerTrainSub =>
       'Start the assessment to build a training plan';
+
+  @override
+  String get chartNeedTwoWeeks =>
+      'The trend line appears once two different weeks have sessions.';
 }

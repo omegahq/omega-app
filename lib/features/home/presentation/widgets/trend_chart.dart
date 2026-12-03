@@ -29,11 +29,12 @@ class WeeklyTrendCard extends ConsumerWidget {
             style: Theme.of(context).textTheme.bodySmall),
       );
     }
+    final dataWeeks = values.where((v) => v != null).length;
     return StripCard(
       child: Column(
         children: [
           SizedBox(
-            height: 110,
+            height: dataWeeks < 2 ? 90 : 110,
             child: TweenAnimationBuilder<double>(
               tween: Tween(begin: 0, end: 1),
               duration: const Duration(milliseconds: 1600),
@@ -61,6 +62,12 @@ class WeeklyTrendCard extends ConsumerWidget {
               ],
             ),
           ),
+          if (dataWeeks < 2) ...[
+            const SizedBox(height: 8),
+            Text(l.chartNeedTwoWeeks,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall),
+          ],
         ],
       ),
     );
@@ -142,7 +149,8 @@ class _TrendPainter extends CustomPainter {
     final pop = ((progress - 0.35) / 0.65).clamp(0.0, 1.0);
     if (pop == 0) return;
     for (var i = 0; i < pts.length; i++) {
-      final r = 3.5 * pop;
+      // A lone point is the whole chart, so it gets a bigger dot.
+      final r = (pts.length == 1 ? 5.5 : 3.5) * pop;
       canvas.drawCircle(pts[i], r, Paint()..color = Colors.white);
       canvas.drawCircle(
           pts[i],

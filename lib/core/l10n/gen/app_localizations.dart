@@ -4639,6 +4639,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start the assessment to build a training plan'**
   String get memBannerTrainSub;
+
+  /// No description provided for @chartNeedTwoWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'The trend line appears once two different weeks have sessions.'**
+  String get chartNeedTwoWeeks;
 }
 
 class _AppLocalizationsDelegate

@@ -38,9 +38,15 @@ List<PlannedSession> todaySessions({
   return byDay[today] ?? const [];
 }
 
-/// 1..5 from an accuracy percentage (approximation of the prototype's
-/// per-skill level; the real rule lives in the assessment-result JSON).
-int levelFromAccuracy(int accuracy) => (accuracy ~/ 20 + 1).clamp(1, 5);
+/// 1..5 from an accuracy percentage. Same cut-offs as the prototype's
+/// getLevel() fallback in home.html (>=85 expert, >=70, >=50, >=30, else 1).
+int levelFromAccuracy(int accuracy) {
+  if (accuracy >= 85) return 5;
+  if (accuracy >= 70) return 4;
+  if (accuracy >= 50) return 3;
+  if (accuracy >= 30) return 2;
+  return 1;
+}
 
 List<String> daysFor(ProfileState s) =>
     s.currentPerson?.days.isNotEmpty == true ? s.currentPerson!.days : s.days;

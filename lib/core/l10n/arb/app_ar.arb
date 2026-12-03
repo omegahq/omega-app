@@ -766,5 +766,6 @@
   "memBannerFullTitle": "عايز تحسّن نتايجك؟",
   "memBannerFullSub": "ضيف معلومات أكتر لبنك الذاكرة",
   "memBannerTrainTitle": "عايز تدرّب كمان؟",
-  "memBannerTrainSub": "ابدأ التقييم الأولي وابني خطة تدريب"
+  "memBannerTrainSub": "ابدأ التقييم الأولي وابني خطة تدريب",
+  "chartNeedTwoWeeks": "يظهر خط التقدم عندما يكون لديك جلسات في أسبوعين مختلفين."
 }

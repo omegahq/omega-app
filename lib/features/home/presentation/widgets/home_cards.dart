@@ -571,7 +571,7 @@ class SkillBars extends StatelessWidget {
   Widget _badge(AppLocalizations l, int lv) {
     final c = _lvlColor(lv);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: lv == 5 ? null : (lv == 2 ? OmegaPalette.warning : c).withValues(alpha: 0.14),
         gradient: lv == 5
@@ -613,11 +613,17 @@ class SkillBars extends StatelessWidget {
                       child: Icon(skillIcon(k), size: 13, color: Colors.white),
                     ),
                     const SizedBox(width: 8),
+                    // Shrinks a long name (Problem Solving) instead of
+                    // cutting it with an ellipsis next to the badge.
                     Flexible(
-                      child: Text(skillName(l, k),
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              fontSize: 12.5, fontWeight: FontWeight.w700)),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(skillName(l, k),
+                            maxLines: 1,
+                            style: const TextStyle(
+                                fontSize: 12.5, fontWeight: FontWeight.w700)),
+                      ),
                     ),
                     const SizedBox(width: 8),
                     if (scores[k] != null) _badge(l, levelFromAccuracy(scores[k]!)),

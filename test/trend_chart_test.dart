@@ -58,6 +58,21 @@ void main() {
     for (var i = 1; i <= 4; i++) {
       expect(find.text('Week $i'), findsOneWidget);
     }
+    // one week of data: a dot only, so the card says why there is no line
+    expect(find.text('The trend line appears once two different weeks have sessions.'),
+        findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('two weeks with sessions draw a line without the hint',
+      (tester) async {
+    final now = DateTime.now();
+    await pumpCard(tester, [
+      _s(now, 70),
+      _s(now.subtract(const Duration(days: 8)), 50),
+    ]);
+    expect(find.text('The trend line appears once two different weeks have sessions.'),
+        findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

@@ -3,9 +3,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omega_app/core/l10n/gen/app_localizations.dart';
 import 'package:omega_app/core/theme/app_theme.dart';
 import 'package:omega_app/core/theme/omega_tokens.dart';
+import 'package:omega_app/features/home/domain/session_plan.dart';
 import 'package:omega_app/features/home/presentation/widgets/home_cards.dart';
 
 void main() {
+  test('level cut-offs match the prototype (85, 70, 50, 30)', () {
+    expect([for (final a in [0, 29, 30, 49, 50, 69, 70, 84, 85, 100]) levelFromAccuracy(a)],
+        [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
+  });
+
   testWidgets('home skill bars draw a visible fill', (tester) async {
     await tester.pumpWidget(MaterialApp(
       theme: AppTheme.build(ViewMode.self, const Locale('en')),

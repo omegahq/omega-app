@@ -5,8 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/omega_tokens.dart';
+import '../../../../core/widgets/person_avatar.dart';
 import '../../../../core/widgets/profile_avatar.dart';
-import '../../../memory_bank/data/memory_bank_controller.dart';
 import '../../../profile/data/profile_controller.dart';
 import '../../../profile/domain/models.dart';
 
@@ -107,7 +107,7 @@ class _PersonSwitcher extends ConsumerWidget {
                     p.currentPerson?.id == person.id &&
                     person.careMode == CareMode.full &&
                     !p.assessmentDone,
-                avatar: (size) => _PersonAvatar(person: person, size: size),
+                avatar: (size) => PersonAvatar(person: person, size: size),
                 onTap: () {
                   Navigator.of(context).pop();
                   ref.read(profileProvider.notifier).selectPerson(person.id);
@@ -245,43 +245,6 @@ class _PersonSwitcher extends ConsumerWidget {
 
 /// Round avatar for a care person: photo when stored, else the initial on the
 /// mode gradient (purple glow for memory care, as in the prototype).
-class _PersonAvatar extends ConsumerWidget {
-  const _PersonAvatar({required this.person, required this.size});
-  final CarePerson person;
-  final double size;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final memory = person.careMode == CareMode.memory;
-    final g = OmegaTokens.of(memory ? ViewMode.memory : ViewMode.child).accentGradient;
-    final initial = Container(
-      width: size,
-      height: size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        gradient: g,
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.white.withValues(alpha: 0.5), width: 2),
-      ),
-      child: Text(
-          person.name.isEmpty ? '?' : person.name.characters.first.toUpperCase(),
-          style: const TextStyle(
-              color: Colors.white, fontWeight: FontWeight.w700, fontSize: 18)),
-    );
-    final path = person.photoPath;
-    if (path == null) return initial;
-    final url = ref.watch(memoryPhotoUrlProvider(path)).value;
-    if (url == null) return initial;
-    return ClipOval(
-      child: Image.network(url,
-          width: size,
-          height: size,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => initial),
-    );
-  }
-}
-
 class _Dashed extends CustomPainter {
   _Dashed(this.color);
   final Color color;

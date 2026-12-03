@@ -68,6 +68,38 @@ class ProfileRepository {
     );
   }
 
+  /// Latest result per skill for one subject (the owner when [personId] is
+  /// null), read from assessment_results. Null when Supabase is not
+  /// configured or nobody is signed in.
+  Future<SubjectScores?> latestScores({String? personId}) async {
+    final c = _client;
+    final uid = _uid;
+    if (c == null || uid == null) return null;
+    var q = c
+        .from('assessment_results')
+        .select('skill, accuracy, details, created_at')
+        .eq('owner_id', uid);
+    q = personId == null
+        ? q.isFilter('person_id', null)
+        : q.eq('person_id', personId);
+    final rows = await q.order('created_at');
+    final scores = <String, int>{};
+    final responses = <String, List<ResponseSample>>{};
+    for (final r in rows) {
+      final skill = r['skill'] as String;
+      scores[skill] = (r['accuracy'] as num).toInt();
+      final d = r['details'];
+      final list = d is Map ? d['responses'] : null;
+      responses[skill] = list is List
+          ? list
+              .map((e) =>
+                  ResponseSample.fromJson(Map<String, dynamic>.from(e as Map)))
+              .toList()
+          : <ResponseSample>[];
+    }
+    return SubjectScores(scores, responses);
+  }
+
   /// Last profile sync error (debug-visible), so a failed write is not silent.
   String? lastSaveError;
 
@@ -151,7 +183,23 @@ class ProfileRepository {
   Future<CarePerson> addCarePerson(CarePerson p, {File? photo}) async {
     final c = _client;
     final uid = _uid;
-    if (c == null || uid == null) return p;
+    // Without Supabase the picked file stays on the device and its path is the
+    // person's photo, so each person keeps their own picture offline too.
+    if (c == null || uid == null) {
+      return photo == null
+          ? p
+          : CarePerson(
+              id: p.id,
+              name: p.name,
+              relation: p.relation,
+              age: p.age,
+              gender: p.gender,
+              careMode: p.careMode,
+              photoPath: photo.path,
+              days: p.days,
+              dailyMinutes: p.dailyMinutes,
+            );
+    }
     String? path = p.photoPath;
     if (photo != null) {
       path = '$uid/persons/${p.id}.jpg';

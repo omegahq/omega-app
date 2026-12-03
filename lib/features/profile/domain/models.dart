@@ -56,6 +56,33 @@ class CarePerson {
 /// Skill keys used by the assessment/training flows.
 const skillKeys = ['memory', 'attention', 'problem', 'visual', 'reasoning'];
 
+/// Latest skill scores (and per-question timings) of one subject: the owner
+/// ('me') or a care person (their id).
+class SubjectScores {
+  const SubjectScores(this.scores, this.responses);
+  final Map<String, int> scores;
+  final Map<String, List<ResponseSample>> responses;
+
+  bool get isEmpty => scores.isEmpty;
+
+  Map<String, dynamic> toJson() => {
+        'scores': scores,
+        'responses': responses
+            .map((k, v) => MapEntry(k, v.map((e) => e.toJson()).toList())),
+      };
+
+  factory SubjectScores.fromJson(Map<String, dynamic> j) => SubjectScores(
+        ((j['scores'] as Map?) ?? const {})
+            .map((k, v) => MapEntry(k as String, (v as num).toInt())),
+        ((j['responses'] as Map?) ?? const {}).map((k, v) => MapEntry(
+            k as String,
+            (v as List)
+                .map((e) => ResponseSample.fromJson(
+                    Map<String, dynamic>.from(e as Map)))
+                .toList())),
+      );
+}
+
 class ProfileState {
   const ProfileState({
     this.accountType,
@@ -68,6 +95,7 @@ class ProfileState {
     this.onboardingComplete = false,
     this.skillScores = const {},
     this.skillResponses = const {},
+    this.stash = const {},
     this.email = '',
     this.role = 'user',
     this.avatarPath,
@@ -107,6 +135,15 @@ class ProfileState {
   /// Per-question response times of the latest run of each skill.
   final Map<String, List<ResponseSample>> skillResponses;
 
+  /// Scores kept for the subjects that are not on screen right now, keyed by
+  /// 'me' or a care person's id. Switching person parks the current scores
+  /// here and brings the target's back, so nobody's data is shown for, or
+  /// saved to, someone else.
+  final Map<String, SubjectScores> stash;
+
+  /// 'me' for the owner's own view, otherwise the care person's id.
+  String get subjectKey => currentPerson?.id ?? 'me';
+
   bool get isCaregiver => accountType == AccountType.caregiver;
 
   CarePerson? get currentPerson {
@@ -134,6 +171,7 @@ class ProfileState {
     bool? onboardingComplete,
     Map<String, int>? skillScores,
     Map<String, List<ResponseSample>>? skillResponses,
+    Map<String, SubjectScores>? stash,
     String? email,
     String? role,
     String? avatarPath,
@@ -153,6 +191,7 @@ class ProfileState {
         onboardingComplete: onboardingComplete ?? this.onboardingComplete,
         skillScores: skillScores ?? this.skillScores,
         skillResponses: skillResponses ?? this.skillResponses,
+        stash: stash ?? this.stash,
         email: email ?? this.email,
         role: role ?? this.role,
         avatarPath: clearAvatar ? null : avatarPath ?? this.avatarPath,
@@ -176,6 +215,7 @@ class ProfileState {
         'skill_scores': skillScores,
         'skill_responses': skillResponses
             .map((k, v) => MapEntry(k, v.map((e) => e.toJson()).toList())),
+        'score_stash': stash.map((k, v) => MapEntry(k, v.toJson())),
       };
 
   factory ProfileState.fromLocalJson(Map<String, dynamic> j) => ProfileState(
@@ -206,6 +246,9 @@ class ProfileState {
                     .map((e) => ResponseSample.fromJson(
                         Map<String, dynamic>.from(e as Map)))
                     .toList())),
+        stash: ((j['score_stash'] as Map?) ?? const {}).map((k, v) => MapEntry(
+            k as String,
+            SubjectScores.fromJson(Map<String, dynamic>.from(v as Map)))),
       );
 
   String encode() => jsonEncode(toLocalJson());

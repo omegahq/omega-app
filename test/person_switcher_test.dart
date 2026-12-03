@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omega_app/app.dart';
+import 'package:omega_app/core/widgets/person_avatar.dart';
+import 'package:omega_app/core/widgets/profile_avatar.dart';
 import 'package:omega_app/core/state/prefs.dart';
 import 'package:omega_app/features/ai_analysis/data/sleep_stress_controller.dart';
 import 'package:omega_app/features/profile/data/profile_controller.dart';
@@ -96,5 +98,25 @@ void main() {
     await _settle(tester);
     expect(c.read(profileProvider).accountType, AccountType.caregiver);
     expect(c.read(profileProvider).currentPerson?.id, 'p1');
+  });
+
+  testWidgets('the header shows the selected person\'s avatar, not the owner\'s photo',
+      (tester) async {
+    await _boot(tester, {
+      'account_type': 'caregiver',
+      'user_name': 'Laila',
+      'age': 40,
+      'avatar_local_path': '/does/not/matter.jpg',
+      'onboarding_complete': true,
+      'persons': [_mom],
+      'current_person_id': 'p1',
+    });
+    expect(find.byType(PersonAvatar), findsWidgets);
+    expect(find.byType(ProfileAvatar), findsNothing);
+    await tester.tap(find.text('Mom').first);
+    await _settle(tester);
+    await tester.tap(find.byKey(const Key('switcherMe')));
+    await _settle(tester);
+    expect(find.byType(ProfileAvatar), findsWidgets);
   });
 }

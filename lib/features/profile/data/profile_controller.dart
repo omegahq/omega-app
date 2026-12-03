@@ -20,10 +20,47 @@ class ProfileController extends Notifier<ProfileState> {
     final raw = ref.read(sharedPrefsProvider).getString(_key);
     if (raw == null) return const ProfileState();
     try {
-      return ProfileState.fromLocalJson(jsonDecode(raw) as Map<String, dynamic>);
+      final s = ProfileState.fromLocalJson(jsonDecode(raw) as Map<String, dynamic>);
+      // A subject with no local scores may still have results saved remotely.
+      if (s.skillScores.isEmpty) Future.microtask(refreshScores);
+      return s;
     } catch (_) {
       return const ProfileState();
     }
+  }
+
+  /// Moves to another subject (the owner or a care person): parks the
+  /// current scores in the stash under the current subject, then loads the
+  /// target's parked scores. [next] is the state with the new account type,
+  /// person list and current person already applied.
+  ProfileState _switched(ProfileState next) {
+    final stash = {...state.stash};
+    if (state.skillScores.isNotEmpty) {
+      stash[state.subjectKey] =
+          SubjectScores(state.skillScores, state.skillResponses);
+    }
+    final target = stash[next.subjectKey];
+    return next.copyWith(
+      stash: stash,
+      skillScores: target?.scores ?? const {},
+      skillResponses: target?.responses ?? const {},
+    );
+  }
+
+  /// Fills the current subject's scores from Supabase when none are held
+  /// locally (first run on a new device, or after local data was cleared).
+  /// Never overwrites scores that are already there, and drops the answer if
+  /// the user switched subject while it was loading.
+  Future<void> refreshScores() async {
+    final key = state.subjectKey;
+    try {
+      final remote = await _repo.latestScores(
+          personId: key == 'me' ? null : key);
+      if (remote == null || remote.isEmpty) return;
+      if (state.subjectKey != key || state.skillScores.isNotEmpty) return;
+      _commit(state.copyWith(
+          skillScores: remote.scores, skillResponses: remote.responses));
+    } catch (_) {}
   }
 
   ProfileRepository get _repo => ref.read(profileRepositoryProvider);
@@ -37,10 +74,28 @@ class ProfileController extends Notifier<ProfileState> {
   Future<void> syncFromRemote() async {
     final remote = await _repo.load();
     if (remote == null) return;
-    _commit(remote.copyWith(
+    final merged = remote.copyWith(
       currentPersonId: state.currentPersonId ??
           (remote.persons.isEmpty ? null : remote.persons.first.id),
-    ));
+      stash: state.stash,
+    );
+    // The remote scores belong to the owner. If a care person is on screen,
+    // park them under 'me' instead of showing them for that person.
+    if (merged.subjectKey == 'me') {
+      _commit(merged);
+    } else {
+      final stash = {...merged.stash};
+      if (remote.skillScores.isNotEmpty) {
+        stash['me'] = SubjectScores(remote.skillScores, remote.skillResponses);
+      }
+      final mine = stash[merged.subjectKey];
+      _commit(merged.copyWith(
+        stash: stash,
+        skillScores: mine?.scores ?? const {},
+        skillResponses: mine?.responses ?? const {},
+      ));
+      if (state.skillScores.isEmpty) await refreshScores();
+    }
   }
 
   Future<void> setName(String name) async {
@@ -65,7 +120,26 @@ class ProfileController extends Notifier<ProfileState> {
 
   /// Updates an existing care person (edit mode of care-profile-setup.html).
   Future<void> updateCarePerson(CarePerson person, {File? photo}) async {
-    final saved = await _repo.addCarePerson(person, photo: photo);
+    // Editing without picking a new photo keeps the one they already have.
+    final old = state.persons.where((p) => p.id == person.id);
+    final keep = photo == null && person.photoPath == null && old.isNotEmpty
+        ? old.first.photoPath
+        : person.photoPath;
+    final saved = await _repo.addCarePerson(
+        keep == person.photoPath
+            ? person
+            : CarePerson(
+                id: person.id,
+                name: person.name,
+                relation: person.relation,
+                age: person.age,
+                gender: person.gender,
+                careMode: person.careMode,
+                photoPath: keep,
+                days: person.days,
+                dailyMinutes: person.dailyMinutes,
+              ),
+        photo: photo);
     _commit(state.copyWith(
       persons: [
         for (final p in state.persons) p.id == saved.id ? saved : p,
@@ -129,32 +203,29 @@ class ProfileController extends Notifier<ProfileState> {
   /// Caregiver flow: care-profile-setup.html.
   Future<void> addCarePerson(CarePerson person, {File? photo}) async {
     final saved = await _repo.addCarePerson(person, photo: photo);
-    _commit(state.copyWith(
+    // The owner's scores are parked, not handed to the new person.
+    _commit(_switched(state.copyWith(
       persons: [...state.persons, saved],
       currentPersonId: saved.id,
       accountType: AccountType.caregiver,
       onboardingComplete: true,
-    ));
+    )));
     await _repo.saveProfile(state);
   }
 
   /// Picking a person in the home switcher also switches the account to
   /// caregiver mode, like the prototype's switcher.
   void selectPerson(String id) {
-    _commit(state.copyWith(
-        accountType: AccountType.caregiver,
-        currentPersonId: id,
-        skillScores: const {},
-        skillResponses: const {}));
+    _commit(_switched(state.copyWith(
+        accountType: AccountType.caregiver, currentPersonId: id)));
+    if (state.skillScores.isEmpty) refreshScores();
   }
 
   /// The "Me" row of the switcher: back to the account owner's own view.
   Future<void> selectSelf() async {
-    _commit(state.copyWith(
-        accountType: AccountType.myself,
-        skillScores: const {},
-        skillResponses: const {}));
+    _commit(_switched(state.copyWith(accountType: AccountType.myself)));
     await _repo.saveProfile(state);
+    if (state.skillScores.isEmpty) await refreshScores();
   }
 
   Future<void> recordSkill(String skill, int accuracy,

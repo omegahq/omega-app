@@ -1,3 +1,4 @@
+import '../../../core/widgets/person_avatar.dart';
 import '../../games/presentation/games_section.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -68,7 +69,10 @@ class HomeScreen extends ConsumerWidget {
                             children: [
                         // The owner's photo when set; otherwise the initial on
                         // the mode's accent gradient.
-                        profile.avatarPath == null &&
+                        profile.currentPerson != null
+                            ? PersonAvatar(
+                                person: profile.currentPerson!, size: 46)
+                            : profile.avatarPath == null &&
                                 profile.avatarLocalPath == null
                             ? Container(
                                 width: 46,

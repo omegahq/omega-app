@@ -146,3 +146,25 @@ ProgressData computeProgress(List<SessionRow> sessions,
     history: history,
   );
 }
+
+/// Average accuracy for each of the last [weeks] calendar weeks
+/// (Monday-start, oldest first, the current week last). A week with no
+/// sessions is null, so the home chart shows a gap instead of invented data.
+List<int?> trailingWeeklyAccuracy(List<SessionRow> sessions,
+    {int weeks = 4, DateTime? now}) {
+  final n = _day(now ?? DateTime.now());
+  final thisWeek = n.subtract(Duration(days: n.weekday - 1));
+  final buckets = List<List<int>>.generate(weeks, (_) => []);
+  for (final s in sessions) {
+    final d = _day(s.playedAt);
+    final ws = d.subtract(Duration(days: d.weekday - 1));
+    // Whole weeks between the two Mondays (rounded to absorb DST shifts).
+    final back = (thisWeek.difference(ws).inHours / (24 * 7)).round();
+    if (back < 0 || back >= weeks) continue;
+    buckets[weeks - 1 - back].add(s.accuracy);
+  }
+  return [
+    for (final b in buckets)
+      b.isEmpty ? null : (b.fold<int>(0, (a, v) => a + v) / b.length).round(),
+  ];
+}

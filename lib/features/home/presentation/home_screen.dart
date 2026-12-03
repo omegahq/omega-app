@@ -14,6 +14,7 @@ import '../domain/session_plan.dart';
 import 'widgets/home_cards.dart';
 import 'widgets/memory_card.dart';
 import 'widgets/person_switcher_sheet.dart';
+import 'widgets/trend_chart.dart';
 import 'widgets/sleep_stress_prompt.dart';
 
 /// Port of home.html, the hub. The three `body[data-view]` experiences are
@@ -262,12 +263,7 @@ class HomeScreen extends ConsumerWidget {
       gap,
       SectionHead(title: l.chartSectionTitle),
       gap,
-      // STUB: weekly chart needs session history.
-      StripCard(
-        child: Text(l.chartStub,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall),
-      ),
+      const WeeklyTrendCard(),
       gap,
       Row(
         children: [

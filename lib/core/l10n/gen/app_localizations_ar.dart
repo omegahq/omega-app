@@ -2485,4 +2485,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pgDailyChartTitle => 'التقدم اليومي';
+
+  @override
+  String get plProblemTitle => 'ما العدد التالي؟';
+
+  @override
+  String get plAttemptsLabel => 'المحاولات';
+
+  @override
+  String get plHint1Label => 'تلميح ١';
+
+  @override
+  String get plHint2Label => 'تلميح ٢';
+
+  @override
+  String get plExplainLabel => 'الشرح';
 }

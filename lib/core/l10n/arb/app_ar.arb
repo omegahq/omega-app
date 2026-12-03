@@ -801,5 +801,10 @@
   "wpSettingsLabel": "الخطة الأسبوعية",
   "wpSettingsValue": "أيام التدريب والوقت اليومي",
   "wpFor": "لـ {name}",
-  "pgDailyChartTitle": "التقدم اليومي"
+  "pgDailyChartTitle": "التقدم اليومي",
+  "plProblemTitle": "ما العدد التالي؟",
+  "plAttemptsLabel": "المحاولات",
+  "plHint1Label": "تلميح ١",
+  "plHint2Label": "تلميح ٢",
+  "plExplainLabel": "الشرح"
 }

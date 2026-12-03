@@ -125,4 +125,49 @@ void main() {
     expect(find.text('Question 2'), findsOneWidget);
     expect(find.byKey(const Key('reasoningOpt0')), findsOneWidget);
   });
+
+  testWidgets('problem: badge, title, attempts dots, banner then hints',
+      (t) async {
+    final n = DateTime.now();
+    final today = '${n.year.toString().padLeft(4, '0')}-'
+        '${n.month.toString().padLeft(2, '0')}-'
+        '${n.day.toString().padLeft(2, '0')}';
+    await _pump(t, prefs: {
+      'omega_workout_date': today,
+      'omega_workout_queue':
+          '[{"key":"problem","minutes":10,"rank":1,"done":false}]',
+    });
+    await _advance(t, 4300);
+    expect(find.byKey(const Key('problemCard')), findsOneWidget);
+    expect(find.byKey(const Key('problemBadge')), findsOneWidget);
+    expect(find.byKey(const Key('problemBlank')), findsOneWidget);
+    expect(find.text('What comes next?'), findsOneWidget);
+    expect(find.text('Attempts'), findsOneWidget);
+    expect(find.text('Question 1'), findsOneWidget);
+    for (var i = 0; i < 3; i++) {
+      expect(find.byKey(Key('attemptDot$i')), findsOneWidget);
+    }
+    expect(find.byKey(const Key('tryBanner')), findsNothing);
+    final opts = find.byWidgetPredicate((w) =>
+        w.key is ValueKey<String> &&
+        (w.key as ValueKey<String>).value.startsWith('problemOpt'));
+    expect(opts, findsNWidgets(4));
+    // tap options until one is wrong; a right pick advances the round
+    var wrong = 0;
+    for (var i = 0; i < 4 && wrong < 2; i++) {
+      final f = opts.at(i);
+      await t.tap(f);
+      await _advance(t, 300);
+      if (find.text('Question 2').evaluate().isNotEmpty) break;
+      wrong++;
+      if (wrong == 1) {
+        expect(find.byKey(const Key('tryBanner')), findsOneWidget);
+        expect(find.byKey(const Key('hint1')), findsNothing);
+      } else {
+        expect(find.byKey(const Key('tryBanner')), findsNothing);
+        expect(find.byKey(const Key('hint1')), findsOneWidget);
+        expect(find.text('HINT 1'), findsOneWidget);
+      }
+    }
+  });
 }

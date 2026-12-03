@@ -1033,5 +1033,10 @@
       }
     }
   },
-  "pgDailyChartTitle": "Daily Progress"
+  "pgDailyChartTitle": "Daily Progress",
+  "plProblemTitle": "What comes next?",
+  "plAttemptsLabel": "Attempts",
+  "plHint1Label": "Hint 1",
+  "plHint2Label": "Hint 2",
+  "plExplainLabel": "Explanation"
 }

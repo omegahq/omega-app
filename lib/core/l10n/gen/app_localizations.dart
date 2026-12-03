@@ -4849,6 +4849,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daily Progress'**
   String get pgDailyChartTitle;
+
+  /// No description provided for @plProblemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What comes next?'**
+  String get plProblemTitle;
+
+  /// No description provided for @plAttemptsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempts'**
+  String get plAttemptsLabel;
+
+  /// No description provided for @plHint1Label.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint 1'**
+  String get plHint1Label;
+
+  /// No description provided for @plHint2Label.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint 2'**
+  String get plHint2Label;
+
+  /// No description provided for @plExplainLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get plExplainLabel;
 }
 
 class _AppLocalizationsDelegate

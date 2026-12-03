@@ -2527,4 +2527,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pgDailyChartTitle => 'Daily Progress';
+
+  @override
+  String get plProblemTitle => 'What comes next?';
+
+  @override
+  String get plAttemptsLabel => 'Attempts';
+
+  @override
+  String get plHint1Label => 'Hint 1';
+
+  @override
+  String get plHint2Label => 'Hint 2';
+
+  @override
+  String get plExplainLabel => 'Explanation';
 }

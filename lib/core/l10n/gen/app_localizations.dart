@@ -4513,6 +4513,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Study text (AR)'**
   String get aqStudyTextAr;
+
+  /// No description provided for @memoryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep them fresh in your mind today.'**
+  String get memoryDesc;
+
+  /// No description provided for @memoryStatsPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'people'**
+  String get memoryStatsPeople;
+
+  /// No description provided for @memoryStatsPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'places'**
+  String get memoryStatsPlaces;
+
+  /// No description provided for @memoryStatsEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'events'**
+  String get memoryStatsEvents;
+
+  /// No description provided for @memoryMore.
+  ///
+  /// In en, this message translates to:
+  /// **'more'**
+  String get memoryMore;
+
+  /// No description provided for @memoryAddBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get memoryAddBtn;
+
+  /// No description provided for @memoryManageBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get memoryManageBtn;
+
+  /// No description provided for @memoryTrainBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Train'**
+  String get memoryTrainBtn;
+
+  /// No description provided for @voiceBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice ON'**
+  String get voiceBadge;
+
+  /// No description provided for @addMemoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to add?'**
+  String get addMemoryTitle;
+
+  /// No description provided for @addMemorySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Add someone or something you care about.'**
+  String get addMemorySub;
+
+  /// No description provided for @addPersonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a Person'**
+  String get addPersonTitle;
+
+  /// No description provided for @addPersonDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Family, friend, or someone important'**
+  String get addPersonDesc;
+
+  /// No description provided for @addPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a Place'**
+  String get addPlaceTitle;
+
+  /// No description provided for @addPlaceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Home, mosque, park, etc.'**
+  String get addPlaceDesc;
+
+  /// No description provided for @addEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an Event'**
+  String get addEventTitle;
+
+  /// No description provided for @addEventDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday, anniversary, or memory'**
+  String get addEventDesc;
+
+  /// No description provided for @memBannerFullTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Want better results?'**
+  String get memBannerFullTitle;
+
+  /// No description provided for @memBannerFullSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Add more info to your memory bank'**
+  String get memBannerFullSub;
+
+  /// No description provided for @memBannerTrainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to train too?'**
+  String get memBannerTrainTitle;
+
+  /// No description provided for @memBannerTrainSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the assessment to build a training plan'**
+  String get memBannerTrainSub;
 }
 
 class _AppLocalizationsDelegate

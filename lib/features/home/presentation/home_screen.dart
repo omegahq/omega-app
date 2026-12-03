@@ -12,6 +12,7 @@ import '../../profile/data/profile_controller.dart';
 import '../../profile/domain/models.dart';
 import '../domain/session_plan.dart';
 import 'widgets/home_cards.dart';
+import 'widgets/memory_card.dart';
 import 'widgets/person_switcher_sheet.dart';
 import 'widgets/sleep_stress_prompt.dart';
 
@@ -177,6 +178,29 @@ class HomeScreen extends ConsumerWidget {
           cta: l.memStartLabelChild,
           onStart: () => context.push(Routes.memoryPlay),
         ),
+        // decorate(): offer to add assessment and training to this person.
+        if (p.isCaregiver && p.currentPerson != null) ...[
+          gap,
+          MemoryBanner(
+            emoji: '🧠',
+            title: l.memBannerTrainTitle,
+            sub: l.memBannerTrainSub,
+            onTap: () {
+              final c = p.currentPerson!;
+              ref.read(profileProvider.notifier).updateCarePerson(CarePerson(
+                    id: c.id,
+                    name: c.name,
+                    relation: c.relation,
+                    age: c.age,
+                    gender: c.gender,
+                    careMode: CareMode.full,
+                    photoPath: c.photoPath,
+                    days: c.days,
+                    dailyMinutes: c.dailyMinutes,
+                  ));
+            },
+          ),
+        ],
         gap,
         SectionHead(title: l.memRecentTitle),
         gap,
@@ -212,6 +236,16 @@ class HomeScreen extends ConsumerWidget {
         // Same destination: the session queue does not depend on the day.
         onStartAnyway: () => context.push(Routes.exerciseInstructions),
       ),
+      gap,
+      if (p.isCaregiver && p.currentPerson?.careMode == CareMode.full) ...[
+        gap,
+        MemoryBanner(
+          emoji: '💜',
+          title: l.memBannerFullTitle,
+          sub: l.memBannerFullSub,
+          onTap: () => context.push(Routes.memoryBank),
+        ),
+      ],
       gap,
       SectionHead(title: l.memorySectionTitle),
       gap,
@@ -259,44 +293,8 @@ class HomeScreen extends ConsumerWidget {
     ];
   }
 
-  /// Empty-state card for the memory bank (`.memory-card`). The populated
-  /// state needs personal-memory-bank, which is not ported.
-  List<Widget> _memoryBank(BuildContext context, WidgetRef ref, ProfileState p) {
-    final l = AppLocalizations.of(context);
-    final t = context.tokens;
-    return [
-      StripCard(
-        gradient: t.heartGradient,
-        borderColor: OmegaPalette.pink.withValues(alpha: 0.25),
-        child: Column(
-          children: [
-            Container(
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(gradient: t.heartGradient, borderRadius: BorderRadius.circular(14)),
-              child: const Icon(Icons.favorite, color: Colors.white),
-            ),
-            const SizedBox(height: 10),
-            Text(l.memoryEmptyTitle, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 4),
-            Text(l.memoryEmptyText,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall),
-            const SizedBox(height: 12),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: OmegaPalette.pink,
-                shape: RoundedRectangleBorder(borderRadius: t.rMd),
-              ),
-              onPressed: () => context.push(Routes.memoryBank),
-              child: Text(l.memoryEmptyBtn),
-            ),
-          ],
-        ),
-      ),
-    ];
-  }
-
+  List<Widget> _memoryBank(BuildContext context, WidgetRef ref, ProfileState p) =>
+      const [PersonalMemoryCard()];
 }
 
 class _QuickButton extends StatelessWidget {

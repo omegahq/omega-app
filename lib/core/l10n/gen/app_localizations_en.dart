@@ -2336,4 +2336,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aqStudyTextAr => 'Study text (AR)';
+
+  @override
+  String get memoryDesc => 'Keep them fresh in your mind today.';
+
+  @override
+  String get memoryStatsPeople => 'people';
+
+  @override
+  String get memoryStatsPlaces => 'places';
+
+  @override
+  String get memoryStatsEvents => 'events';
+
+  @override
+  String get memoryMore => 'more';
+
+  @override
+  String get memoryAddBtn => 'Add';
+
+  @override
+  String get memoryManageBtn => 'Manage';
+
+  @override
+  String get memoryTrainBtn => 'Train';
+
+  @override
+  String get voiceBadge => 'Voice ON';
+
+  @override
+  String get addMemoryTitle => 'What would you like to add?';
+
+  @override
+  String get addMemorySub => 'Add someone or something you care about.';
+
+  @override
+  String get addPersonTitle => 'Add a Person';
+
+  @override
+  String get addPersonDesc => 'Family, friend, or someone important';
+
+  @override
+  String get addPlaceTitle => 'Add a Place';
+
+  @override
+  String get addPlaceDesc => 'Home, mosque, park, etc.';
+
+  @override
+  String get addEventTitle => 'Add an Event';
+
+  @override
+  String get addEventDesc => 'Birthday, anniversary, or memory';
+
+  @override
+  String get memBannerFullTitle => 'Want better results?';
+
+  @override
+  String get memBannerFullSub => 'Add more info to your memory bank';
+
+  @override
+  String get memBannerTrainTitle => 'Want to train too?';
+
+  @override
+  String get memBannerTrainSub =>
+      'Start the assessment to build a training plan';
 }

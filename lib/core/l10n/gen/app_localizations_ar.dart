@@ -2296,4 +2296,67 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aqStudyTextAr => 'نص الحفظ (عربي)';
+
+  @override
+  String get memoryDesc => 'حافظ عليهم في ذاكرتك اليوم.';
+
+  @override
+  String get memoryStatsPeople => 'أشخاص';
+
+  @override
+  String get memoryStatsPlaces => 'أماكن';
+
+  @override
+  String get memoryStatsEvents => 'أحداث';
+
+  @override
+  String get memoryMore => 'المزيد';
+
+  @override
+  String get memoryAddBtn => 'إضافة';
+
+  @override
+  String get memoryManageBtn => 'إدارة';
+
+  @override
+  String get memoryTrainBtn => 'تدريب';
+
+  @override
+  String get voiceBadge => 'الصوت مفعّل';
+
+  @override
+  String get addMemoryTitle => 'ماذا تريد أن تضيف؟';
+
+  @override
+  String get addMemorySub => 'أضف شخصًا أو شيئًا تهتم به.';
+
+  @override
+  String get addPersonTitle => 'أضف شخصًا';
+
+  @override
+  String get addPersonDesc => 'عائلة، صديق، أو شخص مهم';
+
+  @override
+  String get addPlaceTitle => 'أضف مكانًا';
+
+  @override
+  String get addPlaceDesc => 'المنزل، المسجد، الحديقة، إلخ.';
+
+  @override
+  String get addEventTitle => 'أضف حدثًا';
+
+  @override
+  String get addEventDesc => 'عيد ميلاد، ذكرى، أو لحظة';
+
+  @override
+  String get memBannerFullTitle => 'عايز تحسّن نتايجك؟';
+
+  @override
+  String get memBannerFullSub => 'ضيف معلومات أكتر لبنك الذاكرة';
+
+  @override
+  String get memBannerTrainTitle => 'عايز تدرّب كمان؟';
+
+  @override
+  String get memBannerTrainSub => 'ابدأ التقييم الأولي وابني خطة تدريب';
 }

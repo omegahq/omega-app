@@ -38,6 +38,7 @@ flutter:
   assets:
     - assets/avatars/
     - assets/demo/
+    - assets/brand/
   fonts:
     - family: Poppins
       fonts:

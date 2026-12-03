@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/brand/logo_v_color.png" alt="Omega" width="220"></p>
+
 # Omega
 
 Omega is a cognitive and memory-care app. It helps adults keep their thinking

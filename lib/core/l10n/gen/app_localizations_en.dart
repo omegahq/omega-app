@@ -2407,4 +2407,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personMe => 'Me';
+
+  @override
+  String get homeLabelSelf => 'My profile';
+
+  @override
+  String get homeLabelCaring => 'Caring for';
+
+  @override
+  String greetLine(String greeting, String name) {
+    return '$greeting, $name 👋';
+  }
 }

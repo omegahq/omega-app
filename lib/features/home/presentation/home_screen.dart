@@ -28,9 +28,10 @@ class HomeScreen extends ConsumerWidget {
 
   String _greeting(AppLocalizations l) {
     final h = DateTime.now().hour;
-    if (h < 12) return l.greetMorning;
-    if (h < 18) return l.greetAfternoon;
-    return l.greetEvening;
+    // Same bands as the prototype: afternoon 12-17, evening 17-05.
+    if (h >= 12 && h < 17) return l.greetAfternoon;
+    if (h >= 17 || h < 5) return l.greetEvening;
+    return l.greetMorning;
   }
 
   @override
@@ -114,7 +115,9 @@ class HomeScreen extends ConsumerWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('${_greeting(l)} 👋',
+                              Text(
+                                  isCaregiver ? l.homeLabelCaring : l.homeLabelSelf,
+                                  key: const Key('homeLabel'),
                                   style: Theme.of(context).textTheme.bodySmall),
                               Row(
                                 children: [
@@ -157,6 +160,21 @@ class HomeScreen extends ConsumerWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(22, 4, 22, 40),
               children: [
+                // "Good Evening, <name> 👋" (prototype .greet-row)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text(
+                    l.greetLine(_greeting(l), shownName),
+                    key: const Key('homeGreeting'),
+                    style: const TextStyle(
+                        fontSize: 20,
+                        height: 1.25,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.3,
+                        color: OmegaPalette.navy),
+                  ),
+                ),
+                const SizedBox(height: 14),
                 ..._content(context, ref, profile, mode, shownName),
                 // Games are for fun and only show once the home is the real
                 // home (not the "start your assessment" screen).

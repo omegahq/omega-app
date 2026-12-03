@@ -768,5 +768,8 @@
   "memBannerTrainTitle": "عايز تدرّب كمان؟",
   "memBannerTrainSub": "ابدأ التقييم الأولي وابني خطة تدريب",
   "chartNeedTwoWeeks": "يظهر خط التقدم عندما يكون لديك جلسات في أسبوعين مختلفين.",
-  "personMe": "أنا"
+  "personMe": "أنا",
+  "homeLabelSelf": "حسابي",
+  "homeLabelCaring": "بتهتم بـ",
+  "greetLine": "{greeting} يا {name} 👋"
 }

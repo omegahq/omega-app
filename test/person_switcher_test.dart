@@ -119,4 +119,33 @@ void main() {
     await _settle(tester);
     expect(find.byType(ProfileAvatar), findsWidgets);
   });
+
+  testWidgets('header label and greeting line follow the prototype', (tester) async {
+    await _boot(tester, {
+      'account_type': 'myself',
+      'user_name': 'Laila',
+      'age': 40,
+      'onboarding_complete': true,
+    });
+    expect(find.text('My profile'), findsOneWidget);
+    expect(
+        tester.widget<Text>(find.byKey(const Key('homeGreeting'))).data,
+        matches(RegExp(r'^Good (Morning|Afternoon|Evening), Laila 👋$')));
+    expect(find.text('Caring for'), findsNothing);
+  });
+
+  testWidgets('caregiver header says Caring for and greets the person', (tester) async {
+    await _boot(tester, {
+      'account_type': 'caregiver',
+      'user_name': 'Laila',
+      'age': 40,
+      'onboarding_complete': true,
+      'persons': [_mom],
+      'current_person_id': 'p1',
+    });
+    expect(find.text('Caring for'), findsOneWidget);
+    expect(
+        tester.widget<Text>(find.byKey(const Key('homeGreeting'))).data,
+        matches(RegExp(r'^Good (Morning|Afternoon|Evening), Mom 👋$')));
+  });
 }

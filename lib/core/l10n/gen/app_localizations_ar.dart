@@ -2366,4 +2366,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get personMe => 'أنا';
+
+  @override
+  String get homeLabelSelf => 'حسابي';
+
+  @override
+  String get homeLabelCaring => 'بتهتم بـ';
+
+  @override
+  String greetLine(String greeting, String name) {
+    return '$greeting يا $name 👋';
+  }
 }

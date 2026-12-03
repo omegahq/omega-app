@@ -4651,6 +4651,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Me'**
   String get personMe;
+
+  /// No description provided for @homeLabelSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get homeLabelSelf;
+
+  /// No description provided for @homeLabelCaring.
+  ///
+  /// In en, this message translates to:
+  /// **'Caring for'**
+  String get homeLabelCaring;
+
+  /// No description provided for @greetLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{greeting}, {name} 👋'**
+  String greetLine(String greeting, String name);
 }
 
 class _AppLocalizationsDelegate

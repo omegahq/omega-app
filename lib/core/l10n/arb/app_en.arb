@@ -927,5 +927,18 @@
   "memBannerTrainTitle": "Want to train too?",
   "memBannerTrainSub": "Start the assessment to build a training plan",
   "chartNeedTwoWeeks": "The trend line appears once two different weeks have sessions.",
-  "personMe": "Me"
+  "personMe": "Me",
+  "homeLabelSelf": "My profile",
+  "homeLabelCaring": "Caring for",
+  "greetLine": "{greeting}, {name} 👋",
+  "@greetLine": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

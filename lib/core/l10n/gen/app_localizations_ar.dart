@@ -2377,4 +2377,98 @@ class AppLocalizationsAr extends AppLocalizations {
   String greetLine(String greeting, String name) {
     return '$greeting يا $name 👋';
   }
+
+  @override
+  String get ciTitle => 'إيه أحوالك النهاردة؟';
+
+  @override
+  String ciTitleChild(String name) {
+    return 'إيه أحوال $name النهاردة؟';
+  }
+
+  @override
+  String get ciSub => 'فحص سريع يساعدنا على فهم سياق أدائك.';
+
+  @override
+  String ciSubChild(String name) {
+    return 'فحص سريع يساعدنا على فهم حالة $name.';
+  }
+
+  @override
+  String get ciOptional => 'اختياري';
+
+  @override
+  String get ciSleep => 'جودة النوم';
+
+  @override
+  String get ciSleepSub => 'كيف نمت الليلة الماضية؟';
+
+  @override
+  String ciSleepChild(String name) {
+    return 'جودة نوم $name';
+  }
+
+  @override
+  String ciSleepSubChild(String name) {
+    return 'كيف نام $name الليلة الماضية؟';
+  }
+
+  @override
+  String get ciStress => 'مستوى التوتر';
+
+  @override
+  String get ciStressSub => 'ما مستوى التوتر لديك الآن؟';
+
+  @override
+  String ciStressChild(String name) {
+    return 'مستوى توتر $name';
+  }
+
+  @override
+  String ciStressSubChild(String name) {
+    return 'ما مستوى التوتر لدى $name الآن؟';
+  }
+
+  @override
+  String get ciEnergy => 'مستوى الطاقة';
+
+  @override
+  String get ciEnergySub => 'ما مستوى طاقتك الآن؟';
+
+  @override
+  String ciEnergyChild(String name) {
+    return 'مستوى طاقة $name';
+  }
+
+  @override
+  String ciEnergySubChild(String name) {
+    return 'ما مستوى طاقة $name الآن؟';
+  }
+
+  @override
+  String get ciSleepLow => 'ضعيف';
+
+  @override
+  String get ciSleepMid => 'متوسط';
+
+  @override
+  String get ciSleepHigh => 'جيد';
+
+  @override
+  String get ciLow => 'منخفض';
+
+  @override
+  String get ciMid => 'متوسط';
+
+  @override
+  String get ciHigh => 'مرتفع';
+
+  @override
+  String get ciContinue => 'متابعة';
+
+  @override
+  String get ciSkip => 'تخطي الآن';
+
+  @override
+  String get levelUpToast => 'ترقية مستوى!';
 }

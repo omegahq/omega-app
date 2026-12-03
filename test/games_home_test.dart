@@ -16,6 +16,8 @@ Future<void> _boot(WidgetTester tester, {bool memory = true}) async {
     'omega_lang': 'en',
     'omega_local_signed_in': true,
     'sleep_stress_prompt_date': SleepStressPromptGate.stamp(DateTime.now()),
+    'omega_daily_checkin_date_me': SleepStressPromptGate.stamp(DateTime.now()),
+    'omega_daily_checkin_date_p1': SleepStressPromptGate.stamp(DateTime.now()),
     'omega_profile_v1': jsonEncode({
       'account_type': memory ? 'caregiver' : 'myself',
       'user_name': 'Laila',

@@ -20,6 +20,7 @@ Future<ProviderContainer> _boot(WidgetTester tester, Map<String, dynamic> profil
     'omega_lang': 'en',
     'omega_local_signed_in': true,
     'sleep_stress_prompt_date': SleepStressPromptGate.stamp(DateTime.now()),
+    'omega_daily_checkin_date_me': SleepStressPromptGate.stamp(DateTime.now()),
     'omega_profile_v1': jsonEncode(profile),
   });
   final prefs = await SharedPreferences.getInstance();

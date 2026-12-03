@@ -4669,6 +4669,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{greeting}, {name} 👋'**
   String greetLine(String greeting, String name);
+
+  /// No description provided for @ciTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you doing today?'**
+  String get ciTitle;
+
+  /// No description provided for @ciTitleChild.
+  ///
+  /// In en, this message translates to:
+  /// **'How is {name} doing today?'**
+  String ciTitleChild(String name);
+
+  /// No description provided for @ciSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick check-in helps us understand your performance context.'**
+  String get ciSub;
+
+  /// No description provided for @ciSubChild.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick check-in helps us understand {name}\'s context.'**
+  String ciSubChild(String name);
+
+  /// No description provided for @ciOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get ciOptional;
+
+  /// No description provided for @ciSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep Quality'**
+  String get ciSleep;
+
+  /// No description provided for @ciSleepSub.
+  ///
+  /// In en, this message translates to:
+  /// **'How did you sleep last night?'**
+  String get ciSleepSub;
+
+  /// No description provided for @ciSleepChild.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s Sleep Quality'**
+  String ciSleepChild(String name);
+
+  /// No description provided for @ciSleepSubChild.
+  ///
+  /// In en, this message translates to:
+  /// **'How did {name} sleep last night?'**
+  String ciSleepSubChild(String name);
+
+  /// No description provided for @ciStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress Level'**
+  String get ciStress;
+
+  /// No description provided for @ciStressSub.
+  ///
+  /// In en, this message translates to:
+  /// **'How stressed do you feel right now?'**
+  String get ciStressSub;
+
+  /// No description provided for @ciStressChild.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s Stress Level'**
+  String ciStressChild(String name);
+
+  /// No description provided for @ciStressSubChild.
+  ///
+  /// In en, this message translates to:
+  /// **'How stressed is {name} right now?'**
+  String ciStressSubChild(String name);
+
+  /// No description provided for @ciEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy Level'**
+  String get ciEnergy;
+
+  /// No description provided for @ciEnergySub.
+  ///
+  /// In en, this message translates to:
+  /// **'How energetic do you feel?'**
+  String get ciEnergySub;
+
+  /// No description provided for @ciEnergyChild.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s Energy Level'**
+  String ciEnergyChild(String name);
+
+  /// No description provided for @ciEnergySubChild.
+  ///
+  /// In en, this message translates to:
+  /// **'How energetic is {name} feeling?'**
+  String ciEnergySubChild(String name);
+
+  /// No description provided for @ciSleepLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get ciSleepLow;
+
+  /// No description provided for @ciSleepMid.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get ciSleepMid;
+
+  /// No description provided for @ciSleepHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get ciSleepHigh;
+
+  /// No description provided for @ciLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get ciLow;
+
+  /// No description provided for @ciMid.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get ciMid;
+
+  /// No description provided for @ciHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get ciHigh;
+
+  /// No description provided for @ciContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get ciContinue;
+
+  /// No description provided for @ciSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get ciSkip;
+
+  /// No description provided for @levelUpToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Level Up!'**
+  String get levelUpToast;
 }
 
 class _AppLocalizationsDelegate

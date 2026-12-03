@@ -940,5 +940,87 @@
         "type": "String"
       }
     }
-  }
+  },
+  "ciTitle": "How are you doing today?",
+  "ciTitleChild": "How is {name} doing today?",
+  "@ciTitleChild": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ciSub": "A quick check-in helps us understand your performance context.",
+  "ciSubChild": "A quick check-in helps us understand {name}'s context.",
+  "@ciSubChild": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ciOptional": "Optional",
+  "ciSleep": "Sleep Quality",
+  "ciSleepSub": "How did you sleep last night?",
+  "ciSleepChild": "{name}'s Sleep Quality",
+  "@ciSleepChild": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ciSleepSubChild": "How did {name} sleep last night?",
+  "@ciSleepSubChild": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ciStress": "Stress Level",
+  "ciStressSub": "How stressed do you feel right now?",
+  "ciStressChild": "{name}'s Stress Level",
+  "@ciStressChild": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ciStressSubChild": "How stressed is {name} right now?",
+  "@ciStressSubChild": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ciEnergy": "Energy Level",
+  "ciEnergySub": "How energetic do you feel?",
+  "ciEnergyChild": "{name}'s Energy Level",
+  "@ciEnergyChild": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ciEnergySubChild": "How energetic is {name} feeling?",
+  "@ciEnergySubChild": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ciSleepLow": "Poor",
+  "ciSleepMid": "Okay",
+  "ciSleepHigh": "Good",
+  "ciLow": "Low",
+  "ciMid": "Medium",
+  "ciHigh": "High",
+  "ciContinue": "Continue",
+  "ciSkip": "Skip for now",
+  "levelUpToast": "Level Up!"
 }

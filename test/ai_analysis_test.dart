@@ -127,6 +127,7 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'omega_local_signed_in': true,
       'sleep_stress_prompt_date': SleepStressPromptGate.stamp(DateTime.now()),
+    'omega_daily_checkin_date_me': SleepStressPromptGate.stamp(DateTime.now()),
       'omega_profile_v1':
           '{"account_type":"myself","user_name":"Lamia","age":30,"onboarding_complete":true,'
               '"skill_scores":{"memory":85,"attention":60,"problem":55,"visual":75,"reasoning":80}}',

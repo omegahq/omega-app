@@ -16,6 +16,7 @@ Future<ProviderContainer> _boot(WidgetTester tester) async {
   SharedPreferences.setMockInitialValues({
     'omega_local_signed_in': true,
     'sleep_stress_prompt_date': SleepStressPromptGate.stamp(DateTime.now()),
+    'omega_daily_checkin_date_me': SleepStressPromptGate.stamp(DateTime.now()),
     'omega_profile_v1':
         '{"account_type":"myself","user_name":"Lina","age":30,"onboarding_complete":true}',
   });

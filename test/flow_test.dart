@@ -13,6 +13,7 @@ Future<void> boot(WidgetTester tester, Map<String, Object> prefsInit,
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({
     'sleep_stress_prompt_date': SleepStressPromptGate.stamp(DateTime.now()),
+    'omega_daily_checkin_date_me': SleepStressPromptGate.stamp(DateTime.now()),
     ...prefsInit,
   });
   final prefs = await SharedPreferences.getInstance();

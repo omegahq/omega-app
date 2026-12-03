@@ -23,6 +23,7 @@ Future<ProviderContainer> _boot(WidgetTester tester,
     'omega_local_signed_in': true,
     'omega_voice_mode': voice,
     'sleep_stress_prompt_date': SleepStressPromptGate.stamp(DateTime.now()),
+    'omega_daily_checkin_date_me': SleepStressPromptGate.stamp(DateTime.now()),
     'omega_bank_items': jsonEncode(items),
     'omega_profile_v1': jsonEncode({
       'account_type': 'caregiver',

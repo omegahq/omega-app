@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/omega_tokens.dart';
+import '../../../core/widgets/level_up_toast.dart';
 import '../../profile/data/profile_controller.dart';
 import '../../profile/domain/models.dart';
 import '../data/games_controller.dart';
@@ -71,6 +72,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     if (win) {
       xp = gameXp(_level);
       ref.read(gamesProvider.notifier).recordWin(widget.def.id, _level, xp);
+      showLevelUpToast(context);
     }
     setState(() {
       _won = win;

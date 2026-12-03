@@ -2418,4 +2418,99 @@ class AppLocalizationsEn extends AppLocalizations {
   String greetLine(String greeting, String name) {
     return '$greeting, $name 👋';
   }
+
+  @override
+  String get ciTitle => 'How are you doing today?';
+
+  @override
+  String ciTitleChild(String name) {
+    return 'How is $name doing today?';
+  }
+
+  @override
+  String get ciSub =>
+      'A quick check-in helps us understand your performance context.';
+
+  @override
+  String ciSubChild(String name) {
+    return 'A quick check-in helps us understand $name\'s context.';
+  }
+
+  @override
+  String get ciOptional => 'Optional';
+
+  @override
+  String get ciSleep => 'Sleep Quality';
+
+  @override
+  String get ciSleepSub => 'How did you sleep last night?';
+
+  @override
+  String ciSleepChild(String name) {
+    return '$name\'s Sleep Quality';
+  }
+
+  @override
+  String ciSleepSubChild(String name) {
+    return 'How did $name sleep last night?';
+  }
+
+  @override
+  String get ciStress => 'Stress Level';
+
+  @override
+  String get ciStressSub => 'How stressed do you feel right now?';
+
+  @override
+  String ciStressChild(String name) {
+    return '$name\'s Stress Level';
+  }
+
+  @override
+  String ciStressSubChild(String name) {
+    return 'How stressed is $name right now?';
+  }
+
+  @override
+  String get ciEnergy => 'Energy Level';
+
+  @override
+  String get ciEnergySub => 'How energetic do you feel?';
+
+  @override
+  String ciEnergyChild(String name) {
+    return '$name\'s Energy Level';
+  }
+
+  @override
+  String ciEnergySubChild(String name) {
+    return 'How energetic is $name feeling?';
+  }
+
+  @override
+  String get ciSleepLow => 'Poor';
+
+  @override
+  String get ciSleepMid => 'Okay';
+
+  @override
+  String get ciSleepHigh => 'Good';
+
+  @override
+  String get ciLow => 'Low';
+
+  @override
+  String get ciMid => 'Medium';
+
+  @override
+  String get ciHigh => 'High';
+
+  @override
+  String get ciContinue => 'Continue';
+
+  @override
+  String get ciSkip => 'Skip for now';
+
+  @override
+  String get levelUpToast => 'Level Up!';
 }

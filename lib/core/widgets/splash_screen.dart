@@ -1,0 +1,124 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'omega_logo.dart';
+
+/// Shown by `main()` before Supabase and preferences are ready. It must not
+/// depend on providers, localisation or the router, so it uses plain colours.
+/// The mark pulses gently and three dots bounce underneath as the "waiting"
+/// animation. With reduced motion on, it stays still.
+class OmegaSplash extends StatelessWidget {
+  const OmegaSplash({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Omega',
+      home: SplashScreen(),
+    );
+  }
+}
+
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.of(context).disableAnimations) {
+      _c.stop();
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Semantics(
+        label: 'Omega',
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (context, _) {
+            // 0 -> 1 -> 0 over one cycle.
+            final wave = (1 - (2 * _c.value - 1).abs());
+            final eased = Curves.easeInOut.transform(wave);
+            return Stack(
+              children: [
+                Center(
+                  child: Opacity(
+                    opacity: 0.55 + 0.45 * eased,
+                    child: Transform.scale(
+                      scale: 0.94 + 0.06 * eased,
+                      child: const OmegaLogo(size: 120),
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.center,
+                  child: Transform.translate(
+                    offset: const Offset(0, 100),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var i = 0; i < 3; i++) _Dot(_c.value, i),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _Dot extends StatelessWidget {
+  const _Dot(this.t, this.index);
+  final double t;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    // Each dot is offset by a third of the cycle.
+    final p = (t - index / 3) % 1.0;
+    final up = p < 0.5
+        ? Curves.easeOut.transform(p * 2)
+        : Curves.easeIn.transform(2 - p * 2);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 5),
+      child: Transform.translate(
+        offset: Offset(0, -8 * up),
+        child: Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Color.lerp(
+                const Color(0xFFB9DDD9), const Color(0xFF0E9487), up),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -6,9 +6,16 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app.dart';
 import 'core/config/env.dart';
 import 'core/state/prefs.dart';
+import 'core/widgets/splash_screen.dart';
+
+/// The splash stays at least this long, so it does not flash by on a fast start.
+const _minSplash = Duration(milliseconds: 1200);
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Draw the splash first, then do the slow start-up work behind it.
+  runApp(const OmegaSplash());
+  final clock = Stopwatch()..start();
 
   if (Env.hasSupabase) {
     await Supabase.initialize(
@@ -23,6 +30,8 @@ Future<void> main() async {
   }
 
   final prefs = await SharedPreferences.getInstance();
+  final left = _minSplash - clock.elapsed;
+  if (left > Duration.zero) await Future<void>.delayed(left);
   runApp(
     ProviderScope(
       overrides: [sharedPrefsProvider.overrideWithValue(prefs)],

@@ -45,17 +45,15 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body style="margin:0;background:#fff">
-  <img id="omega-splash" src="splash.png" alt="Omega"
-       style="position:fixed;top:50%;left:50%;width:280px;max-width:60vw;transform:translate(-50%,-50%)">
+  <!-- Shown until Flutter draws its first frame, then the in-app splash
+       (lib/core/widgets/splash_screen.dart) takes over at the same spot. -->
+  <style>
+    @keyframes omega-pulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+    #omega-splash{position:fixed;top:50%;left:50%;height:120px;transform:translate(-50%,-50%);animation:omega-pulse 1.4s ease-in-out infinite}
+    @media (prefers-reduced-motion:reduce){#omega-splash{animation:none}}
+  </style>
+  <img id="omega-splash" src="splash.png" alt="Omega">
   <script>window.addEventListener("flutter-first-frame",function(){var e=document.getElementById("omega-splash");if(e)e.remove();});</script>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

@@ -164,7 +164,7 @@ class HomeScreen extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Text(
-                    l.greetLine(_greeting(l), shownName),
+                    l.greetLine(_greeting(l), firstName(shownName)),
                     key: const Key('homeGreeting'),
                     style: const TextStyle(
                         fontSize: 20,
@@ -365,4 +365,11 @@ class _QuickButton extends StatelessWidget {
       ),
     );
   }
+}
+
+/// First word of a display name, for the greeting line. Works for single
+/// names, extra spaces and Arabic names (split on any whitespace).
+String firstName(String full) {
+  final parts = full.trim().split(RegExp(r'\s+'));
+  return parts.first.isEmpty ? full.trim() : parts.first;
 }

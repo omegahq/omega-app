@@ -1,3 +1,4 @@
+import '../../games/presentation/games_section.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -153,6 +154,10 @@ class HomeScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(22, 4, 22, 40),
               children: [
                 ..._content(context, ref, profile, mode, shownName),
+                // Games are for fun and only show once the home is the real
+                // home (not the "start your assessment" screen).
+                if (mode == ViewMode.memory || profile.assessmentDone)
+                  const GamesSection(),
               ],
             ),
           ),

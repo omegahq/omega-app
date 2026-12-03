@@ -29,5 +29,12 @@ void main() {
     expect(fills[0].width, greaterThan(fills[1].width * 1.9));
     // skills without a score stay empty
     expect(fills[2].width, 0);
+    // coloured percent and level badge per scored skill
+    expect(find.text('80%'), findsOneWidget);
+    expect(find.text('40%'), findsOneWidget);
+    expect(find.byIcon(Icons.star_rounded), findsNWidgets(2));
+    final pct = tester.widget<Text>(find.text('80%'));
+    expect(pct.style!.color, OmegaPalette.success);
+    expect(tester.widget<Text>(find.text('40%')).style!.color, OmegaPalette.warning);
   });
 }

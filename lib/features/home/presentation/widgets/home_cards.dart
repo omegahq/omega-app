@@ -544,61 +544,120 @@ class SkillBars extends StatelessWidget {
         _ => l.levelExpert,
       };
 
+  // Prototype getScoreClass: >=70 high, >=40 mid, else low.
+  static (Color, List<Color>) _band(int score) => score >= 70
+      ? (OmegaPalette.success, const [Color(0xFF22C55E), Color(0xFF4ADE80)])
+      : score >= 40
+          ? (OmegaPalette.warning, const [Color(0xFFFBBF24), Color(0xFFF59E0B)])
+          : (OmegaPalette.error, const [Color(0xFFEF4444), Color(0xFFF87171)]);
+
+  // Prototype .skill-bar-icon gradients and .level-badge.lvl1..5 colours.
+  static List<Color> _iconGrad(String k) => switch (k) {
+        'memory' => const [Color(0xFF0E9487), Color(0xFF2EC4B6)],
+        'problem' => const [Color(0xFF8B5CF6), Color(0xFF3B82F6)],
+        'visual' => const [Color(0xFF2EC4B6), Color(0xFF8B5CF6)],
+        'attention' => const [Color(0xFFEF4444), Color(0xFFFBBF24)],
+        _ => const [Color(0xFF3B82F6), Color(0xFFEC4899)],
+      };
+
+  static Color _lvlColor(int lv) => switch (lv) {
+        1 => OmegaPalette.error,
+        2 => const Color(0xFFB45309),
+        3 => OmegaPalette.blue,
+        4 => OmegaPalette.primary,
+        _ => OmegaPalette.purple,
+      };
+
+  Widget _badge(AppLocalizations l, int lv) {
+    final c = _lvlColor(lv);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+      decoration: BoxDecoration(
+        color: lv == 5 ? null : (lv == 2 ? OmegaPalette.warning : c).withValues(alpha: 0.14),
+        gradient: lv == 5
+            ? LinearGradient(colors: [
+                OmegaPalette.purple.withValues(alpha: 0.18),
+                OmegaPalette.blue.withValues(alpha: 0.15),
+              ])
+            : null,
+        borderRadius: BorderRadius.circular(OmegaTokens.radiusPill),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(Icons.star_rounded, size: 10, color: c),
+        const SizedBox(width: 3),
+        Text(_level(l, lv),
+            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: c)),
+      ]),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final t = context.tokens;
     return Column(
       children: [
         for (final k in const ['memory', 'attention', 'problem', 'visual', 'reasoning'])
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 7),
-            child: Row(
+            child: Column(
               children: [
-                Icon(skillIcon(k), size: 18, color: t.accent),
-                const SizedBox(width: 10),
-                SizedBox(
-                  width: 96,
-                  child: Text(skillName(l, k),
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600)),
+                Row(
+                  children: [
+                    Container(
+                      width: 24,
+                      height: 24,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(colors: _iconGrad(k)),
+                        borderRadius: BorderRadius.circular(7),
+                      ),
+                      child: Icon(skillIcon(k), size: 13, color: Colors.white),
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(skillName(l, k),
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                              fontSize: 12.5, fontWeight: FontWeight.w700)),
+                    ),
+                    const SizedBox(width: 8),
+                    if (scores[k] != null) _badge(l, levelFromAccuracy(scores[k]!)),
+                    const Spacer(),
+                    Text(
+                      scores[k] == null ? '–' : '${scores[k]}%',
+                      style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: scores[k] == null ? null : _band(scores[k]!).$1),
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(OmegaTokens.radiusPill),
-                    child: SizedBox(
-                      height: 6,
-                      child: Stack(
-                        children: [
-                          Container(color: OmegaPalette.primary.withValues(alpha: 0.08)),
-                          TweenAnimationBuilder<double>(
-                            tween: Tween(end: (scores[k] ?? 0) / 100),
-                            duration: const Duration(milliseconds: 1200),
-                            curve: const Cubic(0.65, 0, 0.35, 1),
-                            builder: (_, v, __) => FractionallySizedBox(
-                              alignment: AlignmentDirectional.centerStart,
-                              widthFactor: v.clamp(0.0, 1.0),
-                              // Tight height: a childless DecoratedBox under
-                              // the Stack's loose constraints is 0 px tall.
-                              heightFactor: 1,
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(gradient: t.accentGradient),
-                              ),
+                const SizedBox(height: 6),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(OmegaTokens.radiusPill),
+                  child: SizedBox(
+                    height: 6,
+                    child: Stack(
+                      children: [
+                        Container(color: OmegaPalette.primary.withValues(alpha: 0.08)),
+                        TweenAnimationBuilder<double>(
+                          tween: Tween(end: (scores[k] ?? 0) / 100),
+                          duration: const Duration(milliseconds: 1200),
+                          curve: const Cubic(0.65, 0, 0.35, 1),
+                          builder: (_, v, __) => FractionallySizedBox(
+                            alignment: AlignmentDirectional.centerStart,
+                            widthFactor: v.clamp(0.0, 1.0),
+                            // Tight height: a childless DecoratedBox under
+                            // the Stack's loose constraints is 0 px tall.
+                            heightFactor: 1,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                      colors: _band(scores[k] ?? 0).$2)),
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                SizedBox(
-                  width: 70,
-                  child: Text(
-                    scores[k] == null ? '–' : _level(l, levelFromAccuracy(scores[k]!)),
-                    textAlign: TextAlign.end,
-                    style: TextStyle(
-                        fontSize: 10.5, fontWeight: FontWeight.w700, color: t.accent),
                   ),
                 ),
               ],

@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
@@ -214,7 +213,10 @@ class ProfileHeader extends ConsumerWidget {
     final picked = await ImagePicker()
         .pickImage(source: ImageSource.gallery, maxWidth: 1024);
     if (picked == null) return;
-    await ref.read(profileProvider.notifier).setAvatar(File(picked.path));
+    // Bytes, not a path: the web build has no readable local path.
+    final bytes = await picked.readAsBytes();
+    await ref.read(profileProvider.notifier)
+        .setAvatar(bytes, localPath: picked.path);
     messenger.showSnackBar(SnackBar(content: Text(l.stPhotoSaved)));
   }
 

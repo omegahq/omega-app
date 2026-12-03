@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -45,7 +45,8 @@ class MemoryBankActions {
     String? relationship,
     String? itemDate,
     String? description,
-    File? photo,
+    Uint8List? photo,
+    String? photoPath,
   }) async {
     if (_ref.read(demoModeActiveProvider)) {
       // Demo mode writes nothing: the item is returned but not stored.
@@ -62,7 +63,6 @@ class MemoryBankActions {
     final repo = _ref.read(memoryRepositoryProvider);
     final id = const Uuid().v4();
     var local = true;
-    String? photoPath = photo?.path;
     try {
       await repo.add(
         id: id,

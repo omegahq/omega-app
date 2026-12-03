@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +10,7 @@ import '../../../../core/theme/omega_tokens.dart';
 import '../../../memory_bank/data/memory_bank_controller.dart';
 import '../../../memory_bank/domain/memory_bank.dart';
 import 'home_cards.dart';
+import '../../../../core/platform/device_files.dart';
 
 /// Home `.memory-card` (renderMemory in home.html). Empty bank: the
 /// "Build Your Memory Bank" card. Otherwise: up to 3 people chips, "+N more",
@@ -313,7 +313,7 @@ class _PersonChip extends ConsumerWidget {
       if (item.isAsset) {
         img = AssetImage(item.assetPath!);
       } else if (item.local) {
-        img = FileImage(File(path));
+        img = devicePathImage(path);
       } else {
         final url = ref.watch(memoryPhotoUrlProvider(path)).value;
         if (url != null) img = NetworkImage(url);

@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
@@ -137,15 +136,15 @@ class ProfileRepository {
   /// Uploads the profile photo to the private `avatars` bucket under
   /// `<uid>/avatar.jpg` (RLS: each user writes only their own folder) and
   /// returns the storage path, or null when not configured / on failure.
-  Future<String?> uploadAvatar(File file) async {
+  Future<String?> uploadAvatar(Uint8List bytes) async {
     final c = _client;
     final uid = _uid;
     if (c == null || uid == null) return null;
     final path = '$uid/avatar.jpg';
     try {
-      await c.storage.from(Env.avatarBucket).upload(
+      await c.storage.from(Env.avatarBucket).uploadBinary(
             path,
-            file,
+            bytes,
             fileOptions: const FileOptions(upsert: true),
           );
       return path;
@@ -180,7 +179,8 @@ class ProfileRepository {
     }
   }
 
-  Future<CarePerson> addCarePerson(CarePerson p, {File? photo}) async {
+  Future<CarePerson> addCarePerson(CarePerson p,
+      {Uint8List? photo, String? localPath}) async {
     final c = _client;
     final uid = _uid;
     // Without Supabase the picked file stays on the device and its path is the
@@ -195,7 +195,7 @@ class ProfileRepository {
               age: p.age,
               gender: p.gender,
               careMode: p.careMode,
-              photoPath: photo.path,
+              photoPath: localPath,
               days: p.days,
               dailyMinutes: p.dailyMinutes,
             );
@@ -203,7 +203,7 @@ class ProfileRepository {
     String? path = p.photoPath;
     if (photo != null) {
       path = '$uid/persons/${p.id}.jpg';
-      await c.storage.from(Env.memoryBucket).upload(
+      await c.storage.from(Env.memoryBucket).uploadBinary(
             path,
             photo,
             fileOptions: const FileOptions(upsert: true),

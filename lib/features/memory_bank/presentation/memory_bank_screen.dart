@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +10,7 @@ import '../../../core/widgets/top_bar.dart';
 import '../../ai_analysis/presentation/widgets/flow_bits.dart';
 import '../data/memory_bank_controller.dart';
 import '../domain/memory_bank.dart';
+import '../../../core/platform/device_files.dart';
 
 /// Port of personal-memory-bank.html. Items come from memory_items (remote)
 /// or the on-device store; the prototype's five localStorage buckets map to
@@ -392,11 +392,16 @@ class _MemoryBankScreenState extends ConsumerState<MemoryBankScreen> {
       );
     }
     if (item.local) {
+      final local = devicePathImage(path);
+      if (local == null) return fallback;
       return ClipRRect(
         borderRadius: radius,
-        child:
-            Image.file(File(path), width: size, height: size, fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => fallback),
+        child: Image(
+            image: local,
+            width: size,
+            height: size,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => fallback),
       );
     }
     final url = ref.watch(memoryPhotoUrlProvider(path)).value;

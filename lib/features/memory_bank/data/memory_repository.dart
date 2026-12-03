@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -33,7 +33,7 @@ class MemoryRepository {
     String? relationship,
     String? itemDate, // ISO yyyy-mm-dd
     String? personId,
-    File? photo,
+    Uint8List? photo,
   }) async {
     final c = _client;
     final uid = c?.auth.currentUser?.id;
@@ -42,7 +42,7 @@ class MemoryRepository {
     String? path;
     if (photo != null) {
       path = '$uid/memories/$itemId.jpg';
-      await c.storage.from(Env.memoryBucket).upload(path, photo);
+      await c.storage.from(Env.memoryBucket).uploadBinary(path, photo);
     }
     await c.from('memory_items').insert({
       'id': itemId,

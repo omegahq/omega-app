@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/profile/data/profile_repository.dart';
 import '../../features/profile/domain/models.dart';
 import '../theme/omega_tokens.dart';
+import '../platform/device_files.dart';
 
 /// Signed URL for a private avatar object (1h), keyed by storage path.
 final avatarUrlProvider =
@@ -82,9 +82,8 @@ class ProfileAvatar extends ConsumerWidget {
           ),
         );
 
-    if (local != null && File(local).existsSync()) {
-      return photo(FileImage(File(local)));
-    }
+    final localImage = local == null ? null : devicePathImage(local);
+    if (localImage != null) return photo(localImage);
     if (remote != null && remote.isNotEmpty) {
       final url = ref.watch(avatarUrlProvider(remote)).value;
       if (url != null) return photo(NetworkImage(url));

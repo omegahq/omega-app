@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,7 +42,8 @@ class _CareProfileSetupScreenState
   CareMode? _goal;
   final Set<String> _days = {};
   int? _minutes;
-  File? _photo;
+  Uint8List? _photo;
+  String? _photoPath;
   bool _busy = false;
   bool _submitted = false;
 
@@ -78,7 +79,13 @@ class _CareProfileSetupScreenState
   Future<void> _pickPhoto() async {
     final x = await ImagePicker()
         .pickImage(source: ImageSource.gallery, maxWidth: 1024, imageQuality: 85);
-    if (x != null) setState(() => _photo = File(x.path));
+    if (x == null) return;
+    final bytes = await x.readAsBytes();
+    if (!mounted) return;
+    setState(() {
+      _photo = bytes;
+      _photoPath = x.path;
+    });
   }
 
   Future<void> _save() async {
@@ -98,9 +105,11 @@ class _CareProfileSetupScreenState
       );
       final notifier = ref.read(profileProvider.notifier);
       if (_editing) {
-        await notifier.updateCarePerson(person, photo: _photo);
+        await notifier.updateCarePerson(person,
+            photo: _photo, localPath: _photoPath);
       } else {
-        await notifier.addCarePerson(person, photo: _photo);
+        await notifier.addCarePerson(person,
+            photo: _photo, localPath: _photoPath);
       }
       if (mounted) context.go(_editing ? Routes.settings : Routes.home);
     } catch (_) {
@@ -211,7 +220,8 @@ class _CareProfileSetupScreenState
                           image: _photo == null
                               ? null
                               : DecorationImage(
-                                  image: FileImage(_photo!), fit: BoxFit.cover),
+                                  image: MemoryImage(_photo!),
+                                  fit: BoxFit.cover),
                         ),
                         child: _photo == null
                             ? const Icon(Icons.add_a_photo_outlined,

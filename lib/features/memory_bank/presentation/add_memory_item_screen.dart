@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,7 +30,8 @@ class AddMemoryItemScreen extends ConsumerStatefulWidget {
 class _AddMemoryItemScreenState extends ConsumerState<AddMemoryItemScreen> {
   final _name = TextEditingController();
   final _desc = TextEditingController();
-  File? _photo;
+  Uint8List? _photo;
+  String? _photoPath;
   String? _relationship;
   DateTime? _date;
   bool _errName = false;
@@ -105,16 +106,20 @@ class _AddMemoryItemScreenState extends ConsumerState<AddMemoryItemScreen> {
     final picked = await ImagePicker()
         .pickImage(source: ImageSource.gallery, maxWidth: 1024);
     if (picked == null) return;
-    // Prototype limit: 2MB.
-    final f = File(picked.path);
-    if (await f.length() > 2 * 1024 * 1024) {
+    // Prototype limit: 2MB. Read the bytes, so picking works on the web too,
+    // where a picked file has no readable local path.
+    final bytes = await picked.readAsBytes();
+    if (bytes.length > 2 * 1024 * 1024) {
       if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(l.amPhotoTooLarge)));
       }
       return;
     }
-    setState(() => _photo = f);
+    setState(() {
+      _photo = bytes;
+      _photoPath = picked.path;
+    });
   }
 
   Future<void> _save() async {
@@ -138,6 +143,7 @@ class _AddMemoryItemScreenState extends ConsumerState<AddMemoryItemScreen> {
                   ? _desc.text.trim()
                   : null,
           photo: _photo,
+          photoPath: _photoPath,
         );
     if (!mounted) return;
     ScaffoldMessenger.of(context)
@@ -224,7 +230,7 @@ class _AddMemoryItemScreenState extends ConsumerState<AddMemoryItemScreen> {
                                 image: _photo == null
                                     ? null
                                     : DecorationImage(
-                                        image: FileImage(_photo!),
+                                        image: MemoryImage(_photo!),
                                         fit: BoxFit.cover),
                               ),
                               child: _photo == null
@@ -238,8 +244,10 @@ class _AddMemoryItemScreenState extends ConsumerState<AddMemoryItemScreen> {
                               top: 0,
                               right: 0,
                               child: InkWell(
-                                onTap: () =>
-                                    setState(() => _photo = null),
+                                onTap: () => setState(() {
+                                      _photo = null;
+                                      _photoPath = null;
+                                    }),
                                 child: const CircleAvatar(
                                   radius: 12,
                                   backgroundColor: OmegaPalette.error,

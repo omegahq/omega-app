@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -120,7 +120,8 @@ class ProfileController extends Notifier<ProfileState> {
   }
 
   /// Updates an existing care person (edit mode of care-profile-setup.html).
-  Future<void> updateCarePerson(CarePerson person, {File? photo}) async {
+  Future<void> updateCarePerson(CarePerson person,
+      {Uint8List? photo, String? localPath}) async {
     // Editing without picking a new photo keeps the one they already have.
     final old = state.persons.where((p) => p.id == person.id);
     final keep = photo == null && person.photoPath == null && old.isNotEmpty
@@ -140,7 +141,8 @@ class ProfileController extends Notifier<ProfileState> {
                 days: person.days,
                 dailyMinutes: person.dailyMinutes,
               ),
-        photo: photo);
+        photo: photo,
+        localPath: localPath);
     _commit(state.copyWith(
       persons: [
         for (final p in state.persons) p.id == saved.id ? saved : p,
@@ -187,11 +189,11 @@ class ProfileController extends Notifier<ProfileState> {
   /// Profile photo: uploads to the avatars bucket when Supabase is
   /// configured, and always keeps the picked file's device path so the photo
   /// shows immediately (and offline).
-  Future<void> setAvatar(File file) async {
-    final path = await _repo.uploadAvatar(file);
+  Future<void> setAvatar(Uint8List bytes, {String? localPath}) async {
+    final path = await _repo.uploadAvatar(bytes);
     _commit(state.copyWith(
       avatarPath: path,
-      avatarLocalPath: file.path,
+      avatarLocalPath: localPath,
     ));
     if (path != null) await _repo.saveProfile(state);
   }
@@ -225,8 +227,10 @@ class ProfileController extends Notifier<ProfileState> {
   }
 
   /// Caregiver flow: care-profile-setup.html.
-  Future<void> addCarePerson(CarePerson person, {File? photo}) async {
-    final saved = await _repo.addCarePerson(person, photo: photo);
+  Future<void> addCarePerson(CarePerson person,
+      {Uint8List? photo, String? localPath}) async {
+    final saved =
+        await _repo.addCarePerson(person, photo: photo, localPath: localPath);
     // The owner's scores are parked, not handed to the new person.
     _commit(_switched(state.copyWith(
       persons: [...state.persons, saved],

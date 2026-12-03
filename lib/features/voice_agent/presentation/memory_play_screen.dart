@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,6 +18,7 @@ import '../data/game_notes.dart';
 import '../domain/session_games.dart';
 import 'call_summary.dart';
 import 'game_card.dart';
+import '../../../core/platform/device_files.dart';
 
 /// Port of personal-memory-play.html: the voice recall session. A Gemini Live
 /// session (native audio) talks with the user, shows one memory at a time and
@@ -719,9 +719,12 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
               errorBuilder: (_, __, ___) => fallback()));
     }
     if (m.local) {
+      final local = devicePathImage(path);
+      if (local == null) return fallback();
       return ClipRRect(
           borderRadius: radius,
-          child: Image.file(File(path),
+          child: Image(
+              image: local,
               width: size,
               height: size,
               fit: BoxFit.cover,

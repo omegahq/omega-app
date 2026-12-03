@@ -125,9 +125,10 @@ void main() {
     });
     final f = File('${Directory.systemTemp.path}/omar_test.jpg')
       ..writeAsBytesSync([1, 2, 3]);
-    await c
-        .read(profileProvider.notifier)
-        .addCarePerson(_person('p1', 'omar'), photo: f);
+    await c.read(profileProvider.notifier).addCarePerson(
+        _person('p1', 'omar'),
+        photo: f.readAsBytesSync(),
+        localPath: f.path);
     expect(c.read(profileProvider).persons.single.photoPath, f.path);
     f.deleteSync();
   });

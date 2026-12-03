@@ -1,4 +1,3 @@
-import 'dart:io' show Platform;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -7,6 +6,7 @@ import 'package:flutter_pcm_sound/flutter_pcm_sound.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../platform/device_files.dart';
 import '../state/app_settings.dart';
 import 'pulse_audio.dart';
 
@@ -79,7 +79,7 @@ Uint8List soundBuffer(SoundId id) => switch (id) {
     };
 
 /// Whether effects go through libpulse rather than flutter_pcm_sound.
-bool get usesPulseAudio => !kIsWeb && Platform.isLinux;
+bool get usesPulseAudio => !kIsWeb && isLinuxHost;
 
 /// Effects repeated within this window are dropped, so a fast game cannot
 /// queue a wall of tones.

@@ -1,11 +1,11 @@
 import 'dart:async';
-import 'dart:io' show Platform;
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:flutter_pcm_sound/flutter_pcm_sound.dart';
 import '../../../core/audio/pulse_audio.dart';
 import 'package:record/record.dart';
+import '../../../core/platform/device_files.dart';
 
 /// Microphone capture as raw PCM16 mono, 16kHz (Gemini Live input format).
 class MicCapture {
@@ -61,7 +61,7 @@ class PcmPlayer {
 
   Future<void> ensureReady() async {
     if (_ready || _unsupported) return;
-    if (!kIsWeb && Platform.isLinux) {
+    if (!kIsWeb && isLinuxHost) {
       final p = _pulse ??= PulsePlayer(sampleRate: sampleRate, streaming: true);
       if (await p.ensureStarted()) {
         _ready = true;

@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/memory_bank/data/memory_bank_controller.dart';
 import '../../features/profile/domain/models.dart';
 import '../theme/omega_tokens.dart';
+import '../platform/device_files.dart';
 
 /// A care person's own photo (a file on this device when Supabase is off, or
 /// a signed URL for the stored object), or their initial on their mode's
@@ -46,10 +46,11 @@ class PersonAvatar extends ConsumerWidget {
               fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => initial),
         );
-    if (path.startsWith('/') && File(path).existsSync()) {
-      return img(FileImage(File(path)));
+    if (path.startsWith('/')) {
+      final local = devicePathImage(path);
+      if (local == null) return initial;
+      return img(local);
     }
-    if (path.startsWith('/')) return initial;
     final url = ref.watch(memoryPhotoUrlProvider(path)).value;
     if (url == null) return initial;
     return img(NetworkImage(url));

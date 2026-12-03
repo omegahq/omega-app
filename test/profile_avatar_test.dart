@@ -1,4 +1,5 @@
-import 'dart:io';
+
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omega_app/features/profile/data/profile_repository.dart';
@@ -32,7 +33,7 @@ void main() {
 
   test('avatar storage calls no-op without a Supabase client', () async {
     final repo = ProfileRepository(null);
-    expect(await repo.uploadAvatar(File('missing.jpg')), isNull);
+    expect(await repo.uploadAvatar(Uint8List(0)), isNull);
     expect(await repo.signedAvatarUrl('uid/avatar.jpg'), isNull);
     // saveProfile with no client must not throw (local mode).
     await repo.saveProfile(const ProfileState(email: 'a@b.co'));

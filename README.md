@@ -152,10 +152,10 @@ supabase secrets set OMEGA_SERVICE_TOKEN=<shared secret>
 ```
 Hosted functions cannot reach `localhost`; serve the AI services somewhere they
 can reach, or tunnel them. `docker/Caddyfile` requires that shared secret as
-`X-Omega-Token` on `/services/*` and the function sends it, so expose the Caddy
-public listener (`127.0.0.1:${CADDY_PUBLIC_PORT:-8081}`, only `/services/*`,
-everything else 404) rather than the whole origin. `docs/self-hosting-supabase.md`
-section 7 has the steps.
+`X-Omega-Token` on `/services/*` and the function sends it, so the secret is
+what keeps the services closed when the origin is public. Tunnel the one Caddy
+listener (`tailscale funnel --bg 8080`) and keep the secret set;
+`docs/self-hosting-supabase.md` section 7 has the steps.
 
 ## AI services
 

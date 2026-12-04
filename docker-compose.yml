@@ -93,8 +93,6 @@ services:
         condition: service_started
     ports:
       - "127.0.0.1:${CADDY_HTTP_PORT:-8080}:80"
-      # Public listener: only /services/*, and only with OMEGA_SERVICE_TOKEN.
-      - "127.0.0.1:${CADDY_PUBLIC_PORT:-8081}:8081"
     environment:
       # Shared secret for /services/*. Required: Caddy compares the header
       # against this value, and an empty one would let any request through, so

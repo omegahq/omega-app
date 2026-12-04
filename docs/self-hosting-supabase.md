@@ -323,7 +323,8 @@ The config is `docker/Caddyfile`, mounted read-only at
 A bare `/services/omega-ai` redirects to `/services/omega-ai/`, and the old
 flat `/omega-ai/*` and `/sleep-stress-ai/*` paths answer a 308 to the
 `/services/...` equivalent, so an `.env` written before the move keeps working.
-Caddy publishes `127.0.0.1:8080` for testing from the host.
+Caddy publishes `127.0.0.1:${CADDY_HTTP_PORT:-8080}`, which is both the port to
+test from the host and the port a tunnel points at.
 
 `ai-analysis` forwards `{"kind":"omega"}` to `{OMEGA_AI_URL}/analyze` and
 `{"kind":"sleep_stress"}` to `{SLEEP_STRESS_URL}/api/sleep-stress/analyze`,
@@ -361,16 +362,19 @@ shared secret instead of exposing them open.
    ```
 
    `ai-analysis` sends it as `X-Omega-Token`. A request without it gets 401.
-3. Point a tunnel at the public listener, not at `8080`:
+3. Point a tunnel at Caddy's one listener:
 
    ```sh
-   tailscale funnel --bg 8081        # or any tunnel to 127.0.0.1:8081
+   tailscale funnel --bg 8080        # Caddy's host port, CADDY_HTTP_PORT
    ```
 
-   `:8081` in `docker/Caddyfile` serves only `/services/*` and answers 404 for
-   everything else, so the app and the `/supabase/*` proxy stay private. It is
-   published as `127.0.0.1:${CADDY_PUBLIC_PORT:-8081}`, which is all a tunnel on
-   the host needs.
+   This makes the whole origin public, not just the AI services: the web app,
+   the `/supabase/*` proxy and `/services/*`. The app and the proxy are meant to
+   be reachable from a browser; the AI services are not, and the shared secret
+   from step 1 is the only thing keeping them closed. If this stack only runs
+   the AI services because the app uses hosted Supabase, treat the self-hosted
+   Supabase side as public too and keep it a dev stack with nothing in it you
+   would not publish.
 4. Point the two URLs at the public origin:
 
    ```sh
@@ -379,8 +383,9 @@ shared secret instead of exposing them open.
    ```
 
 The gate was checked with Caddy 2.11.9: with the secret both prefixes strip to
-the path the upstream expects and a POST passes through, without it the answer
-is 401, and on `:8081` the app root and `/supabase/auth/v1/token` answer 404.
+the path the upstream expects and a POST passes through, and without it the
+answer is 401. There is one listener, so what the tunnel exposes is exactly what
+`127.0.0.1:8080` serves locally.
 
 ### Putting Supabase behind the prefix
 

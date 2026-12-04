@@ -8,6 +8,7 @@ import 'package:omega_app/core/router/app_router.dart';
 import 'package:omega_app/core/state/prefs.dart';
 import 'package:omega_app/core/theme/app_theme.dart';
 import 'package:omega_app/core/theme/omega_tokens.dart';
+import 'package:omega_app/features/assessment/presentation/widgets/game_bits.dart';
 import 'package:omega_app/features/ai_analysis/data/sleep_stress_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -135,6 +136,22 @@ void main() {
     OmegaPalette.use(OmegaPalette.dark);
     expect(OmegaPalette.deepSurface, const Color(0xFF0B1418));
     expect(OmegaPalette.navy.computeLuminance(), greaterThan(0.5));
+    OmegaPalette.use(OmegaPalette.light);
+  });
+
+  test('answer feedback fills are dark in dark and pastel in light', () {
+    OmegaPalette.use(OmegaPalette.light);
+    expect(correctFill, const Color(0xFFDCFCE7));
+    expect(wrongFill, const Color(0xFFFEE2E2));
+    OmegaPalette.use(OmegaPalette.dark);
+    for (final c in [correctFill, wrongFill, selectedFill]) {
+      expect(c.computeLuminance(), lessThan(0.05));
+      // Light answer text keeps a readable contrast on it.
+      expect(
+          (OmegaPalette.navy.computeLuminance() + 0.05) /
+              (c.computeLuminance() + 0.05),
+          greaterThan(7));
+    }
     OmegaPalette.use(OmegaPalette.light);
   });
 }

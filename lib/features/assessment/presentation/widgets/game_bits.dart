@@ -144,6 +144,11 @@ class OptionTile extends StatelessWidget {
   }
 }
 
-const correctFill = Color(0xFFDCFCE7);
-const wrongFill = Color(0xFFFEE2E2);
-const selectedFill = Color(0xFFF0FDFA);
+// Answer feedback fills. Light keeps the pastel tints; dark uses deep tinted
+// surfaces so the (light) answer text stays readable.
+Color get correctFill =>
+    OmegaPalette.isDark ? const Color(0xFF143A2B) : const Color(0xFFDCFCE7);
+Color get wrongFill =>
+    OmegaPalette.isDark ? const Color(0xFF3D1F24) : const Color(0xFFFEE2E2);
+Color get selectedFill =>
+    OmegaPalette.isDark ? OmegaPalette.selected : const Color(0xFFF0FDFA);

@@ -245,8 +245,10 @@ class _SheetState extends ConsumerState<DailyCheckinSheet> {
             ),
             Container(
               padding: const EdgeInsets.fromLTRB(22, 12, 22, 14),
-              decoration: const BoxDecoration(
-                  border: Border(top: BorderSide(color: Color(0x80E2E8F0)))),
+              decoration: BoxDecoration(
+                  border: Border(
+                      top: BorderSide(
+                          color: OmegaPalette.border.withValues(alpha: 0.5)))),
               child: Column(
                 children: [
                   GestureDetector(
@@ -494,8 +496,10 @@ class _SleepStepState extends ConsumerState<_SleepStep> {
             ),
             Container(
               padding: const EdgeInsets.fromLTRB(22, 12, 22, 14),
-              decoration: const BoxDecoration(
-                  border: Border(top: BorderSide(color: Color(0x80E2E8F0)))),
+              decoration: BoxDecoration(
+                  border: Border(
+                      top: BorderSide(
+                          color: OmegaPalette.border.withValues(alpha: 0.5)))),
               child: showResult
                   ? GestureDetector(
                       key: const Key('ssDone'),

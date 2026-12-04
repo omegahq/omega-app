@@ -1,6 +1,6 @@
 # Omega reverse proxy. One origin for the whole stack:
 #
-#   /                          -> web service        the Flutter web app
+#   /                          -> files in /srv      the Flutter web app
 #   /services/omega-ai/*       -> omega-ai           POST /analyze, GET /health
 #   /services/sleep-stress-ai/* -> sleep-stress      POST /api/sleep-stress/analyze, GET /
 #   /supabase/*                -> Supabase gateway   /auth/v1, /rest/v1, /storage/v1,
@@ -64,9 +64,33 @@
 		reverse_proxy supabase:8000
 	}
 
-	# Everything else is the Flutter web app. handle blocks are matched most
-	# specific first, so the routes above always win over this catch-all.
+	# Everything else is the Flutter web app, built on the host into build/web
+	# and mounted read-only at /srv (docker-compose.yml). handle blocks are
+	# matched most specific first, so the routes above always win over this
+	# catch-all, and nothing under /services/ or /supabase/ can be served as an
+	# app file.
 	handle {
-		reverse_proxy web:80
+		root * /srv
+
+		# Cross-origin isolation for the app document only; this block never
+		# sees API traffic.
+		header Cross-Origin-Opener-Policy "same-origin"
+		header Cross-Origin-Embedder-Policy "credentialless"
+
+		# Cache policy by file kind, as three disjoint matchers. A single
+		# catch-all `header Cache-Control` would run after the specific ones and
+		# win, because Caddy sorts matcher-less header directives last.
+		@immutable path /assets/* /canvaskit/*
+		header @immutable Cache-Control "public, max-age=31536000, immutable"
+		@short path /icons/* /favicon.png /splash.png
+		header @short Cache-Control "public, max-age=604800"
+		# The app shell, and every client-side route that falls back to it, has
+		# to stay fresh or a rebuild never reaches the browser.
+		@entry not path /assets/* /canvaskit/* /icons/* /favicon.png /splash.png
+		header @entry Cache-Control "no-cache"
+
+		# SPA routing: a real file wins, anything else is the app shell.
+		try_files {path} /index.html
+		file_server
 	}
 }

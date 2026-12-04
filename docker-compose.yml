@@ -76,31 +76,6 @@ services:
     networks:
       - omega
 
-  # The Flutter web app. Two stages in docker/web.Dockerfile: a Flutter SDK
-  # stage compiles build/web, then a Caddy stage serves it with an index.html
-  # fallback for client-side routes. The proxy sends everything that is not
-  # /services/* or /supabase/* here.
-  # The Supabase URL and anon key are baked in at build time, so changing them
-  # needs `docker compose build web`, not a restart. Each is the first non-empty
-  # value in its chain, resolved in docker/web.Dockerfile:
-  #   URL: WEB_SUPABASE_URL, SUPABASE_URL, SUPABASE_PUBLIC_URL
-  #   key: WEB_SUPABASE_ANON_KEY, SUPABASE_ANON_KEY, ANON_KEY
-  # With all of them empty the app builds in local mode: simulated auth, no
-  # backend.
-  web:
-    build:
-      context: .
-      dockerfile: docker/web.Dockerfile
-      args:
-        SUPABASE_URL: ${WEB_SUPABASE_URL:-}
-        SUPABASE_URL_FALLBACK: ${SUPABASE_URL:-${SUPABASE_PUBLIC_URL:-}}
-        SUPABASE_ANON_KEY: ${WEB_SUPABASE_ANON_KEY:-}
-        SUPABASE_ANON_KEY_FALLBACK: ${SUPABASE_ANON_KEY:-${ANON_KEY:-}}
-        FLUTTER_IMAGE: ${FLUTTER_IMAGE:-ghcr.io/cirruslabs/flutter:stable}
-    restart: unless-stopped
-    networks:
-      - omega
-
   # Reverse proxy for the whole stack: the web app at /, the AI services under
   # /services/, Supabase under /supabase/. Every service in this file sits on
   # the `omega` network, so the functions container reaches this proxy at
@@ -116,12 +91,14 @@ services:
         condition: service_started
       sleep-stress:
         condition: service_started
-      web:
-        condition: service_started
     ports:
       - "127.0.0.1:${CADDY_HTTP_PORT:-8080}:80"
     volumes:
       - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      # The Flutter web build, made on the host with `flutter build web` (see
+      # docs/self-hosting-supabase.md, section 10). Docker does not build it.
+      # An empty directory here means every app request answers 404.
+      - ./build/web:/srv:ro
       - caddy-data:/data
       - caddy-config:/config
     networks:

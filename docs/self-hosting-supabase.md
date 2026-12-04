@@ -435,53 +435,66 @@ phone can reach and make sure it is in `ADDITIONAL_REDIRECT_URLS` too.
 
 ## 10. The Flutter web app
 
-`docker compose up -d` also builds and serves the app in the browser. The `web`
-service builds it, and the `caddy` proxy forwards everything that is not
-`/services/*` or `/supabase/*` to it, so the app, the AI services and Supabase
-share one origin. Nothing the app calls is cross-origin, so there is no CORS to
-configure between them.
-
-How it is put together:
-
-- `docker/web.Dockerfile` has two stages. The first compiles `build/web` on a
-  Flutter SDK image; the second is `caddy:2.11.9-alpine` with the output copied
-  into `/srv`.
-- `docker/web.Caddyfile` serves `/srv` with `try_files {path} /index.html`, so a
-  refresh on a client-side route (`/settings`, `/home`, ...) returns the app
-  instead of a 404. The proxy's `handle` blocks keep `/services/*` and
-  `/supabase/*` ahead of that catch-all.
-
-The Supabase URL and anon key are compile-time `--dart-define`s, so they are
-baked into the image at build time. Each comes from the first non-empty value
-in its chain:
-
-| Value | Chain | Meaning |
-| --- | --- | --- |
-| URL | `WEB_SUPABASE_URL` → `SUPABASE_URL` → `SUPABASE_PUBLIC_URL` | URL the browser uses, normally `<proxy origin>/supabase` |
-| anon key | `WEB_SUPABASE_ANON_KEY` → `SUPABASE_ANON_KEY` → `ANON_KEY` | Never the service role key |
-| SDK image | `FLUTTER_IMAGE` | Defaults to `ghcr.io/cirruslabs/flutter:stable` |
-
-`WEB_SUPABASE_URL` and `WEB_SUPABASE_ANON_KEY` win, so a browser that reaches
-Supabase somewhere else than the server does only needs those two. Leaving them
-empty inherits the stack's own `SUPABASE_URL` and `SUPABASE_ANON_KEY` if set,
-then `SUPABASE_PUBLIC_URL` and `ANON_KEY`, which is what a same-origin setup
-wants. The chain is resolved inside the Dockerfile, so `docker compose config`
-shows the raw arguments, not the resolved URL; the build prints the URL it used
-on the `web build:` line.
-
-Changing any of them means rebuilding, not restarting:
+The app is served by the same `caddy` proxy at `/`, from a build you make on the
+host. Docker does not build it: the proxy mounts `build/web` read-only at `/srv`
+and serves it as static files, so a rebuild is `flutter build web` and a browser
+refresh, with no image build and no container recreate.
 
 ```sh
-docker compose build web && docker compose up -d web
+flutter build web --release \
+  --dart-define=SUPABASE_URL=https://your-host/supabase \
+  --dart-define=SUPABASE_ANON_KEY=<ANON_KEY from .env>
+
+docker compose up -d caddy      # first time, or after editing this file
 ```
 
-With both empty the app builds in local mode: simulated auth, data in the
-browser's own storage, no backend. That is what a bare `docker build` produces,
-and it is worth checking `.env` if the app opens but never asks for a password.
+`SUPABASE_URL` is the URL the browser uses: the proxy origin plus `/supabase`,
+so the app and its backends share one origin and there is no CORS between them.
+`SUPABASE_ANON_KEY` is `ANON_KEY` from `.env`, never the service role key. Both
+are compile-time `--dart-define` values baked into the bundle, so changing either
+means rebuilding on the host; nothing in `.env` or in compose changes what is
+already built. With both empty the build produces local mode: simulated auth,
+data in the browser's own storage, no backend.
 
-The first build takes a few minutes (the SDK image is large) and is cached
-afterwards. The `web` service has no ports and no volume: everything arrives
-through the proxy.
+The catch-all block in `docker/Caddyfile` does the serving:
+
+- `root * /srv` with `try_files {path} /index.html`: a refresh on a client-side
+  route (`/settings`, `/home`, ...) returns the app instead of a 404, and a real
+  file is served as a file.
+- The `handle_path` blocks for `/services/*` and `/supabase/*` are matched
+  before the catch-all, so API traffic is never served as app files.
+- Cache policy by file kind: hashed build output (`/assets/*`, `/canvaskit/*`)
+  for a year, icons and images for a week, everything else (`index.html`,
+  `flutter_bootstrap.js`, and every SPA fallback) `no-cache`, so a rebuild
+  reaches the browser.
+
+The mount is `./build/web:/srv:ro` in `docker-compose.yml`. If `build/web` does
+not exist when the stack starts, Docker creates an empty directory and every app
+request answers 404, so build first. `mkdir -p build/web` is enough to bring the
+API routes up without the app.
+
+### COOP and COEP
+
+The catch-all block sends:
+
+```
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: credentialless
+```
+
+COOP is harmless for the default JavaScript build; the one thing it breaks is a
+popup-based OAuth flow, and this app redirects instead of opening a popup.
+
+COEP is `credentialless` rather than `require-corp` on purpose. `require-corp`
+blocks every cross-origin image or font that does not send
+`Cross-Origin-Resource-Policy`, which includes Supabase Storage objects and
+Google avatars, so profile and question images would stop loading.
+`credentialless` still enables cross-origin isolation in Chromium, which is what
+a multithreaded `flutter build web --wasm` needs, and loads those images
+anonymously instead of blocking them. Firefox and Safari ignore it: no isolation
+there, and nothing breaks. Moving to a multithreaded wasm build means switching
+to `require-corp` and making every cross-origin asset send
+`Cross-Origin-Resource-Policy`.
 
 ### Google sign-in on web
 
@@ -567,12 +580,11 @@ so re-check that `20261201000000_init.sql` ran to completion.
   inside this compose stack.
 - The `/supabase` prefix was verified as path rewriting only. Nobody has signed
   in, uploaded, or called a function through it against a real gateway.
-- The `web` image was not built here (no Docker available). Its build steps
-  were run outside Docker instead: the same `flutter pub get` and
-  `flutter build web --release --dart-define=...` on Flutter 3.50.1 produced
-  `build/web`, and Caddy 2.11.9 served that output with the headers and the
-  `index.html` fallback. The app itself has not been opened in a browser, so
-  anything that only fails at runtime on web is still unknown.
+- The web app has not been opened in a browser. What was checked is the serving
+  side: a real `flutter build web` on Flutter 3.50.1 produced `build/web`, and
+  Caddy 2.11.9 served that directory through this exact `docker/Caddyfile` with
+  the headers, the cache policy and the `index.html` fallback. Anything that
+  only fails at runtime on web is still unknown.
 - Studio behind a path prefix: unsupported upstream, see section 7.
 - `supabase db push --remote=<db url>` against a self-hosted Postgres: the CLI
   documents the URL form, I have not run it here.

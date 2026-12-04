@@ -93,6 +93,14 @@ To run only part of it, name the services you need, for example
 `docker compose up -d db migrate auth rest storage functions`. Anything you
 name pulls in its own dependencies.
 
+If a container fails right after you change this file, suspect stale containers
+before the config. Changing the network layout (as patches 0096 and 0097 did)
+leaves the previous containers on the previous network, and Compose reuses
+them, so a service answers its own health check while its neighbour cannot
+resolve it. `docker compose down --remove-orphans` and then `docker compose up`
+clears it. `docker compose ps` shows what is unhealthy and
+`docker compose logs <service>` shows why.
+
 The vendored files under `supabase/docker/` (Envoy config, database init SQL,
 functions router, pooler config) come from
 https://github.com/supabase/supabase at tag `self-hosted/v0.8.6`, directory
@@ -285,11 +293,14 @@ docker compose up -d omega-ai sleep-stress
 localhost on purpose: neither service has any auth, which is why the app only
 reaches them through the `ai-analysis` function.
 
-The Dockerfiles in `docker/` do the layout work the submodules need. Upstream
-`sleep-stress-ai/main.py` imports `routes.sleep_stress_router` and
-`services.sleep_stress_service` while the repo keeps those files flat, so the
-image copies them into the package folders main.py expects. Running the module
-by hand still needs that layout, or the two import edits.
+The Dockerfiles in `docker/` do the layout work the submodules need. The
+sleep-stress submodule keeps its files flat but has imported them both ways
+across revisions: `from sleep_stress_router import ...` and
+`from routes.sleep_stress_router import ...`, and the router does the same with
+the service module. So the image lays each module out twice, flat next to
+`main.py` and inside `routes/` and `services/` packages, and whichever import
+the checked-out revision uses resolves. If you run the module by hand, pick the
+layout your revision expects, or copy it the way the Dockerfile does.
 
 Both services read `GEMINI_API_KEY` themselves, so the key is needed in two
 places: the functions container and these services.

@@ -116,7 +116,7 @@ class _MemoryMatchGameState extends State<MemoryMatchGame> {
                       decoration: BoxDecoration(
                         color: _ok.contains(i)
                             ? OmegaPalette.success.withValues(alpha: 0.15)
-                            : Colors.white,
+                            : OmegaPalette.card,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
                           width: 2,
@@ -221,7 +221,7 @@ class _VanishingNumbersGameState extends State<VanishingNumbersGame> {
                     key: Key('numKey_$k'),
                     onPressed: () => _key(k),
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: Colors.white,
+                      backgroundColor: OmegaPalette.card,
                       foregroundColor: OmegaPalette.navy,
                       side: BorderSide(width: 1.5, color: OmegaPalette.border),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),

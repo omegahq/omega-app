@@ -281,7 +281,7 @@ class _StepItem extends StatelessWidget {
         decoration: BoxDecoration(
           color: done
               ? OmegaPalette.success.withValues(alpha: 0.04)
-              : Colors.white,
+              : OmegaPalette.card,
           borderRadius: context.tokens.rSm,
           border: Border.all(color: border),
           boxShadow: active

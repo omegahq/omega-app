@@ -111,7 +111,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         key: const Key('gameClose'),
                         onPressed: () => Navigator.of(context).pop(),
                         style: IconButton.styleFrom(
-                          backgroundColor: Colors.white,
+                          backgroundColor: OmegaPalette.card,
                           side: BorderSide(color: OmegaPalette.border),
                         ),
                         icon: Icon(Icons.close, size: 18, color: OmegaPalette.navy),

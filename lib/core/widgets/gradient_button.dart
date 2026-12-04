@@ -30,7 +30,7 @@ class GradientButton extends StatelessWidget {
           borderRadius: t.rMd,
           boxShadow: [
             BoxShadow(
-              color: OmegaPalette.primary.withValues(alpha: 0.28),
+              color: OmegaPalette.primary.withValues(alpha: OmegaPalette.isDark ? 0.12 : 0.28),
               blurRadius: 28,
               offset: const Offset(0, 12),
             ),

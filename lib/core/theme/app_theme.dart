@@ -68,6 +68,18 @@ class AppTheme {
 
     return base.copyWith(
       textTheme: textTheme,
+      // Dark: Material's default chip fills are tinted greys; use the palette.
+      chipTheme: dark
+          ? ChipThemeData(
+              backgroundColor: palette.card,
+              selectedColor: palette.selected,
+              disabledColor: palette.track,
+              checkmarkColor: palette.primary,
+              side: BorderSide(color: palette.border),
+              labelStyle: TextStyle(color: palette.navy),
+              secondaryLabelStyle: TextStyle(color: palette.navy),
+            )
+          : null,
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         // Light: a dark bar with light text. Dark: a raised surface with the

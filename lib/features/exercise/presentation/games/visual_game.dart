@@ -242,7 +242,7 @@ class _VisualOpt extends StatelessWidget {
       transform: Matrix4.translationValues(0, correct ? -3 : 0, 0),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: correct || wrong ? null : Colors.white,
+        color: correct || wrong ? null : OmegaPalette.card,
         gradient: correct
             ? LinearGradient(colors: [
                 OmegaPalette.success.withValues(alpha: 0.10),

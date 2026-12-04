@@ -76,7 +76,7 @@ class PlayOptionButton extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: vPad, horizontal: 12),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: gradient == null ? Colors.white : null,
+        color: gradient == null ? OmegaPalette.card : null,
         gradient: gradient,
         borderRadius: t.rLg,
         border: gradient == null

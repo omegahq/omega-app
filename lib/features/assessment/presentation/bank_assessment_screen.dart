@@ -265,8 +265,8 @@ class _BankState extends ConsumerState<BankAssessmentScreen> with AsmTimers {
                   fill: reveal
                       ? (k == q.answer
                           ? correctFill
-                          : (k == _picked ? wrongFill : Colors.white))
-                      : Colors.white,
+                          : (k == _picked ? wrongFill : OmegaPalette.card))
+                      : OmegaPalette.card,
                   border: reveal
                       ? (k == q.answer
                           ? OmegaPalette.success

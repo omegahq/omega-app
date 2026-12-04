@@ -41,7 +41,7 @@ class ProfileAvatar extends ConsumerWidget {
             gradient: OmegaPalette.avatarGradient,
             boxShadow: [
               BoxShadow(
-                  color: OmegaPalette.primary.withValues(alpha: 0.3),
+                  color: OmegaPalette.primary.withValues(alpha: OmegaPalette.isDark ? 0.15 : 0.3),
                   blurRadius: 20,
                   offset: const Offset(0, 8)),
             ],

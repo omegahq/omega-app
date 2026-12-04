@@ -254,7 +254,7 @@ class _MemoryGameState extends ConsumerState<MemoryGame> {
       height: 58,
       transform: Matrix4.translationValues(0, sel && !bad ? -3 : 0, 0),
       decoration: BoxDecoration(
-        color: gradient == null ? Colors.white : null,
+        color: gradient == null ? OmegaPalette.card : null,
         gradient: gradient,
         borderRadius: t.rMd,
         border: gradient == null
@@ -328,7 +328,7 @@ class _MemCard extends StatelessWidget {
             : null,
         child: Container(
           decoration: BoxDecoration(
-            color: hidden ? const Color(0x80E2E8F0) : Colors.white,
+            color: hidden ? OmegaPalette.track.withValues(alpha: 0.5) : OmegaPalette.card,
             borderRadius: BorderRadius.circular(radius),
             border: hidden
                 ? null

@@ -192,7 +192,7 @@ class _Option extends StatelessWidget {
               ? OmegaPalette.success.withValues(alpha: 0.18)
               : bad
                   ? OmegaPalette.error.withValues(alpha: 0.15)
-                  : Colors.white,
+                  : OmegaPalette.card,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             width: 2,

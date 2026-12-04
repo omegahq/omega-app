@@ -703,7 +703,7 @@ class _DayCard extends StatelessWidget {
         // Today sits on the gradient frame, so its own fill must be opaque.
         color: rest && !isToday
             ? OmegaPalette.primary.withValues(alpha: 0.03)
-            : Colors.white,
+            : OmegaPalette.card,
         borderRadius: BorderRadius.circular(18),
         border: rest
             ? Border.all(color: OmegaPalette.border, width: 1.5)

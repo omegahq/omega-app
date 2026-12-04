@@ -315,7 +315,7 @@ class _ExitButton extends StatelessWidget {
           height: 38,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.white.withValues(alpha: 0.7),
+            color: OmegaPalette.glass.withValues(alpha: 0.7),
             border: Border.all(
                 color: OmegaPalette.primary.withValues(alpha: 0.15)),
             boxShadow: [
@@ -352,7 +352,7 @@ class _HudBox extends StatelessWidget {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.85),
+        color: OmegaPalette.glass.withValues(alpha: 0.85),
         borderRadius: BorderRadius.circular(999),
         border: Border.all(color: OmegaPalette.primary.withValues(alpha: 0.15)),
         boxShadow: [

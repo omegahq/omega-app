@@ -120,4 +120,12 @@ void main() {
       expect(y < sound || y > voice, isTrue);
     }
   });
+
+  testWidgets('dark theme chips use palette colors', (tester) async {
+    final theme = AppTheme.build(ViewMode.self, const Locale('en'),
+        brightness: Brightness.dark);
+    expect(theme.chipTheme.backgroundColor, const Color(0xFF15262B));
+    expect(theme.chipTheme.selectedColor, const Color(0xFF12353A));
+    AppTheme.build(ViewMode.self, const Locale('en'));
+  });
 }

@@ -163,7 +163,7 @@ class _OptionCard extends StatelessWidget {
           duration: const Duration(milliseconds: 250),
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: selected ? OmegaPalette.primary.withValues(alpha: 0.04) : Colors.white,
+            color: selected ? OmegaPalette.primary.withValues(alpha: 0.04) : OmegaPalette.card,
             borderRadius: t.rLg,
             border: Border.all(
               color: selected ? OmegaPalette.primary : OmegaPalette.border,

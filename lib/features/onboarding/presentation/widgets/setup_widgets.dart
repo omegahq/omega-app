@@ -143,7 +143,7 @@ class DayChips extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14),
               decoration: BoxDecoration(
                 gradient: selected.contains(d) ? t.brandGradient : null,
-                color: selected.contains(d) ? null : Colors.white,
+                color: selected.contains(d) ? null : OmegaPalette.card,
                 borderRadius: BorderRadius.circular(OmegaTokens.radiusPill),
                 border: Border.all(
                   color: selected.contains(d) ? Colors.transparent : OmegaPalette.border,
@@ -197,7 +197,7 @@ class HoursGrid extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: value == m
                       ? OmegaPalette.primary.withValues(alpha: 0.08)
-                      : Colors.white,
+                      : OmegaPalette.card,
                   borderRadius: t.rMd,
                   border: Border.all(
                     color: value == m ? OmegaPalette.primary : OmegaPalette.border,

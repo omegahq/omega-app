@@ -362,7 +362,7 @@ class _Question extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: value == v
                           ? _tone(v).withValues(alpha: 0.12)
-                          : Colors.white,
+                          : OmegaPalette.card,
                       borderRadius: t.rMd,
                       border: Border.all(
                           color: value == v

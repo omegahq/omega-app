@@ -308,7 +308,7 @@ class OmegaTokens extends ThemeExtension<OmegaTokens> {
   factory OmegaTokens.of(ViewMode mode, {bool dark = false}) {
     final p = dark ? OmegaPalette.dark : OmegaPalette.light;
     final brand = dark
-        ? _g(const [Color(0xFF34C5B5), Color(0xFF5ED6C8), Color(0xFF3E7FD6)],
+        ? _g(const [Color(0xFF168F83), Color(0xFF1FA597), Color(0xFF3569B0)],
             const [0, 0.45, 1])
         : _g(const [Color(0xFF0E9487), Color(0xFF2EC4B6), Color(0xFF3B82F6)],
             const [0, 0.45, 1]);
@@ -318,17 +318,17 @@ class OmegaTokens extends ThemeExtension<OmegaTokens> {
         : _g(const [Color(0xFF0E9487), Color(0xFF3B82F6), Color(0xFF8B5CF6)],
             const [0, 0.55, 1]);
     final childGradient = dark
-        ? _g(const [Color(0xFF3E7FD6), Color(0xFF5ED6C8), Color(0xFF34C5B5)],
+        ? _g(const [Color(0xFF3569B0), Color(0xFF1FA597), Color(0xFF168F83)],
             const [0, 0.5, 1])
         : _g(const [Color(0xFF3B82F6), Color(0xFF2EC4B6), Color(0xFF0E9487)],
             const [0, 0.5, 1]);
     final memoryGradient = dark
-        ? _g(const [Color(0xFF5ED6C8), Color(0xFF34C5B5), Color(0xFF3E7FD6)],
+        ? _g(const [Color(0xFF1FA597), Color(0xFF168F83), Color(0xFF3569B0)],
             const [0, 0.5, 1])
         : _g(const [Color(0xFF2EC4B6), Color(0xFF0E9487), Color(0xFF3B82F6)],
             const [0, 0.5, 1]);
     final heart = dark
-        ? _g(const [Color(0xFF34C5B5), Color(0xFF3E7FD6)])
+        ? _g(const [Color(0xFF1FA597), Color(0xFF3569B0)])
         : _g(const [Color(0xFF0E9487), Color(0xFF3B82F6)]);
     final soft = [
       BoxShadow(
@@ -345,7 +345,7 @@ class OmegaTokens extends ThemeExtension<OmegaTokens> {
         return OmegaTokens(
           accentGradient: brand,
           heroGradient: p.heroGradient,
-          heroShadow: p.primary.withValues(alpha: dark ? 0.45 : 0.32),
+          heroShadow: p.primary.withValues(alpha: dark ? 0.2 : 0.32),
           textGradient: tealText,
           accent: p.primary,
           brandGradient: brand,
@@ -361,7 +361,7 @@ class OmegaTokens extends ThemeExtension<OmegaTokens> {
         return OmegaTokens(
           accentGradient: childGradient,
           heroGradient: p.heroGradient,
-          heroShadow: p.blue.withValues(alpha: dark ? 0.5 : 0.35),
+          heroShadow: p.blue.withValues(alpha: dark ? 0.22 : 0.35),
           textGradient: childGradient,
           accent: dark ? p.blue : p.purple,
           brandGradient: brand,
@@ -377,7 +377,7 @@ class OmegaTokens extends ThemeExtension<OmegaTokens> {
         return OmegaTokens(
           accentGradient: memoryGradient,
           heroGradient: p.heroGradient,
-          heroShadow: p.primary.withValues(alpha: dark ? 0.5 : 0.35),
+          heroShadow: p.primary.withValues(alpha: dark ? 0.22 : 0.35),
           textGradient: memoryGradient,
           accent: dark ? p.primaryLight : p.purple,
           brandGradient: brand,

@@ -194,7 +194,7 @@ class _PersonSwitcher extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
             gradient: active ? g : null,
-            color: active ? null : Colors.white,
+            color: active ? null : OmegaPalette.card,
             borderRadius: BorderRadius.circular(18),
             border: active ? null : Border.all(color: OmegaPalette.border, width: 1.5),
           ),

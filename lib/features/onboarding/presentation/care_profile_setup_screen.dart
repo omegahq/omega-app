@@ -328,7 +328,7 @@ class _CareProfileSetupScreenState
         padding: const EdgeInsets.symmetric(vertical: 14),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: sel ? OmegaPalette.purple.withValues(alpha: 0.08) : Colors.white,
+          color: sel ? OmegaPalette.purple.withValues(alpha: 0.08) : OmegaPalette.card,
           borderRadius: context.tokens.rMd,
           border: Border.all(
             color: sel ? OmegaPalette.purple : OmegaPalette.border,

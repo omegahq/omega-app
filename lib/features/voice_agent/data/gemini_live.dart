@@ -96,6 +96,16 @@ class GeminiLiveSession {
             {'text': systemInstruction}
           ]
         },
+        // Server VAD: harder to trigger on background noise, tolerant of
+        // short pauses so a noise burst does not cut the answer off.
+        'realtimeInputConfig': {
+          'automaticActivityDetection': {
+            'startOfSpeechSensitivity': 'START_SENSITIVITY_LOW',
+            'endOfSpeechSensitivity': 'END_SENSITIVITY_LOW',
+            'prefixPaddingMs': 120,
+            'silenceDurationMs': 700,
+          },
+        },
         'inputAudioTranscription': {},
         'outputAudioTranscription': {},
       }

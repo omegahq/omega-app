@@ -15,7 +15,10 @@ void main() {
   });
 
   test('voice stream uses a longer target buffer than effects', () {
-    final fx = pulseBufferAttr(rate: 24000).buffer.asByteData().getUint32(4, Endian.host);
+    final fx = pulseBufferAttr(rate: 24000)
+        .buffer
+        .asByteData()
+        .getUint32(4, Endian.host);
     final voice = pulseBufferAttr(rate: 24000, tlengthMs: 200)
         .buffer
         .asByteData()
@@ -24,10 +27,12 @@ void main() {
   });
 
   test('voice output on Linux goes through the pulse player', () {
-    final src =
-        File('lib/features/voice_agent/data/voice_audio.dart').readAsStringSync();
-    expect(src, contains('PulsePlayer(sampleRate: sampleRate, streaming: true)'));
-    expect(src, contains('_pulse!.flush()'));
+    final src = File('lib/features/voice_agent/data/voice_audio.dart')
+        .readAsStringSync();
+    expect(
+        src, contains('PulsePlayer(sampleRate: sampleRate, streaming: true)'));
+    expect(src, contains('_pulse.flush()'));
+    expect(src, contains('isLinuxHost) ? _PulseSink(sampleRate)'));
   });
 
   test('signup screen hides the back arrow', () {

@@ -39,18 +39,20 @@ class GameDef {
   String desc(bool ar_) => ar_ ? descAr : descEn;
 }
 
-const _teal = OmegaPalette.primary;
-const _tealL = OmegaPalette.primaryLight;
-const _purple = OmegaPalette.purple;
-const _blue = OmegaPalette.blue;
-const _pink = OmegaPalette.pink;
+// Getters, not constants: the palette changes with the theme, and a cached
+// colour would keep whichever brightness was on screen first.
+Color get _teal => OmegaPalette.primary;
+Color get _tealL => OmegaPalette.primaryLight;
+Color get _purple => OmegaPalette.purple;
+Color get _blue => OmegaPalette.blue;
+Color get _pink => OmegaPalette.pink;
 const _amber = Color(0xFFF59E0B);
-const _red = OmegaPalette.error;
-const _green = OmegaPalette.success;
+Color get _red => OmegaPalette.error;
+Color get _green => OmegaPalette.success;
 const _indigo = Color(0xFF6366F1);
 
 /// All 13 games, in the prototype's order.
-const List<GameDef> kGames = [
+List<GameDef> kGames = [
   GameDef(id: 'match', cat: GameCat.memory, emoji: '🃏', from: _teal, to: _tealL, en: 'Memory Match', ar: 'الكروت المتطابقة', descEn: 'Find the pairs', descAr: 'لاقي الأزواج'),
   GameDef(id: 'numbers', cat: GameCat.memory, emoji: '🔢', from: _purple, to: _blue, en: 'Vanishing Numbers', ar: 'الأرقام المختفية', descEn: 'Remember the digits', descAr: 'افتكر الأرقام'),
   GameDef(id: 'colors', cat: GameCat.focus, emoji: '🎨', from: _pink, to: _purple, en: 'Color Chain', ar: 'سلسلة الألوان', descEn: 'Repeat the pattern', descAr: 'كرر الترتيب'),

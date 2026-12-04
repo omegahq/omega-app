@@ -69,12 +69,13 @@ class AssessmentShell extends ConsumerWidget {
       },
       child: Scaffold(
         body: DecoratedBox(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0xFFF8FAFC), Color(0xFFE2E8F0)],
-            ),
+          decoration: BoxDecoration(
+            gradient: OmegaPalette.backgroundGradient ??
+                const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFFF8FAFC), Color(0xFFE2E8F0)],
+                ),
           ),
           child: SafeArea(
             child: Column(
@@ -123,14 +124,14 @@ class AssessmentShell extends ConsumerWidget {
                           bottom: 0,
                           child: Container(
                             padding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               gradient: LinearGradient(
                                 begin: Alignment.bottomCenter,
                                 end: Alignment.topCenter,
                                 stops: [0.8, 1],
                                 colors: [
                                   OmegaPalette.bg,
-                                  Color(0x00F8FAFC),
+                                  const Color(0x00F8FAFC),
                                 ],
                               ),
                             ),
@@ -167,7 +168,7 @@ class _IconBtn extends StatelessWidget {
         height: 44,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: OmegaPalette.card,
           shape: BoxShape.circle,
           border: Border.all(color: OmegaPalette.border),
           boxShadow: [
@@ -203,7 +204,7 @@ class _Pills extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
               color: i < step
                   ? OmegaPalette.blue
-                  : (i == step ? OmegaPalette.primary : const Color(0xFFCBD5E1)),
+                  : (i == step ? OmegaPalette.primary : OmegaPalette.inactiveDots),
             ),
           ),
         ],
@@ -244,7 +245,7 @@ class InstructionBox extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 5),
               child: Text(sub!,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 12, color: OmegaPalette.slate)),
             ),
         ],
@@ -272,7 +273,7 @@ class AsmButton extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           gradient: on ? t.brandGradient : null,
-          color: on ? null : const Color(0xFFCBD5E1),
+          color: on ? null : OmegaPalette.inactiveDots,
           borderRadius: BorderRadius.circular(16),
           boxShadow: on
               ? [
@@ -335,7 +336,7 @@ class _StartInterstitialState extends State<StartInterstitial>
         const SizedBox(height: 20),
         Text(widget.title,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w800,
                 color: OmegaPalette.navy,
@@ -345,7 +346,7 @@ class _StartInterstitialState extends State<StartInterstitial>
           width: 280,
           child: Text(widget.desc,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 15, color: OmegaPalette.slate, height: 1.5)),
         ),
       ],
@@ -460,7 +461,7 @@ class _AssessmentResultState extends ConsumerState<AssessmentResult> {
           const SizedBox(height: 20),
           Text(_passed ? widget.greatTitle : widget.encourageTitle,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
                   color: OmegaPalette.navy,
@@ -471,7 +472,7 @@ class _AssessmentResultState extends ConsumerState<AssessmentResult> {
             child: Text(
                 '${_passed ? widget.greatDesc : widget.encourageDesc} (${widget.accuracy}%)',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 15, color: OmegaPalette.slate, height: 1.5)),
           ),
         ],

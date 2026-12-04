@@ -68,7 +68,7 @@ class _OmegaTextFieldState extends State<OmegaTextField> {
           padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
           child: Text(
             widget.label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w600,
               color: OmegaPalette.navy,
@@ -78,7 +78,7 @@ class _OmegaTextFieldState extends State<OmegaTextField> {
         AnimatedContainer(
           duration: const Duration(milliseconds: 250),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: OmegaPalette.card,
             borderRadius: t.rMd,
             border: Border.all(color: borderColor, width: 1.5),
             boxShadow: focused && !hasError
@@ -104,7 +104,7 @@ class _OmegaTextFieldState extends State<OmegaTextField> {
                   autofillHints: widget.autofillHints,
                   onChanged: widget.onChanged,
                   textInputAction: widget.textInputAction,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w500,
                     color: OmegaPalette.navy,
@@ -139,7 +139,7 @@ class _OmegaTextFieldState extends State<OmegaTextField> {
             padding: const EdgeInsetsDirectional.only(start: 4, top: 4),
             child: Text(
               widget.error!,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w500,
                 color: OmegaPalette.error,

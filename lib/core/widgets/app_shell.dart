@@ -53,8 +53,8 @@ class AppShell extends StatelessWidget {
       body: MediaQuery.removePadding(
           context: context, removeBottom: true, child: child),
       bottomNavigationBar: DecoratedBox(
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: OmegaPalette.card,
           border: Border(top: BorderSide(color: OmegaPalette.border, width: 1.5)),
         ),
         child: SafeArea(
@@ -83,7 +83,7 @@ class AppShell extends StatelessWidget {
                                 size: 23,
                                 color: i == selected
                                     ? t.accent
-                                    : OmegaPalette.slate),
+                                    : OmegaPalette.textMuted),
                             const SizedBox(height: 3),
                             Text(labels[i],
                                 maxLines: 1,
@@ -93,7 +93,7 @@ class AppShell extends StatelessWidget {
                                     fontWeight: FontWeight.w700,
                                     color: i == selected
                                         ? t.accent
-                                        : OmegaPalette.slate)),
+                                        : OmegaPalette.textMuted)),
                           ],
                         ),
                       ),

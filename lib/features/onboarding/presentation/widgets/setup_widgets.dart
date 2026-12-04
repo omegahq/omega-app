@@ -37,7 +37,7 @@ class SetupSectionTitle extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Text(text,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 14, fontWeight: FontWeight.w700, color: OmegaPalette.navy)),
         ],
       ),
@@ -55,7 +55,7 @@ class SetupErrorText extends StatelessWidget {
       : Padding(
           padding: const EdgeInsetsDirectional.only(start: 4, top: 6),
           child: Text(text!,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 11.5, fontWeight: FontWeight.w500, color: OmegaPalette.error)),
         );
 }
@@ -94,7 +94,7 @@ class AgeStepper extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: OmegaPalette.card,
         borderRadius: t.rLg,
         border: Border.all(color: OmegaPalette.border, width: 1.5),
       ),
@@ -107,7 +107,7 @@ class AgeStepper extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text('$value',
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 34, fontWeight: FontWeight.w800, color: OmegaPalette.navy)),
               const SizedBox(width: 6),
               Text(l.years, style: Theme.of(context).textTheme.bodySmall),

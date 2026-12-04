@@ -173,14 +173,14 @@ class _SheetState extends ConsumerState<DailyCheckinSheet> {
                       children: [
                         Text(n == null ? l.ciTitle : l.ciTitleChild(n),
                             key: const Key('ciTitle'),
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 19,
                                 fontWeight: FontWeight.w800,
                                 color: OmegaPalette.navy,
                                 height: 1.25)),
                         const SizedBox(height: 6),
                         Text(n == null ? l.ciSub : l.ciSubChild(n),
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 12,
                                 color: OmegaPalette.slate,
                                 height: 1.5)),
@@ -192,7 +192,7 @@ class _SheetState extends ConsumerState<DailyCheckinSheet> {
                               color: OmegaPalette.purple.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(99)),
                           child: Text(l.ciOptional,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
                                   color: OmegaPalette.purple)),
@@ -210,7 +210,7 @@ class _SheetState extends ConsumerState<DailyCheckinSheet> {
                       decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: OmegaPalette.primary.withValues(alpha: 0.08)),
-                      child: const Icon(Icons.close,
+                      child: Icon(Icons.close,
                           size: 15, color: OmegaPalette.slate),
                     ),
                   ),
@@ -270,7 +270,7 @@ class _SheetState extends ConsumerState<DailyCheckinSheet> {
                     key: const Key('ciSkip'),
                     onPressed: () => Navigator.of(context).pop(),
                     child: Text(l.ciSkip,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 12.5, color: OmegaPalette.slate)),
                   ),
                 ],
@@ -311,7 +311,7 @@ class _Question extends StatelessWidget {
       duration: const Duration(milliseconds: 300),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: OmegaPalette.card,
         borderRadius: t.rLg,
         border: Border.all(
             color: value == null
@@ -337,12 +337,12 @@ class _Question extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: OmegaPalette.navy)),
                   Text(sub,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 11, color: OmegaPalette.slate, height: 1.4)),
                 ],
               ),
@@ -444,7 +444,7 @@ class _SleepStepState extends ConsumerState<_SleepStep> {
                   Expanded(
                     child: Text(l.ssTitle,
                         key: const Key('ssTitle'),
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 19,
                             fontWeight: FontWeight.w800,
                             color: OmegaPalette.navy,
@@ -460,7 +460,7 @@ class _SleepStepState extends ConsumerState<_SleepStep> {
                       decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: OmegaPalette.primary.withValues(alpha: 0.08)),
-                      child: const Icon(Icons.close,
+                      child: Icon(Icons.close,
                           size: 15, color: OmegaPalette.slate),
                     ),
                   ),
@@ -475,7 +475,7 @@ class _SleepStepState extends ConsumerState<_SleepStep> {
                       padding: const EdgeInsets.fromLTRB(22, 4, 22, 12),
                       children: [
                         Text(l.ssIntro,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 13,
                                 color: OmegaPalette.slate,
                                 height: 1.5)),
@@ -487,7 +487,7 @@ class _SleepStepState extends ConsumerState<_SleepStep> {
                         SleepStressQuestions(answers: widget.answers),
                         const SizedBox(height: 14),
                         Text(l.ssEnglishNote,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 11.5, color: OmegaPalette.slate)),
                       ],
                     ),

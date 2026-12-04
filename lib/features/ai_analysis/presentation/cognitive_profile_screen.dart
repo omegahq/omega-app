@@ -54,7 +54,7 @@ class CognitiveProfileScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(l.profGreet,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
                         color: OmegaPalette.slate,
@@ -139,7 +139,7 @@ class _OverallCard extends StatelessWidget {
       borderRadius: t.rXl,
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: OmegaPalette.card,
           borderRadius: t.rXl,
           border: Border.all(color: OmegaPalette.border, width: 1.5),
           boxShadow: [
@@ -162,7 +162,7 @@ class _OverallCard extends StatelessWidget {
                       Localizations.localeOf(context).languageCode == 'ar'
                           ? l.profOverall
                           : l.profOverall.toUpperCase(),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w700,
                           color: OmegaPalette.slate,
@@ -201,7 +201,7 @@ class _OverallCard extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 2),
-                            const Text('%',
+                            Text('%',
                                 style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w700,
@@ -269,7 +269,7 @@ class _RingPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = w
           ..strokeCap = StrokeCap.round
-          ..shader = const LinearGradient(
+          ..shader = LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
@@ -325,7 +325,7 @@ class _Highlight extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(skillName(l, skill),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
                           color: OmegaPalette.navy,
@@ -335,7 +335,7 @@ class _Highlight extends StatelessWidget {
                       Localizations.localeOf(context).languageCode == 'ar'
                           ? tag
                           : tag.toUpperCase(),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w600,
                           color: OmegaPalette.slate,
@@ -369,7 +369,7 @@ class _AiBlock extends StatelessWidget {
         delayMs: 1100,
         child: Text(l.profAiLocal,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 11.5, color: OmegaPalette.slate, height: 1.5)),
       );
     }
@@ -387,7 +387,7 @@ class _AiBlock extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: OmegaPalette.card,
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
                   color: OmegaPalette.purple.withValues(alpha: 0.25),
@@ -399,7 +399,7 @@ class _AiBlock extends StatelessWidget {
                 for (var i = 0; i < lines.length; i++) ...[
                   if (i > 0) const SizedBox(height: 8),
                   Text(lines[i],
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 12,
                           color: OmegaPalette.navy,
                           height: 1.55)),

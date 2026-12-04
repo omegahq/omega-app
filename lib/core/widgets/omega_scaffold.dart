@@ -12,7 +12,11 @@ class OmegaBackground extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const ColoredBox(color: OmegaPalette.bg),
+        DecoratedBox(
+          decoration: BoxDecoration(
+              color: OmegaPalette.bg,
+              gradient: OmegaPalette.backgroundGradient),
+        ),
         Positioned.fill(
           child: IgnorePointer(
             child: DecoratedBox(

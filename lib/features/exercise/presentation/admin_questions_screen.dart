@@ -237,7 +237,7 @@ class AdminQuestionsScreen extends ConsumerWidget {
           IconButton(
             tooltip: l.aqDelete,
             onPressed: () => _confirmDelete(context, ref, l, q),
-            icon: const Icon(Icons.delete_outline,
+            icon: Icon(Icons.delete_outline,
                 size: 18, color: OmegaPalette.error),
           ),
         ]),

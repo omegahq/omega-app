@@ -169,7 +169,7 @@ class _Paywall extends ConsumerWidget {
                 constraints: const BoxConstraints(maxWidth: 300),
                 child: Text(l.wsPaywallTitle,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
                         color: OmegaPalette.navy,
@@ -186,7 +186,7 @@ class _Paywall extends ConsumerWidget {
                 constraints: const BoxConstraints(maxWidth: 300),
                 child: Text(l.wsPaywallDesc,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 13,
                         color: OmegaPalette.slate,
                         height: 1.6)),
@@ -203,7 +203,7 @@ class _Paywall extends ConsumerWidget {
                   padding: const EdgeInsets.symmetric(
                       horizontal: 16, vertical: 14),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: OmegaPalette.card,
                     borderRadius: context.tokens.rXl,
                     border:
                         Border.all(color: OmegaPalette.border, width: 1.5),
@@ -239,7 +239,7 @@ class _Paywall extends ConsumerWidget {
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(features[i],
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w500,
                                     color: OmegaPalette.navy,
@@ -279,7 +279,7 @@ class _Paywall extends ConsumerWidget {
                   child: Column(
                     children: [
                       Text(up(l.wsPriceLabel),
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
                               color: OmegaPalette.purple,
@@ -303,7 +303,7 @@ class _Paywall extends ConsumerWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(l.wsPricePeriod,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
                                   color: OmegaPalette.slate)),
@@ -312,7 +312,7 @@ class _Paywall extends ConsumerWidget {
                       const SizedBox(height: 4),
                       Text(l.wsPriceNote,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w500,
                               color: OmegaPalette.slate)),
@@ -468,7 +468,7 @@ class _Schedule extends ConsumerWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(l.wsHeaderTitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
                         color: OmegaPalette.navy,
@@ -476,7 +476,7 @@ class _Schedule extends ConsumerWidget {
                         height: 1.2)),
                 const SizedBox(height: 4),
                 Text(l.wsHeaderSub,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 13, color: OmegaPalette.slate, height: 1.5)),
               ],
             ),
@@ -555,7 +555,7 @@ class _Stat extends StatelessWidget {
       borderRadius: BorderRadius.circular(18),
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: OmegaPalette.card,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: OmegaPalette.border, width: 1.5),
         ),
@@ -588,7 +588,7 @@ class _Stat extends StatelessWidget {
                     textBaseline: TextBaseline.alphabetic,
                     children: [
                       Text('$value',
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.w800,
                               color: OmegaPalette.navy,
@@ -598,7 +598,7 @@ class _Stat extends StatelessWidget {
                       Flexible(
                         child: Text(unit,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: OmegaPalette.slate)),
@@ -607,7 +607,7 @@ class _Stat extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(ar ? label : label.toUpperCase(),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w600,
                           color: OmegaPalette.slate,
@@ -657,7 +657,7 @@ class _DayCard extends StatelessWidget {
                 const Text('\u{1F634}', style: TextStyle(fontSize: 18, height: 1)),
                 const SizedBox(width: 8),
                 Text(l.wsRestDay,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
                         fontStyle: FontStyle.italic,
@@ -684,10 +684,10 @@ class _DayCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(999),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(Icons.schedule, size: 11, color: OmegaPalette.primary),
+              Icon(Icons.schedule, size: 11, color: OmegaPalette.primary),
               const SizedBox(width: 4),
               Text(l.planMin('${day.minutes}'),
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w700,
                       color: OmegaPalette.primary)),
@@ -776,7 +776,7 @@ class _SessionRow extends StatelessWidget {
               Flexible(
                 child: Text(skillName(l, s.skill),
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w700,
                         color: OmegaPalette.navy,
@@ -790,7 +790,7 @@ class _SessionRow extends StatelessWidget {
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(l.planMin('${s.minutes}'),
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 10.5,
                         fontWeight: FontWeight.w600,
                         color: OmegaPalette.primary)),

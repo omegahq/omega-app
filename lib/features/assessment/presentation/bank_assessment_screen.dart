@@ -241,7 +241,7 @@ class _BankState extends ConsumerState<BankAssessmentScreen> with AsmTimers {
               padding: const EdgeInsets.only(bottom: 14),
               child: Text(story,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 15, color: OmegaPalette.slate, height: 1.5)),
             ),
           // While studying, the question text is hidden: it often describes
@@ -252,7 +252,7 @@ class _BankState extends ConsumerState<BankAssessmentScreen> with AsmTimers {
               padding: const EdgeInsets.only(top: 6),
               child: Text(studyText,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 13, color: OmegaPalette.slate, height: 1.4)),
             ),
           if (!studying)
@@ -279,7 +279,7 @@ class _BankState extends ConsumerState<BankAssessmentScreen> with AsmTimers {
                         const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
                     child: Text(opts[k],
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             color: OmegaPalette.navy)),
@@ -304,7 +304,7 @@ class _BankState extends ConsumerState<BankAssessmentScreen> with AsmTimers {
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(explanation,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 13.5, color: OmegaPalette.slate, height: 1.5)),
               ),
           ],

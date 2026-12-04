@@ -234,7 +234,7 @@ class _AddMemoryItemScreenState extends ConsumerState<AddMemoryItemScreen> {
                                         fit: BoxFit.cover),
                               ),
                               child: _photo == null
-                                  ? const Icon(Icons.photo_camera_outlined,
+                                  ? Icon(Icons.photo_camera_outlined,
                                       size: 30, color: OmegaPalette.slate)
                                   : null,
                             ),
@@ -248,10 +248,10 @@ class _AddMemoryItemScreenState extends ConsumerState<AddMemoryItemScreen> {
                                       _photo = null;
                                       _photoPath = null;
                                     }),
-                                child: const CircleAvatar(
+                                child: CircleAvatar(
                                   radius: 12,
                                   backgroundColor: OmegaPalette.error,
-                                  child: Icon(Icons.close,
+                                  child: const Icon(Icons.close,
                                       size: 14, color: Colors.white),
                                 ),
                               ),
@@ -357,7 +357,7 @@ class _AddMemoryItemScreenState extends ConsumerState<AddMemoryItemScreen> {
                                     Theme.of(context).textTheme.bodyMedium,
                               ),
                             ),
-                            const Icon(Icons.calendar_today_outlined,
+                            Icon(Icons.calendar_today_outlined,
                                 size: 16, color: OmegaPalette.slate),
                           ]),
                         ),
@@ -396,7 +396,7 @@ class _AddMemoryItemScreenState extends ConsumerState<AddMemoryItemScreen> {
                   child: TextButton(
                     onPressed: () => context.pop(),
                     child: Text(l.amCancel,
-                        style: const TextStyle(color: OmegaPalette.slate)),
+                        style: TextStyle(color: OmegaPalette.slate)),
                   ),
                 ),
               ],

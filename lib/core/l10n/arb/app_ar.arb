@@ -805,5 +805,9 @@
   "plHint2Label": "تلميح ٢",
   "plExplainLabel": "الشرح",
   "plVisualInstr": "أي خيار يطابق الهدف؟",
-  "plVisualTarget": "الهدف"
+  "plVisualTarget": "الهدف",
+  "stLabelTheme": "المظهر",
+  "stThemeSystem": "تلقائي",
+  "stThemeLight": "فاتح",
+  "stThemeDark": "داكن"
 }

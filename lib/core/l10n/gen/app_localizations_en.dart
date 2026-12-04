@@ -2538,4 +2538,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plVisualTarget => 'Target';
+
+  @override
+  String get stLabelTheme => 'Theme';
+
+  @override
+  String get stThemeSystem => 'Auto';
+
+  @override
+  String get stThemeLight => 'Light';
+
+  @override
+  String get stThemeDark => 'Dark';
 }

@@ -72,7 +72,7 @@ class _PersonSwitcher extends ConsumerWidget {
                       shape: BoxShape.circle,
                       color: OmegaPalette.primary.withValues(alpha: 0.08),
                     ),
-                    child: const Icon(Icons.close_rounded,
+                    child: Icon(Icons.close_rounded,
                         size: 16, color: OmegaPalette.slate),
                   ),
                 ),
@@ -132,10 +132,10 @@ class _PersonSwitcher extends ConsumerWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.add_rounded, size: 16, color: OmegaPalette.purple),
+                      Icon(Icons.add_rounded, size: 16, color: OmegaPalette.purple),
                       const SizedBox(width: 8),
                       Text(l.addPersonSheetLabel,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w700,
                               color: OmegaPalette.purple)),

@@ -10,7 +10,6 @@ class StepProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.tokens;
     return Column(
       children: [
         ClipRRect(
@@ -25,7 +24,7 @@ class StepProgress extends StatelessWidget {
                   widthFactor: step / 3,
                 heightFactor: 1,
                   child: DecoratedBox(
-                    decoration: BoxDecoration(gradient: t.brandGradient),
+                    decoration: BoxDecoration(gradient: OmegaPalette.progressGradient),
                   ),
                 ),
               ],

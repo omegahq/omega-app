@@ -145,7 +145,7 @@ class _ProblemGameState extends ConsumerState<ProblemGame> {
         Container(
           key: const Key('problemCard'),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: OmegaPalette.card,
             borderRadius: t.rXl,
             border: Border.all(color: OmegaPalette.border, width: 1.5),
             boxShadow: [
@@ -437,7 +437,7 @@ class _TryBanner extends StatelessWidget {
             borderRadius: context.tokens.rMd,
           ),
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            const Icon(Icons.error_outline_rounded,
+            Icon(Icons.error_outline_rounded,
                 size: 14, color: OmegaPalette.error),
             const SizedBox(width: 8),
             Flexible(

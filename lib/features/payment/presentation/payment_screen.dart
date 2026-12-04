@@ -126,7 +126,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                         const SizedBox(height: 8),
                         _summaryRow(context, l.paySummaryTypeLabel,
                             l.paySummaryTypeValue),
-                        const Divider(
+                        Divider(
                             height: 18, color: OmegaPalette.border),
                         _summaryRow(context, l.paySummaryTotalLabel, '\$4.99',
                             total: true),
@@ -197,7 +197,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                     child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.lock_outline_rounded,
+                          Icon(Icons.lock_outline_rounded,
                               size: 13, color: OmegaPalette.slate),
                           const SizedBox(width: 6),
                           Flexible(
@@ -231,7 +231,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                         child: TextButton(
                           onPressed: () => context.go(Routes.home),
                           child: Text(l.paySkipLabel,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   color: OmegaPalette.slate)),
                         ),
                       ),

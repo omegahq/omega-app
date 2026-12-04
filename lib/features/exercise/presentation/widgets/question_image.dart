@@ -45,7 +45,7 @@ class _QuestionImageState extends ConsumerState<QuestionImage> {
     Widget failed() => box(Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.broken_image_outlined,
+            Icon(Icons.broken_image_outlined,
                 color: OmegaPalette.slate, size: 28),
             const SizedBox(height: 6),
             Text(l.qiLoadFailed,

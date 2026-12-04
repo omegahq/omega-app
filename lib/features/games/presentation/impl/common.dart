@@ -15,13 +15,13 @@ class GInfo extends StatelessWidget {
             Text(
               text,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: OmegaPalette.slate),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: OmegaPalette.slate),
             ),
             if (small != null)
               Text(
                 small!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: OmegaPalette.slate),
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: OmegaPalette.slate),
               ),
           ],
         ),
@@ -78,11 +78,11 @@ const kFireGradient = LinearGradient(
   end: Alignment.bottomRight,
   colors: [Color(0xFFF59E0B), Color(0xFFEF4444)],
 );
-const kLitGradient = LinearGradient(
-  begin: Alignment.topLeft,
-  end: Alignment.bottomRight,
-  colors: [OmegaPalette.purple, OmegaPalette.blue],
-);
+LinearGradient get kLitGradient => LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [OmegaPalette.purple, OmegaPalette.blue],
+    );
 
 /// A card that turns over around its vertical axis (3D flip, 350 ms).
 /// [faceUp] shows [front]; otherwise [back]. The face swaps at the halfway

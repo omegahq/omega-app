@@ -74,7 +74,7 @@ class _Count extends StatelessWidget {
           borderRadius: BorderRadius.circular(999),
         ),
         child: Text(text,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w600,
                 color: OmegaPalette.slate)),
@@ -118,7 +118,7 @@ class _Hero extends StatelessWidget {
           delayMs: 400,
           child: Text(l.cmpTitle,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
                   color: OmegaPalette.navy,
@@ -132,7 +132,7 @@ class _Hero extends StatelessWidget {
             constraints: const BoxConstraints(maxWidth: 300),
             child: Text(l.cmpDesc,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 13.5, color: OmegaPalette.slate, height: 1.6)),
           ),
         ),
@@ -182,13 +182,13 @@ class _AiNote extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Text(l.cmpAiText,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w600,
                     color: OmegaPalette.navy,
                     height: 1.5)),
           ),
-          const BounceDots(color: OmegaPalette.purple),
+          BounceDots(color: OmegaPalette.purple),
         ],
       ),
     );

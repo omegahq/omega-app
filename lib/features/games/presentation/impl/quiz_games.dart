@@ -124,7 +124,7 @@ class _QuizGameState extends State<QuizGame> {
                 ? const Text('❓',
                     style: TextStyle(fontSize: 56, fontWeight: FontWeight.w800))
                 : DefaultTextStyle.merge(
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 56,
                         height: 1.25,
                         fontWeight: FontWeight.w800,
@@ -204,7 +204,7 @@ class _Option extends StatelessWidget {
           ),
         ),
         child: DefaultTextStyle.merge(
-          style: const TextStyle(
+          style: TextStyle(
               fontSize: 26, fontWeight: FontWeight.w800, color: OmegaPalette.navy),
           child: FittedBox(fit: BoxFit.scaleDown, child: child),
         ),

@@ -325,7 +325,7 @@ class _ExitButton extends StatelessWidget {
                   offset: const Offset(0, 4)),
             ],
           ),
-          child: const Icon(Icons.close_rounded,
+          child: Icon(Icons.close_rounded,
               size: 15, color: OmegaPalette.slate),
         ),
       );
@@ -427,7 +427,7 @@ class _StatusTextState extends State<_StatusText>
               child: Container(
                 width: 8,
                 height: 8,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                     shape: BoxShape.circle, color: OmegaPalette.primary),
               ),
             ),
@@ -751,7 +751,7 @@ class _Stat extends StatelessWidget {
       constraints: const BoxConstraints(minWidth: 80),
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: OmegaPalette.card,
         borderRadius: context.tokens.rMd,
         border: Border.all(color: OmegaPalette.border, width: 1.5),
       ),

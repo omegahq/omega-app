@@ -71,11 +71,11 @@ class AssessmentIntroScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.timer_outlined,
+                      Icon(Icons.timer_outlined,
                           size: 16, color: OmegaPalette.primary),
                       const SizedBox(width: 6),
                       Text(l.aiDuration,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: OmegaPalette.primary)),
@@ -94,7 +94,7 @@ class AssessmentIntroScreen extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 14, vertical: 10),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: OmegaPalette.card,
                             borderRadius: t.rMd,
                             border: Border.all(color: OmegaPalette.border, width: 1.5),
                           ),
@@ -123,7 +123,7 @@ class AssessmentIntroScreen extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.info_outline,
+                        Icon(Icons.info_outline,
                             size: 18, color: OmegaPalette.primary),
                         const SizedBox(width: 10),
                         Expanded(

@@ -267,7 +267,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         onPressed: _forgot,
                         child: Text(
                           l.forgot,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: OmegaPalette.primary,
                             fontWeight: FontWeight.w500,
                             fontSize: 13,
@@ -284,13 +284,13 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                   const SizedBox(height: 20),
                   Row(
                     children: [
-                      const Expanded(child: Divider(color: OmegaPalette.border)),
+                      Expanded(child: Divider(color: OmegaPalette.border)),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         child: Text(l.orText,
                             style: Theme.of(context).textTheme.bodySmall),
                       ),
-                      const Expanded(child: Divider(color: OmegaPalette.border)),
+                      Expanded(child: Divider(color: OmegaPalette.border)),
                     ],
                   ),
                   const SizedBox(height: 20),
@@ -454,10 +454,10 @@ class _SocialButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Material(
-      color: Colors.white,
+      color: OmegaPalette.card,
       shape: RoundedRectangleBorder(
         borderRadius: t.rMd,
-        side: const BorderSide(color: OmegaPalette.border, width: 1.5),
+        side: BorderSide(color: OmegaPalette.border, width: 1.5),
       ),
       child: InkWell(
         borderRadius: t.rMd,
@@ -474,7 +474,7 @@ class _SocialButton extends StatelessWidget {
                 child: Text(label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w600,
                         color: OmegaPalette.navy)),

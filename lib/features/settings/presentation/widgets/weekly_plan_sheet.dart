@@ -77,14 +77,14 @@ class _State extends ConsumerState<_WeeklyPlanSheet> {
               const SizedBox(height: 14),
               Text(l.wpSettingsLabel,
                   key: const Key('wpTitle'),
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 19,
                       fontWeight: FontWeight.w800,
                       color: OmegaPalette.navy)),
               if (person != null) ...[
                 const SizedBox(height: 4),
                 Text(l.wpFor(person.name),
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12.5, color: OmegaPalette.slate)),
               ],
               const SizedBox(height: 18),

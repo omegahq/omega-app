@@ -56,7 +56,7 @@ class _State extends ConsumerState<SleepStressScreen> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(l.ssTitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
                           color: OmegaPalette.navy)),
@@ -93,7 +93,7 @@ class _State extends ConsumerState<SleepStressScreen> {
       padding: const EdgeInsets.fromLTRB(22, 6, 22, 24),
       children: [
         Text(l.ssIntro,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 13.5, color: OmegaPalette.slate, height: 1.55)),
         const SizedBox(height: 14),
         if (st.failed) ...[

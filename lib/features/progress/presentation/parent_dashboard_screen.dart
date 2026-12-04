@@ -195,7 +195,7 @@ class ParentDashboardScreen extends ConsumerWidget {
                 : Column(children: [
                     for (var i = 0; i < data.skills.length; i++) ...[
                       if (i > 0)
-                        const Divider(height: 1, color: OmegaPalette.border),
+                        Divider(height: 1, color: OmegaPalette.border),
                       _dashSkill(context, l, data.skills[i]),
                     ],
                   ]),
@@ -214,7 +214,7 @@ class ParentDashboardScreen extends ConsumerWidget {
             ),
             child: Column(children: [
               for (var i = 0; i < week.days.length; i++) ...[
-                if (i > 0) const Divider(height: 1, color: OmegaPalette.border),
+                if (i > 0) Divider(height: 1, color: OmegaPalette.border),
                 _dayRow(context, l, week.days[i], dayNames[week.days[i].index],
                     todayIdx, sessionDays),
               ],
@@ -320,7 +320,7 @@ class ParentDashboardScreen extends ConsumerWidget {
               value: s.current.clamp(0, 100) / 100,
               minHeight: 6,
               color: color,
-              backgroundColor: OmegaPalette.border,
+              backgroundColor: OmegaPalette.track,
             ),
           ),
         ),

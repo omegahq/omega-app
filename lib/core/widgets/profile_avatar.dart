@@ -30,7 +30,6 @@ class ProfileAvatar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = context.tokens;
     final local = profile.avatarLocalPath;
     final remote = profile.avatarPath;
 
@@ -39,7 +38,7 @@ class ProfileAvatar extends ConsumerWidget {
           height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            gradient: t.brandGradient,
+            gradient: OmegaPalette.avatarGradient,
             boxShadow: [
               BoxShadow(
                   color: OmegaPalette.primary.withValues(alpha: 0.3),

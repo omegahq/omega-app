@@ -404,7 +404,7 @@ class _StatCard extends StatelessWidget {
     return Expanded(
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: OmegaPalette.card,
           borderRadius: context.tokens.rLg,
           border: Border.all(color: OmegaPalette.border, width: 1.5),
         ),
@@ -459,18 +459,18 @@ class _StatCard extends StatelessWidget {
                       children: [
                         CountUp(
                           target: value,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.w800,
                               letterSpacing: -1,
                               height: 1,
                               color: OmegaPalette.navy,
-                              fontFeatures: [FontFeature.tabularFigures()]),
+                              fontFeatures: [const FontFeature.tabularFigures()]),
                         ),
                         if (suffix.isNotEmpty) ...[
                           const SizedBox(width: 3),
                           Text(suffix,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: OmegaPalette.slate)),
@@ -522,7 +522,7 @@ class _CompareCard extends StatelessWidget {
     };
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: OmegaPalette.card,
         borderRadius: t.rXl,
         border: Border.all(color: OmegaPalette.border, width: 1.5),
       ),
@@ -678,7 +678,7 @@ class _ExerciseRow extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: OmegaPalette.card,
         borderRadius: context.tokens.rLg,
         border: Border.all(color: OmegaPalette.border, width: 1.5),
       ),

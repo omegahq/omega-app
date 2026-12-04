@@ -27,7 +27,7 @@ class _GlassCircle extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.white.withValues(alpha: 0.85),
+            color: OmegaPalette.glass.withValues(alpha: 0.85),
             border: Border.all(color: OmegaPalette.primary.withValues(alpha: 0.15)),
             boxShadow: [
               BoxShadow(
@@ -89,7 +89,7 @@ class LangToggle extends ConsumerWidget {
           constraints: const BoxConstraints(minHeight: 44),
           padding: const EdgeInsets.symmetric(horizontal: 14),
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.85),
+            color: OmegaPalette.glass.withValues(alpha: 0.85),
             borderRadius: BorderRadius.circular(OmegaTokens.radiusPill),
             border: Border.all(color: OmegaPalette.primary.withValues(alpha: 0.15)),
             boxShadow: [
@@ -103,17 +103,17 @@ class LangToggle extends ConsumerWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.language, size: 15, color: OmegaPalette.primary),
+              Icon(Icons.language, size: 15, color: OmegaPalette.primary),
               const SizedBox(width: 6),
               Text(l.langCurrentLabel,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 13, fontWeight: FontWeight.w600, color: OmegaPalette.primary)),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 6),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
                 child: Text('|', style: TextStyle(color: OmegaPalette.border)),
               ),
               Text(l.langOtherLabel,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 13, fontWeight: FontWeight.w500, color: OmegaPalette.slate)),
             ],
           ),

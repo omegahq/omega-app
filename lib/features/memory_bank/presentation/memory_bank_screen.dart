@@ -151,7 +151,7 @@ class _MemoryBankScreenState extends ConsumerState<MemoryBankScreen> {
                           value: percent / 100,
                           minHeight: 8,
                           color: OmegaPalette.primary,
-                          backgroundColor: OmegaPalette.border,
+                          backgroundColor: OmegaPalette.track,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -176,7 +176,7 @@ class _MemoryBankScreenState extends ConsumerState<MemoryBankScreen> {
                   child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.lock_outline_rounded,
+                        Icon(Icons.lock_outline_rounded,
                             size: 14, color: OmegaPalette.slate),
                         const SizedBox(width: 6),
                         Expanded(
@@ -200,7 +200,7 @@ class _MemoryBankScreenState extends ConsumerState<MemoryBankScreen> {
                   child: TextButton(
                     onPressed: () => context.go(Routes.home),
                     child: Text(l.mbSkip,
-                        style: const TextStyle(color: OmegaPalette.slate)),
+                        style: TextStyle(color: OmegaPalette.slate)),
                   ),
                 ),
               ],
@@ -277,7 +277,7 @@ class _MemoryBankScreenState extends ConsumerState<MemoryBankScreen> {
           ),
         ),
         if (open) ...[
-          const Divider(height: 1, color: OmegaPalette.border),
+          Divider(height: 1, color: OmegaPalette.border),
           Padding(
             padding: const EdgeInsets.all(12),
             child: Column(children: [
@@ -301,7 +301,7 @@ class _MemoryBankScreenState extends ConsumerState<MemoryBankScreen> {
               OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(42),
-                  side: const BorderSide(
+                  side: BorderSide(
                       color: OmegaPalette.primary, style: BorderStyle.solid),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),
@@ -355,8 +355,8 @@ class _MemoryBankScreenState extends ConsumerState<MemoryBankScreen> {
           borderRadius: BorderRadius.circular(999),
           onTap: () =>
               ref.read(memoryBankActionsProvider).remove(item),
-          child: const Padding(
-            padding: EdgeInsets.all(6),
+          child: Padding(
+            padding: const EdgeInsets.all(6),
             child:
                 Icon(Icons.close, size: 16, color: OmegaPalette.slate),
           ),

@@ -60,14 +60,14 @@ class PersonalizedPlanScreen extends ConsumerWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.auto_awesome,
+                      Icon(Icons.auto_awesome,
                           size: 13, color: OmegaPalette.purple),
                       const SizedBox(width: 7),
                       Text(
                           Localizations.localeOf(context).languageCode == 'ar'
                               ? l.planBadge
                               : l.planBadge.toUpperCase(),
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
                               color: OmegaPalette.purple,
@@ -83,7 +83,7 @@ class PersonalizedPlanScreen extends ConsumerWidget {
                   constraints: const BoxConstraints(maxWidth: 320),
                   child: Text(l.planTitle,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.w800,
                           color: OmegaPalette.navy,
@@ -98,7 +98,7 @@ class PersonalizedPlanScreen extends ConsumerWidget {
                   constraints: const BoxConstraints(maxWidth: 320),
                   child: Text(l.planDesc,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 13,
                           color: OmegaPalette.slate,
                           height: 1.6)),
@@ -143,7 +143,7 @@ class _PriorityCard extends StatelessWidget {
         borderRadius: t.rXl,
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: OmegaPalette.card,
             borderRadius: t.rXl,
             border: Border.all(color: OmegaPalette.border, width: 1.5),
           ),
@@ -200,14 +200,14 @@ class _PriorityCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(skillName(l, item.skill),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w700,
                                       color: OmegaPalette.navy,
                                       letterSpacing: -0.2)),
                               const SizedBox(height: 3),
                               Text(l.planCurrent,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w500,
                                       color: OmegaPalette.slate)),
@@ -237,15 +237,15 @@ class _PriorityCard extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Padding(
-                            padding: EdgeInsets.only(top: 1),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 1),
                             child: Icon(Icons.info_outline,
                                 size: 14, color: OmegaPalette.primary),
                           ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(reason,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w500,
                                     color: OmegaPalette.navy,
@@ -285,7 +285,7 @@ class _Stat extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: OmegaPalette.card,
           borderRadius: context.tokens.rMd,
           border: Border.all(color: OmegaPalette.border),
         ),
@@ -297,7 +297,7 @@ class _Stat extends StatelessWidget {
             Flexible(
               child: Text(text,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,
                       color: OmegaPalette.navy)),

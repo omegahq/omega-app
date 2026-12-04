@@ -196,12 +196,12 @@ class _VanishingNumbersGameState extends State<VanishingNumbersGame> {
         Text(
           shown,
           key: const Key('numbersDisplay'),
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 40,
             fontWeight: FontWeight.w800,
             letterSpacing: 6,
             color: OmegaPalette.primary,
-            fontFeatures: [FontFeature.tabularFigures()],
+            fontFeatures: [const FontFeature.tabularFigures()],
           ),
         ),
         const SizedBox(height: 16),
@@ -223,7 +223,7 @@ class _VanishingNumbersGameState extends State<VanishingNumbersGame> {
                     style: OutlinedButton.styleFrom(
                       backgroundColor: Colors.white,
                       foregroundColor: OmegaPalette.navy,
-                      side: const BorderSide(width: 1.5, color: OmegaPalette.border),
+                      side: BorderSide(width: 1.5, color: OmegaPalette.border),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     ),
                     child: Text(k, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),

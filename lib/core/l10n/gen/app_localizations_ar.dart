@@ -2496,4 +2496,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get plVisualTarget => 'الهدف';
+
+  @override
+  String get stLabelTheme => 'المظهر';
+
+  @override
+  String get stThemeSystem => 'تلقائي';
+
+  @override
+  String get stThemeLight => 'فاتح';
+
+  @override
+  String get stThemeDark => 'داكن';
 }

@@ -96,8 +96,8 @@ class OptionTile extends StatelessWidget {
     super.key,
     required this.child,
     required this.onTap,
-    this.border = OmegaPalette.border,
-    this.fill = Colors.white,
+    this.border,
+    this.fill,
     this.radius = 16,
     this.borderWidth = 2,
     this.scale = 1,
@@ -105,8 +105,8 @@ class OptionTile extends StatelessWidget {
   });
   final Widget child;
   final VoidCallback? onTap;
-  final Color border;
-  final Color fill;
+  final Color? border;
+  final Color? fill;
   final double radius;
   final double borderWidth;
   final double scale;
@@ -124,9 +124,10 @@ class OptionTile extends StatelessWidget {
           duration: const Duration(milliseconds: 200),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: fill,
+            color: fill ?? OmegaPalette.card,
             borderRadius: BorderRadius.circular(radius),
-            border: Border.all(color: border, width: borderWidth),
+            border: Border.all(
+                color: border ?? OmegaPalette.border, width: borderWidth),
             boxShadow: shadow
                 ? [
                     BoxShadow(

@@ -58,7 +58,7 @@ class WeeklyTrendCard extends ConsumerWidget {
                   Expanded(
                     child: Text('${l.pgWeekLabel} ${i + 1}',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 9.5,
                             fontWeight: FontWeight.w600,
                             color: OmegaPalette.slate)),

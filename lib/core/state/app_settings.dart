@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'prefs.dart';
 
 /// App-level toggles from profile-settings.html's "App Settings" section:
-/// voice mode (`omega_voice_mode`), font size (`omega_font_size`) and the
-/// daily notifications toggle (`omega_notifications`).
+/// voice mode (`omega_voice_mode`), font size (`omega_font_size`), theme mode
+/// (`omega_theme_mode`) and the daily notifications toggle
+/// (`omega_notifications`).
 class AppSettings {
   const AppSettings({
     this.voiceMode = false,
@@ -12,6 +13,7 @@ class AppSettings {
     this.notifDaily = true,
     this.soundEnabled = true,
     this.demoMode = false,
+    this.themeMode = 'system',
   });
 
   final bool voiceMode;
@@ -22,6 +24,9 @@ class AppSettings {
 
   /// Sound effects for assessments and games (Settings > App Settings).
   final bool soundEnabled;
+
+  /// 'system' | 'light' | 'dark'. System follows the platform brightness.
+  final String themeMode;
 
   /// Admin only. The voice companion uses the prototype's static memories
   /// (lib/features/demo) instead of the user's own memory bank.
@@ -39,13 +44,15 @@ class AppSettings {
           String? fontSize,
           bool? notifDaily,
           bool? soundEnabled,
-          bool? demoMode}) =>
+          bool? demoMode,
+          String? themeMode}) =>
       AppSettings(
         voiceMode: voiceMode ?? this.voiceMode,
         fontSize: fontSize ?? this.fontSize,
         notifDaily: notifDaily ?? this.notifDaily,
         soundEnabled: soundEnabled ?? this.soundEnabled,
         demoMode: demoMode ?? this.demoMode,
+        themeMode: themeMode ?? this.themeMode,
       );
 }
 
@@ -59,6 +66,7 @@ class AppSettingsController extends Notifier<AppSettings> {
       notifDaily: p.getBool('omega_notif_daily') ?? true,
       soundEnabled: p.getBool('omega_sound_enabled') ?? true,
       demoMode: p.getBool('omega_demo_mode') ?? false,
+      themeMode: p.getString('omega_theme_mode') ?? 'system',
     );
   }
 
@@ -75,6 +83,11 @@ class AppSettingsController extends Notifier<AppSettings> {
   void setSoundEnabled(bool v) {
     ref.read(sharedPrefsProvider).setBool('omega_sound_enabled', v);
     state = state.copyWith(soundEnabled: v);
+  }
+
+  void setThemeMode(String mode) {
+    ref.read(sharedPrefsProvider).setString('omega_theme_mode', mode);
+    state = state.copyWith(themeMode: mode);
   }
 
   void setDemoMode(bool v) {

@@ -178,7 +178,7 @@ class _CareProfileSetupScreenState
                             BorderRadius.circular(OmegaTokens.radiusPill),
                       ),
                       child: Text(l.caregiverBadge,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
                               color: OmegaPalette.purple)),
@@ -351,7 +351,7 @@ class _CareProfileSetupScreenState
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: OmegaPalette.card,
           borderRadius: t.rLg,
           border: Border.all(
             color: sel ? OmegaPalette.purple : OmegaPalette.border,
@@ -377,7 +377,7 @@ class _CareProfileSetupScreenState
               ),
             ),
             if (sel)
-              const Icon(Icons.check_circle, color: OmegaPalette.purple),
+              Icon(Icons.check_circle, color: OmegaPalette.purple),
           ],
         ),
       ),

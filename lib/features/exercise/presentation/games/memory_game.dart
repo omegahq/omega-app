@@ -210,7 +210,7 @@ class _MemoryGameState extends ConsumerState<MemoryGame> {
                         color: OmegaPalette.navy)),
                 Text('${selected.length}/$targetCount',
                     key: const Key('memCounter'),
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
                         color: OmegaPalette.primary)),

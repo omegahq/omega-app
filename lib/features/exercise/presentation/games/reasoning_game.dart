@@ -287,7 +287,7 @@ class _ReasoningGameState extends ConsumerState<ReasoningGame> {
         Container(
           key: const Key('reasoningCard'),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: OmegaPalette.card,
             borderRadius: t.rXl,
             border: Border.all(color: OmegaPalette.border, width: 1.5),
             boxShadow: [

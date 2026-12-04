@@ -246,7 +246,7 @@ class ExerciseInstructionsScreen extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16, vertical: 12),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: OmegaPalette.card,
                         borderRadius: t.rMd,
                         border:
                             Border.all(color: OmegaPalette.border, width: 1.5),
@@ -258,9 +258,9 @@ class ExerciseInstructionsScreen extends ConsumerWidget {
                             height: 30,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(9),
-                              gradient: const LinearGradient(colors: [
+                              gradient: LinearGradient(colors: [
                                 OmegaPalette.warning,
-                                Color(0xFFF59E0B)
+                                const Color(0xFFF59E0B)
                               ]),
                               boxShadow: [
                                 BoxShadow(
@@ -302,9 +302,9 @@ class ExerciseInstructionsScreen extends ConsumerWidget {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 gradient: i < 3
-                                    ? const LinearGradient(colors: [
+                                    ? LinearGradient(colors: [
                                         OmegaPalette.warning,
-                                        Color(0xFFF59E0B)
+                                        const Color(0xFFF59E0B)
                                       ])
                                     : null,
                                 color: i < 3
@@ -336,7 +336,7 @@ class ExerciseInstructionsScreen extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 14),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: OmegaPalette.card,
                           borderRadius: t.rLg,
                           border: Border.all(
                               color: OmegaPalette.border, width: 1.5),
@@ -422,7 +422,7 @@ class ExerciseInstructionsScreen extends ConsumerWidget {
                             height: 30,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(9),
-                              gradient: const LinearGradient(colors: [
+                              gradient: LinearGradient(colors: [
                                 OmegaPalette.purple,
                                 OmegaPalette.blue
                               ]),
@@ -491,7 +491,7 @@ class _MetaCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: OmegaPalette.card,
           borderRadius: context.tokens.rMd,
           border: Border.all(color: OmegaPalette.border, width: 1.5),
         ),
@@ -508,7 +508,7 @@ class _MetaCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(value,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.3,

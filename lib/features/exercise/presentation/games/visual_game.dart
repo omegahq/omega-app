@@ -123,7 +123,7 @@ class _VisualGameState extends ConsumerState<VisualGame> {
     final l = AppLocalizations.of(context);
     final ar = Localizations.localeOf(context).languageCode == 'ar';
     final t = context.tokens;
-    const blue = OmegaPalette.blue;
+    final blue = OmegaPalette.blue;
     return ListView(
       padding: const EdgeInsets.fromLTRB(22, 0, 22, 24),
       children: [
@@ -137,7 +137,7 @@ class _VisualGameState extends ConsumerState<VisualGame> {
             border: Border.all(color: blue.withValues(alpha: 0.2)),
           ),
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            const Icon(Icons.help_outline_rounded, size: 14, color: blue),
+            Icon(Icons.help_outline_rounded, size: 14, color: blue),
             const SizedBox(width: 6),
             Flexible(
               child: Text(l.plVisualInstr,

@@ -23,7 +23,7 @@ class ProfileScreen extends ConsumerWidget {
     final profile = ref.watch(profileProvider);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: OmegaPalette.bg,
       body: SafeArea(
         child: Column(
           children: [
@@ -36,7 +36,7 @@ class ProfileScreen extends ConsumerWidget {
                           context.canPop() ? context.pop() : context.go(Routes.home)),
                   const Spacer(),
                   Text(l.profileTitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
                           color: OmegaPalette.navy)),
@@ -91,7 +91,7 @@ class ProfileScreen extends ConsumerWidget {
                               const SizedBox(height: 8),
                               Text('${l.stNoPeople}\n${l.stNoPeopleHint}',
                                   textAlign: TextAlign.center,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontSize: 13,
                                       color: OmegaPalette.slate,
                                       height: 1.5)),
@@ -106,19 +106,19 @@ class ProfileScreen extends ConsumerWidget {
                         child: Container(
                           width: double.infinity,
                           padding: const EdgeInsets.all(14),
-                          decoration: const BoxDecoration(
-                            color: Color(0x088B5CF6),
+                          decoration: BoxDecoration(
+                            color: const Color(0x088B5CF6),
                             border: Border(
                                 top: BorderSide(color: OmegaPalette.border)),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(Icons.add,
+                              Icon(Icons.add,
                                   size: 18, color: OmegaPalette.purple),
                               const SizedBox(width: 8),
                               Text(l.stAddPersonBtn,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w700,
                                       color: OmegaPalette.purple)),
@@ -247,7 +247,7 @@ class ProfileHeader extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: OmegaPalette.card,
         border: Border.all(color: OmegaPalette.border, width: 1.5),
         borderRadius: t.rXl,
       ),
@@ -286,13 +286,13 @@ class ProfileHeader extends ConsumerWidget {
               children: [
                 Text(profile.userName,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 19,
                         fontWeight: FontWeight.w800,
                         color: OmegaPalette.navy)),
                 Text(profile.email.isEmpty ? l.stNotSet : profile.email,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
                         color: OmegaPalette.slate)),

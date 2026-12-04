@@ -112,15 +112,15 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         onPressed: () => Navigator.of(context).pop(),
                         style: IconButton.styleFrom(
                           backgroundColor: Colors.white,
-                          side: const BorderSide(color: OmegaPalette.border),
+                          side: BorderSide(color: OmegaPalette.border),
                         ),
-                        icon: const Icon(Icons.close, size: 18, color: OmegaPalette.navy),
+                        icon: Icon(Icons.close, size: 18, color: OmegaPalette.navy),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
                           def.title(_arabic),
-                          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: OmegaPalette.navy),
+                          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: OmegaPalette.navy),
                         ),
                       ),
                       Container(
@@ -132,7 +132,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         child: Text(
                           '${host.t('Level ', 'المستوى ')}$_level',
                           key: const Key('gameLevel'),
-                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: OmegaPalette.purple),
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: OmegaPalette.purple),
                         ),
                       ),
                     ],
@@ -233,7 +233,7 @@ class _ResultPopupState extends State<_ResultPopup> {
         child: Container(
           width: 300,
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(28)),
+          decoration: BoxDecoration(color: OmegaPalette.card, borderRadius: BorderRadius.circular(28)),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -254,14 +254,14 @@ class _ResultPopupState extends State<_ResultPopup> {
               Text(
                 win ? t('Great job! 👏', 'أحسنت! 👏') : t('Try again 💜', 'حاول تاني 💜'),
                 key: const Key('gameResultTitle'),
-                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: OmegaPalette.navy),
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: OmegaPalette.navy),
               ),
               const SizedBox(height: 8),
               Text(
                 win
                     ? '+${widget.xp} XP · ${t('Level ${widget.level + 1} unlocked', 'فتحت المستوى ${widget.level + 1}')}'
                     : t('You can do it!', 'إنتي/إنت تقدر!'),
-                style: const TextStyle(fontSize: 13, color: OmegaPalette.slate),
+                style: TextStyle(fontSize: 13, color: OmegaPalette.slate),
               ),
               const SizedBox(height: 14),
               SizedBox(

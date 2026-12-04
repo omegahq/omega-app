@@ -6,7 +6,8 @@ import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../../../core/theme/omega_tokens.dart';
 import '../../../../core/widgets/gradient_button.dart';
 import '../../../../core/widgets/top_bar.dart';
-import '../../../home/presentation/widgets/home_cards.dart' show skillIcon, skillName;
+import '../../../home/presentation/widgets/home_cards.dart'
+    show skillIcon, skillName;
 
 /// Score bands of the prototype (`getScoreClass`).
 enum Band { high, mid, low }
@@ -162,56 +163,59 @@ class FlowScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: OmegaPalette.bg,
-      body: Stack(
-        children: [
-          const Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  center: Alignment(-0.6, -0.8),
-                  radius: 0.9,
-                  colors: [Color(0x0F8B5CF6), Color(0x008B5CF6)],
-                ),
-              ),
-            ),
-          ),
-          const Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  center: Alignment(0.7, 0.8),
-                  radius: 1.0,
-                  colors: [Color(0x0D0E9487), Color(0x000E9487)],
-                ),
-              ),
-            ),
-          ),
-          SafeArea(
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(22, 10, 22, 0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      back == null
-                          ? const SizedBox(width: 44)
-                          : OmegaBackButton(onTap: back),
-                      const SizedBox(width: 44),
-                    ],
+      body: DecoratedBox(
+        decoration: BoxDecoration(gradient: OmegaPalette.backgroundGradient),
+        child: Stack(
+          children: [
+            const Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: Alignment(-0.6, -0.8),
+                    radius: 0.9,
+                    colors: [Color(0x0F8B5CF6), Color(0x008B5CF6)],
                   ),
                 ),
-                Expanded(child: child),
-                if (bottom != null)
+              ),
+            ),
+            const Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: Alignment(0.7, 0.8),
+                    radius: 1.0,
+                    colors: [Color(0x0D0E9487), Color(0x000E9487)],
+                  ),
+                ),
+              ),
+            ),
+            SafeArea(
+              child: Column(
+                children: [
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-                    child: bottom,
+                    padding: const EdgeInsets.fromLTRB(22, 10, 22, 0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        back == null
+                            ? const SizedBox(width: 44)
+                            : OmegaBackButton(onTap: back),
+                        const SizedBox(width: 44),
+                      ],
+                    ),
                   ),
-              ],
+                  Expanded(child: child),
+                  if (bottom != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+                      child: bottom,
+                    ),
+                ],
+              ),
             ),
-          ),
-          if (overlay != null) Positioned.fill(child: overlay!),
-        ],
+            if (overlay != null) Positioned.fill(child: overlay!),
+          ],
+        ),
       ),
     );
   }
@@ -220,7 +224,10 @@ class FlowScaffold extends StatelessWidget {
 /// `.btn-primary` with the delayed fade-up the result screens use.
 class FlowButton extends StatelessWidget {
   const FlowButton(
-      {super.key, required this.label, required this.onPressed, this.delayMs = 1300});
+      {super.key,
+      required this.label,
+      required this.onPressed,
+      this.delayMs = 1300});
   final String label;
   final VoidCallback onPressed;
   final int delayMs;
@@ -261,7 +268,7 @@ class FlowSectionHead extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(title,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
                       color: OmegaPalette.navy,
@@ -299,7 +306,7 @@ class SkillScoreCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: OmegaPalette.card,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: OmegaPalette.border, width: 1.5),
         ),
@@ -312,7 +319,7 @@ class SkillScoreCard extends StatelessWidget {
               Expanded(
                 child: Text(skillName(l, skill),
                     maxLines: 2,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w700,
                         height: 1.2,
@@ -335,7 +342,7 @@ class SkillScoreCard extends StatelessWidget {
                       fontFeatures: const [FontFeature.tabularFigures()]),
                 ),
                 const SizedBox(width: 3),
-                const Text('%',
+                Text('%',
                     style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -367,7 +374,8 @@ class _Bar extends StatelessWidget {
           ),
           child: TweenAnimationBuilder<double>(
             tween: Tween(begin: 0, end: shown ? score / 100 : 0),
-            duration: shown ? const Duration(milliseconds: 1200) : Duration.zero,
+            duration:
+                shown ? const Duration(milliseconds: 1200) : Duration.zero,
             curve: const Cubic(0.65, 0, 0.35, 1),
             builder: (_, v, __) => Align(
               alignment: AlignmentDirectional.centerStart,
@@ -386,7 +394,6 @@ class _Bar extends StatelessWidget {
         ),
       );
 }
-
 
 /// Two-column grid whose rows size to their content (no fixed aspect ratio).
 class SkillGrid extends StatelessWidget {

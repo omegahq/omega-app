@@ -216,7 +216,7 @@ class _AttentionGameState extends ConsumerState<AttentionGame> {
             child: Container(
               key: _areaKey,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: OmegaPalette.card,
                 borderRadius: t.rXl,
                 border: Border.all(color: OmegaPalette.border, width: 1.5),
               ),

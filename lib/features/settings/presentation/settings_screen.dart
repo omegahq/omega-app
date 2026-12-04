@@ -30,7 +30,7 @@ class SettingsScreen extends ConsumerWidget {
     final locale = ref.watch(localeProvider).languageCode;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: OmegaPalette.bg,
       body: SafeArea(
         child: Column(
           children: [
@@ -43,7 +43,7 @@ class SettingsScreen extends ConsumerWidget {
                   const SizedBox(width: 38),
                   const Spacer(),
                   Text(l.settingsTitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
                           color: OmegaPalette.navy)),
@@ -100,6 +100,28 @@ class SettingsScreen extends ConsumerWidget {
                         onPick: (v) => ref
                             .read(appSettingsProvider.notifier)
                             .setFontSize(v),
+                      ),
+                    ),
+                    SettingRow(
+                      icon: Icons.dark_mode_outlined,
+                      iconColors: const [Color(0xFF0F8F82), Color(0xFF2F6DBF)],
+                      label: l.stLabelTheme,
+                      value: switch (settings.themeMode) {
+                        'dark' => l.stThemeDark,
+                        'light' => l.stThemeLight,
+                        _ => l.stThemeSystem,
+                      },
+                      trailing: SettingsPills(
+                        options: [
+                          ('system', l.stThemeSystem),
+                          ('light', l.stThemeLight),
+                          ('dark', l.stThemeDark),
+                        ],
+                        selected: settings.themeMode,
+                        fontSizes: const [11, 11, 11],
+                        onPick: (v) => ref
+                            .read(appSettingsProvider.notifier)
+                            .setThemeMode(v),
                       ),
                     ),
                     SettingRow(
@@ -245,10 +267,10 @@ class _ProfileCard extends StatelessWidget {
     final t = context.tokens;
     final l = AppLocalizations.of(context);
     return Material(
-      color: Colors.white,
+      color: OmegaPalette.card,
       shape: RoundedRectangleBorder(
         borderRadius: t.rXl,
-        side: const BorderSide(color: OmegaPalette.border, width: 1.5),
+        side: BorderSide(color: OmegaPalette.border, width: 1.5),
       ),
       child: InkWell(
         borderRadius: t.rXl,
@@ -265,13 +287,13 @@ class _ProfileCard extends StatelessWidget {
                   children: [
                     Text(profile.userName,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w800,
                             color: OmegaPalette.navy)),
                     Text(profile.email.isEmpty ? l.stNotSet : profile.email,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
                             color: OmegaPalette.slate)),
@@ -284,7 +306,7 @@ class _ProfileCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, size: 18, color: OmegaPalette.slate),
+              Icon(Icons.chevron_right, size: 18, color: OmegaPalette.slate),
             ],
           ),
         ),

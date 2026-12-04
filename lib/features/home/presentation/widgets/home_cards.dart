@@ -104,8 +104,10 @@ class WhiteActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    // Dark palette pins the label to the spec's button text color.
+    final color = OmegaPalette.isDark ? OmegaPalette.onCardButtonText : this.color;
     return Material(
-      color: Colors.white,
+      color: OmegaPalette.onCardButton,
       borderRadius: t.rMd,
       elevation: 6,
       shadowColor: Colors.black.withValues(alpha: 0.15),
@@ -491,7 +493,7 @@ class SectionHead extends StatelessWidget {
               Flexible(
                 child: Text(title,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 15, fontWeight: FontWeight.w700, color: OmegaPalette.navy)),
               ),
             ],
@@ -515,7 +517,7 @@ class StripCard extends StatelessWidget {
     final t = context.tokens;
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: OmegaPalette.card,
         borderRadius: t.rXl,
         border: Border.all(color: borderColor ?? OmegaPalette.border, width: 1.5),
         boxShadow: t.softShadow,

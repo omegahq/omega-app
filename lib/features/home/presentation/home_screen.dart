@@ -134,7 +134,7 @@ class HomeScreen extends ConsumerWidget {
                                               fontSize: 18, fontWeight: FontWeight.w800)),
                                     ),
                                   ),
-                                  const Icon(Icons.keyboard_arrow_down,
+                                  Icon(Icons.keyboard_arrow_down,
                                       size: 18, color: OmegaPalette.slate),
                                 ],
                               ),
@@ -149,7 +149,7 @@ class HomeScreen extends ConsumerWidget {
                   HeaderIconButton(
                     label: l.pdParentBadge,
                     onTap: () => context.push(Routes.parentDashboard),
-                    child: const Icon(Icons.family_restroom_outlined,
+                    child: Icon(Icons.family_restroom_outlined,
                         size: 17, color: OmegaPalette.navy),
                   ),
                   const SizedBox(width: 8),
@@ -167,7 +167,7 @@ class HomeScreen extends ConsumerWidget {
                   child: Text(
                     l.greetLine(_greeting(l), firstName(shownName)),
                     key: const Key('homeGreeting'),
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 20,
                         height: 1.25,
                         fontWeight: FontWeight.w800,
@@ -329,10 +329,10 @@ class _QuickButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Material(
-      color: Colors.white,
+      color: OmegaPalette.card,
       shape: RoundedRectangleBorder(
         borderRadius: t.rLg,
-        side: const BorderSide(color: OmegaPalette.border, width: 1.5),
+        side: BorderSide(color: OmegaPalette.border, width: 1.5),
       ),
       child: InkWell(
         borderRadius: t.rLg,

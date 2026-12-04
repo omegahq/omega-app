@@ -605,7 +605,7 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
                 TextButton(
                   onPressed: _skipMemory,
                   child: Text(l.mpNextImage,
-                      style: const TextStyle(color: OmegaPalette.primaryLight)),
+                      style: TextStyle(color: OmegaPalette.primaryLight)),
                 ),
             ]),
             if (!connected)

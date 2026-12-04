@@ -176,7 +176,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                     padding: const EdgeInsets.all(20),
                     child: Text(l.pgNoHistory,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 12.5, color: OmegaPalette.slate)),
                   )
                 : Column(children: [
@@ -400,7 +400,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
       key: Key('skill_${s.key}'),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: OmegaPalette.card,
         borderRadius: context.tokens.rLg,
         border: Border.all(color: OmegaPalette.border, width: 1.5),
       ),
@@ -476,7 +476,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: OmegaPalette.card,
         borderRadius: context.tokens.rMd,
         border: Border.all(color: OmegaPalette.border, width: 1.5),
       ),
@@ -623,7 +623,7 @@ class _StatCard extends StatelessWidget {
     final ar = Localizations.localeOf(context).languageCode == 'ar';
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: OmegaPalette.card,
         borderRadius: context.tokens.rLg,
         border: Border.all(color: OmegaPalette.border, width: 1.5),
       ),
@@ -684,7 +684,7 @@ class _StatCard extends StatelessWidget {
                       if (unit != null) ...[
                         const SizedBox(width: 3),
                         Text(unit!,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: OmegaPalette.slate)),
@@ -857,11 +857,11 @@ class _SkillBarState extends State<_SkillBar> {
         constraints: const BoxConstraints(minWidth: 32),
         child: Text('${widget.value}%',
             textAlign: TextAlign.end,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 10.5,
                 fontWeight: FontWeight.w700,
                 color: OmegaPalette.navy,
-                fontFeatures: [FontFeature.tabularFigures()])),
+                fontFeatures: [const FontFeature.tabularFigures()])),
       ),
     ]);
   }
@@ -900,7 +900,7 @@ class _ChartCardState extends State<_ChartCard>
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: OmegaPalette.card,
         borderRadius: context.tokens.rXl,
         border: Border.all(color: OmegaPalette.border, width: 1.5),
       ),

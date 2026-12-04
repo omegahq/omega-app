@@ -1037,5 +1037,9 @@
   "plHint2Label": "Hint 2",
   "plExplainLabel": "Explanation",
   "plVisualInstr": "Which option matches the target?",
-  "plVisualTarget": "Target"
+  "plVisualTarget": "Target",
+  "stLabelTheme": "Theme",
+  "stThemeSystem": "Auto",
+  "stThemeLight": "Light",
+  "stThemeDark": "Dark"
 }

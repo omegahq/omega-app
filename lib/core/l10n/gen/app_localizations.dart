@@ -4873,6 +4873,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Target'**
   String get plVisualTarget;
+
+  /// No description provided for @stLabelTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get stLabelTheme;
+
+  /// No description provided for @stThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get stThemeSystem;
+
+  /// No description provided for @stThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get stThemeLight;
+
+  /// No description provided for @stThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get stThemeDark;
 }
 
 class _AppLocalizationsDelegate

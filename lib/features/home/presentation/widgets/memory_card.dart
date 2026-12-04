@@ -54,7 +54,7 @@ class PersonalMemoryCard extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     l.memoryEmptyTitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.2,
@@ -69,7 +69,7 @@ class PersonalMemoryCard extends ConsumerWidget {
               child: Text(
                 l.memoryEmptyText,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 12, height: 1.5, color: OmegaPalette.slate),
               ),
             ),
@@ -143,7 +143,7 @@ class PersonalMemoryCard extends ConsumerWidget {
                     Text(l.memorySectionTitle,
                         style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800)),
                     Text(stats.join(' · '),
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w600,
                             color: OmegaPalette.slate)),
@@ -169,7 +169,7 @@ class PersonalMemoryCard extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(OmegaTokens.radiusPill),
                     ),
                     child: Text('+$more ${l.memoryMore}',
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             color: OmegaPalette.purple)),
@@ -192,10 +192,10 @@ class PersonalMemoryCard extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(OmegaTokens.radiusPill),
                   ),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    const Icon(Icons.mic_none_rounded, size: 11, color: OmegaPalette.primary),
+                    Icon(Icons.mic_none_rounded, size: 11, color: OmegaPalette.primary),
                     const SizedBox(width: 3),
                     Text(l.voiceBadge,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
                             color: OmegaPalette.primary)),
@@ -399,7 +399,7 @@ void showAddMemorySheet(BuildContext context) {
                   child: Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: OmegaPalette.card,
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: OmegaPalette.border, width: 1.5),
                     ),
@@ -425,7 +425,7 @@ void showAddMemorySheet(BuildContext context) {
                           ],
                         ),
                       ),
-                      const Icon(Icons.chevron_right_rounded, color: OmegaPalette.slate),
+                      Icon(Icons.chevron_right_rounded, color: OmegaPalette.slate),
                     ]),
                   ),
                 ),
@@ -474,7 +474,7 @@ class MemoryBanner extends StatelessWidget {
                       style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 2),
                   Text(sub,
-                      style: const TextStyle(fontSize: 11, color: OmegaPalette.slate)),
+                      style: TextStyle(fontSize: 11, color: OmegaPalette.slate)),
                 ],
               ),
             ),

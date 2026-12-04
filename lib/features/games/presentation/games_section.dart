@@ -65,7 +65,7 @@ class GamesSection extends ConsumerWidget {
             ),
             child: Text(
               '${ar ? 'شوف كل الألعاب' : 'View All Games'} (${kGames.length})',
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: OmegaPalette.purple),
@@ -185,7 +185,7 @@ class _GamesHub extends ConsumerWidget {
             children: [
               Expanded(
                 child: Text(ar ? 'ركن الألعاب' : 'Games Hub',
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
                         color: OmegaPalette.navy)),
@@ -193,7 +193,7 @@ class _GamesHub extends ConsumerWidget {
               IconButton(
                 key: const Key('gamesHubClose'),
                 onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.close, size: 18, color: OmegaPalette.navy),
+                icon: Icon(Icons.close, size: 18, color: OmegaPalette.navy),
               ),
             ],
           ),
@@ -201,13 +201,13 @@ class _GamesHub extends ConsumerWidget {
             ar
                 ? 'للتسلية بس. مش بتأثر على تقدمك.'
                 : "Just for fun. Doesn't affect your progress.",
-            style: const TextStyle(fontSize: 12, color: OmegaPalette.slate),
+            style: TextStyle(fontSize: 12, color: OmegaPalette.slate),
           ),
           for (final c in _cats) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(2, 14, 2, 8),
               child: Text(ar ? c.$3 : c.$2,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
                       color: OmegaPalette.slate)),
@@ -222,7 +222,7 @@ class _GamesHub extends ConsumerWidget {
                   child: Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: OmegaPalette.card,
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(width: 1.5, color: OmegaPalette.border),
                     ),
@@ -244,13 +244,13 @@ class _GamesHub extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(g.title(ar),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w800,
                                       color: OmegaPalette.navy)),
                               Text(
                                   '${g.desc(ar)} · ${_lvl(context, progress.levelOf(g.id))}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontSize: 11, color: OmegaPalette.slate)),
                             ],
                           ),

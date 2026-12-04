@@ -92,7 +92,7 @@ class _State extends ConsumerState<AiAnalysisScreen>
                       child: Column(children: [
                         Text(l.anaTitle,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w700,
                                 color: OmegaPalette.navy,
@@ -101,7 +101,7 @@ class _State extends ConsumerState<AiAnalysisScreen>
                         const SizedBox(height: 10),
                         Text(l.anaSubtitle,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 13.5,
                                 color: OmegaPalette.slate,
                                 height: 1.6)),
@@ -160,7 +160,7 @@ class _MessageBox extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: OmegaPalette.card,
             borderRadius: context.tokens.rMd,
             border: Border.all(color: OmegaPalette.border, width: 1.5),
             boxShadow: [
@@ -188,13 +188,13 @@ class _MessageBox extends StatelessWidget {
                 Flexible(
                   child: Text(label,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w600,
                           color: OmegaPalette.navy)),
                 ),
                 const SizedBox(width: 8),
-                const BounceDots(color: OmegaPalette.primary),
+                BounceDots(color: OmegaPalette.primary),
               ],
             ),
           ),
@@ -217,13 +217,13 @@ class _Progress extends StatelessWidget {
                 Text(Localizations.localeOf(context).languageCode == 'ar'
                     ? label
                     : label.toUpperCase(),
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w600,
                         color: OmegaPalette.slate,
                         letterSpacing: 0.3)),
                 Text('${(value * 100).round()}%',
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: OmegaPalette.primary)),
@@ -320,7 +320,7 @@ class _StepItem extends StatelessWidget {
                           child: Container(
                               width: 6,
                               height: 6,
-                              decoration: const BoxDecoration(
+                              decoration: BoxDecoration(
                                   color: OmegaPalette.primary,
                                   shape: BoxShape.circle)))
                       : null,
@@ -328,7 +328,7 @@ class _StepItem extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Text(text,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: OmegaPalette.navy)),

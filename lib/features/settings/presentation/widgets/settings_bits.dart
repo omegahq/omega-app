@@ -67,14 +67,14 @@ class OmegaDialog extends StatelessWidget {
             const SizedBox(height: 14),
             Text(title,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
                     color: OmegaPalette.navy)),
             const SizedBox(height: 8),
             Text(text,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 13.5, color: OmegaPalette.slate, height: 1.55)),
             if (child != null) ...[const SizedBox(height: 14), child!],
             const SizedBox(height: 18),
@@ -89,7 +89,7 @@ class OmegaDialog extends StatelessWidget {
                     ),
                     onPressed: () => Navigator.of(context).pop(false),
                     child: Text(l.stCancel,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontWeight: FontWeight.w700,
                             color: OmegaPalette.navy)),
                   ),
@@ -176,7 +176,7 @@ class SettingsSectionTitle extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Text(isAr ? text : text.toUpperCase(),
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: OmegaPalette.slate,
@@ -196,7 +196,7 @@ class SettingsCardGroup extends StatelessWidget {
     final t = context.tokens;
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: OmegaPalette.card,
         border: Border.all(color: OmegaPalette.border, width: 1.5),
         borderRadius: t.rLg,
       ),
@@ -245,13 +245,13 @@ class SettingRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(label,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 14.5,
                           fontWeight: FontWeight.w700,
                           color: OmegaPalette.navy)),
                   Text(value,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                           color: OmegaPalette.slate)),
@@ -261,7 +261,7 @@ class SettingRow extends StatelessWidget {
             if (trailing != null)
               trailing!
             else
-              const Icon(Icons.chevron_right,
+              Icon(Icons.chevron_right,
                   size: 16, color: OmegaPalette.slate),
           ],
         ),
@@ -311,12 +311,12 @@ class PersonRow extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(person.name.isEmpty ? '—' : person.name,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w700,
                         color: OmegaPalette.navy)),
                 Text(meta,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12.5, color: OmegaPalette.slate)),
               ],
             ),
@@ -392,10 +392,10 @@ class SettingsBackButton extends StatelessWidget {
         height: 38,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Colors.white.withValues(alpha: 0.7),
+          color: OmegaPalette.glass.withValues(alpha: 0.7),
           border: Border.all(color: OmegaPalette.primary.withValues(alpha: 0.15)),
         ),
-        child: const Icon(Icons.arrow_back, size: 18, color: OmegaPalette.navy),
+        child: Icon(Icons.arrow_back, size: 18, color: OmegaPalette.navy),
       ),
     );
   }
@@ -432,7 +432,7 @@ class SettingsPills extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                 decoration: BoxDecoration(
-                  color: options[i].$1 == selected ? Colors.white : null,
+                  color: options[i].$1 == selected ? (OmegaPalette.isDark ? OmegaPalette.selected : Colors.white) : null,
                   borderRadius:
                       BorderRadius.circular(OmegaTokens.radiusPill),
                   boxShadow: options[i].$1 == selected
@@ -486,8 +486,8 @@ class SettingsToggle extends StatelessWidget {
           child: Container(
             width: 20,
             height: 20,
-            decoration: const BoxDecoration(
-                shape: BoxShape.circle, color: Colors.white),
+            decoration: BoxDecoration(
+                shape: BoxShape.circle, color: OmegaPalette.card),
           ),
         ),
       ),

@@ -115,14 +115,14 @@ class _SleepStressQuestionsState extends State<SleepStressQuestions> {
               children: [
                 Expanded(
                   child: Text(title,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: OmegaPalette.navy)),
                 ),
                 if (value != null)
                   Text(value,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: OmegaPalette.primary)),
@@ -266,7 +266,7 @@ class SleepStressResultView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(l.ssSupplements,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
                           color: OmegaPalette.navy)),
@@ -277,12 +277,12 @@ class SleepStressResultView extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(Icons.medication_outlined,
+                          Icon(Icons.medication_outlined,
                               size: 16, color: OmegaPalette.primary),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text('${s.name}: ${s.purpose}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontSize: 13,
                                     color: OmegaPalette.slate,
                                     height: 1.45)),
@@ -307,7 +307,8 @@ class SleepStressResultView extends StatelessWidget {
   }
 
   Widget _resultCard(String title, List<String> lines,
-      {IconData icon = Icons.notes, Color iconColor = OmegaPalette.primary}) {
+      {IconData icon = Icons.notes, Color? iconColor}) {
+    final resolved = iconColor ?? OmegaPalette.primary;
     return StripCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -315,7 +316,7 @@ class SleepStressResultView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(title,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
                     color: OmegaPalette.navy)),
@@ -326,11 +327,11 @@ class SleepStressResultView extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(icon, size: 16, color: iconColor),
+                    Icon(icon, size: 16, color: resolved),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(line,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 13,
                               color: OmegaPalette.slate,
                               height: 1.45)),
@@ -355,12 +356,12 @@ class SleepStressFailedNotice extends StatelessWidget {
       borderColor: OmegaPalette.error,
       child: Row(
         children: [
-          const Icon(Icons.cloud_off_outlined,
+          Icon(Icons.cloud_off_outlined,
               color: OmegaPalette.error, size: 20),
           const SizedBox(width: 10),
           Expanded(
             child: Text(l.ssFailed,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 13, color: OmegaPalette.error, height: 1.45)),
           ),
         ],

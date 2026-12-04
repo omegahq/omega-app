@@ -104,7 +104,7 @@ class _AccountTypeScreenState extends ConsumerState<AccountTypeScreen> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.info_outline,
+                        Icon(Icons.info_outline,
                             size: 18, color: OmegaPalette.primary),
                         const SizedBox(width: 10),
                         Expanded(

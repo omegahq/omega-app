@@ -28,10 +28,10 @@ class AppFrame extends StatelessWidget {
             width: maxWidth,
             height: constraints.maxHeight,
             clipBehavior: Clip.antiAlias,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: OmegaPalette.bg,
               boxShadow: [
-                BoxShadow(
+                const BoxShadow(
                     color: Color(0x330F172A),
                     blurRadius: 40,
                     offset: Offset(0, 12)),

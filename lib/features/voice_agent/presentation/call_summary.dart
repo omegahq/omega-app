@@ -32,7 +32,7 @@ class CallSummary extends StatelessWidget {
       child: Center(
         child: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.emoji_events_rounded,
+            Icon(Icons.emoji_events_rounded,
                 color: OmegaPalette.warning, size: 64),
             const SizedBox(height: 16),
             Text(kid ? l.mpEndTitleKid : l.mpEndTitle,

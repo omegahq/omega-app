@@ -60,9 +60,9 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(colors: [
+                  gradient: LinearGradient(colors: [
                     OmegaPalette.purple,
-                    Color(0xFF3B82F6),
+                    const Color(0xFF3B82F6),
                   ]),
                   borderRadius: BorderRadius.circular(99),
                   boxShadow: [

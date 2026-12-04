@@ -107,4 +107,17 @@ void main() {
     await _boot(tester, 'light');
     expect(OmegaPalette.isDark, isFalse);
   });
+
+  testWidgets('Voice Mode sits directly under Sound Effects', (tester) async {
+    await _boot(tester, 'light');
+    final sound = tester.getTopLeft(find.text('Sound effects')).dy;
+    final voice = tester.getTopLeft(find.text('Voice Mode')).dy;
+    final others = ['App Language', 'Font Size', 'Theme', 'Notifications']
+        .where((t) => find.text(t).evaluate().isNotEmpty)
+        .map((t) => tester.getTopLeft(find.text(t)).dy);
+    expect(voice, greaterThan(sound));
+    for (final y in others) {
+      expect(y < sound || y > voice, isTrue);
+    }
+  });
 }

@@ -73,18 +73,6 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                     ),
                     SettingRow(
-                      icon: Icons.mic_none,
-                      iconColors: const [Color(0xFF8B5CF6), Color(0xFFEC4899)],
-                      label: l.stLabelVoice,
-                      value: l.stLabelVoiceValue,
-                      trailing: SettingsToggle(
-                        on: settings.voiceMode,
-                        onChanged: (v) => ref
-                            .read(appSettingsProvider.notifier)
-                            .setVoiceMode(v),
-                      ),
-                    ),
-                    SettingRow(
                       icon: Icons.text_fields,
                       iconColors: const [Color(0xFF0E9487), Color(0xFF3B82F6)],
                       label: l.stLabelFont,
@@ -153,6 +141,18 @@ class SettingsScreen extends ConsumerWidget {
                             ref.read(soundServiceProvider).play(SoundId.correct);
                           }
                         },
+                      ),
+                    ),
+                    SettingRow(
+                      icon: Icons.mic_none,
+                      iconColors: const [Color(0xFF8B5CF6), Color(0xFFEC4899)],
+                      label: l.stLabelVoice,
+                      value: l.stLabelVoiceValue,
+                      trailing: SettingsToggle(
+                        on: settings.voiceMode,
+                        onChanged: (v) => ref
+                            .read(appSettingsProvider.notifier)
+                            .setVoiceMode(v),
                       ),
                     ),
                     if (_hasPlan(profile))

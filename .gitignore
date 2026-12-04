@@ -11,5 +11,12 @@ tmp/
 .direnv/
 supabase/.temp/
 supabase/.env
+dart_defines.json
 __pycache__/
 .question-images-cache/
+supabase/docker/volumes/db/data/
+supabase/docker/volumes/storage/*
+!supabase/docker/volumes/storage/.gitkeep
+supabase/docker/volumes/snippets/*
+!supabase/docker/volumes/snippets/.gitkeep
+.env.old

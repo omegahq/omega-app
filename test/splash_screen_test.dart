@@ -1,10 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omega_app/core/widgets/splash_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   dotsMoveTest();
   themeTests();
+  testWidgets('main reads the value the Settings pill saves', (tester) async {
+    SharedPreferences.setMockInitialValues({'omega_theme_mode': 'dark'});
+    final mode = (await tester.runAsync(savedThemeMode))!;
+    expect(mode, 'dark');
+    await tester.pumpWidget(OmegaSplash(themeMode: mode));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
+        const Color(0xFF0B1418));
+  });
+  testWidgets('no saved value means system', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    expect(await tester.runAsync(savedThemeMode), 'system');
+  });
   testWidgets('splash shows the logo and animates without errors',
       (tester) async {
     await tester.pumpWidget(const OmegaSplash());

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../theme/omega_tokens.dart';
 import 'omega_logo.dart';
@@ -9,6 +10,11 @@ import 'omega_logo.dart';
 /// animation. The dots keep moving even when the OS "remove animations" or
 /// battery-saver setting is on, because they are the only sign that the app
 /// is still starting; only the logo pulse stops then.
+/// The saved Auto/Light/Dark value, as `main()` reads it for the splash.
+Future<String> savedThemeMode() async =>
+    (await SharedPreferences.getInstance()).getString('omega_theme_mode') ??
+    'system';
+
 ///
 /// [themeMode] is the saved Auto/Light/Dark value ('system', 'light', 'dark'),
 /// read by `main()` from preferences before the first frame. 'system' follows

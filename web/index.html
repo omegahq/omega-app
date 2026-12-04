@@ -45,6 +45,11 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body style="margin:0;background:#fff">
+  <!-- Follow the saved Auto/Light/Dark choice before Flutter starts. The app
+       stores it with shared_preferences, which on web is localStorage key
+       "flutter.omega_theme_mode" holding a JSON string. Without a saved
+       value, or on "system", the browser colour scheme decides. -->
+  <script>(function(){var m="system";try{var v=localStorage.getItem("flutter.omega_theme_mode");if(v)m=JSON.parse(v)}catch(e){}var d=m==="dark"||(m!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.body.style.background="#0B1418";document.documentElement.style.background="#0B1418"}})()</script>
   <!-- Shown until Flutter draws its first frame, then the in-app splash
        (lib/core/widgets/splash_screen.dart) takes over at the same spot. -->
   <style>

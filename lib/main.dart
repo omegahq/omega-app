@@ -33,9 +33,7 @@ Future<void> main() async {
   debugPrint('Omega: main at ${DateTime.now().toIso8601String()}');
   // The splash follows the saved Auto/Light/Dark choice, so read that one
   // local value first (a few ms; the instance is cached for later).
-  final savedTheme =
-      (await SharedPreferences.getInstance()).getString('omega_theme_mode') ??
-          'system';
+  final savedTheme = await savedThemeMode();
   // Draw the splash first, and start the slow work at the same time.
   runApp(OmegaSplash(themeMode: savedTheme));
   final init = _initialise();

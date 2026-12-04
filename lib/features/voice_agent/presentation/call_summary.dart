@@ -28,7 +28,7 @@ class CallSummary extends StatelessWidget {
     final clock = '${time.inMinutes}:'
         '${(time.inSeconds % 60).toString().padLeft(2, '0')}';
     return Container(
-      color: OmegaPalette.navy,
+      color: OmegaPalette.deepSurface,
       child: Center(
         child: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, children: [

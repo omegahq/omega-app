@@ -208,6 +208,11 @@ class OmegaPalette {
   static void use(OmegaColors palette) => _active = palette;
   static bool get isDark => identical(_active, dark);
 
+  /// A dark page color that is dark in both modes (navy in light, the dark
+  /// page color in dark). `navy` is the text color, so it flips to near white
+  /// in dark and cannot be used as a dark background.
+  static Color get deepSurface => isDark ? dark.bg : light.navy;
+
   static Color get primary => _active.primary;
   static Color get primaryLight => _active.primaryLight;
   static Color get primaryDark => _active.primaryDark;

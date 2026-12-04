@@ -128,4 +128,13 @@ void main() {
     expect(theme.chipTheme.selectedColor, const Color(0xFF12353A));
     AppTheme.build(ViewMode.self, const Locale('en'));
   });
+
+  test('deepSurface is dark in both modes (navy flips to light in dark)', () {
+    OmegaPalette.use(OmegaPalette.light);
+    expect(OmegaPalette.deepSurface, const Color(0xFF0F172A));
+    OmegaPalette.use(OmegaPalette.dark);
+    expect(OmegaPalette.deepSurface, const Color(0xFF0B1418));
+    expect(OmegaPalette.navy.computeLuminance(), greaterThan(0.5));
+    OmegaPalette.use(OmegaPalette.light);
+  });
 }

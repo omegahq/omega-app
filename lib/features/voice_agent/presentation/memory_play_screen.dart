@@ -403,7 +403,7 @@ class _MemoryPlayScreenState extends ConsumerState<MemoryPlayScreen> {
     final connected = _session != null;
 
     return Scaffold(
-      backgroundColor: OmegaPalette.navy,
+      backgroundColor: OmegaPalette.deepSurface,
       body: SafeArea(
         child: Stack(children: [
           Column(children: [

@@ -10,7 +10,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/omega_tokens.dart';
-import '../../../core/widgets/top_bar.dart';
 import '../../ai_analysis/presentation/widgets/flow_bits.dart';
 import '../../home/presentation/widgets/home_cards.dart';
 import '../data/progress_provider.dart';
@@ -21,6 +20,9 @@ import '../../demo/data/demo_data.dart';
 /// Port of progress.html. The prototype ships hardcoded sample data; this
 /// screen computes everything from real exercise sessions (remote
 /// exercise_sessions, local omega_session_log offline).
+///
+/// One of the four bottom-navigation tabs, so it has no back button: the bar is
+/// the way between tabs.
 class ProgressScreen extends ConsumerStatefulWidget {
   const ProgressScreen({super.key});
 
@@ -42,12 +44,6 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(22, 10, 22, 0),
-              child: Row(children: [
-                OmegaBackButton(onTap: () => context.go(Routes.home)),
-              ]),
-            ),
             Expanded(
               child: sessions.when(
                 loading: () =>

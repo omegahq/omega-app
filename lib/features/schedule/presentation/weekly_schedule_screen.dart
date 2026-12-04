@@ -26,10 +26,10 @@ const _gold = LinearGradient(
   colors: [Color(0xFFFBBF24), Color(0xFFF59E0B)],
 );
 
-void _back(BuildContext c) =>
-    c.canPop() ? c.pop() : c.go(Routes.home);
-
 /// weekly-schedule.html: paywall view (locked) and schedule view (unlocked).
+///
+/// One of the four bottom-navigation tabs, so neither view has a back button:
+/// the bar is the way between tabs.
 /// Payment is out of scope: "Subscribe Now" only navigates to the payment
 /// route when it exists (see [Routes.payment]); the unlock seam is
 /// [purchaseGateProvider].
@@ -53,7 +53,6 @@ class _Paywall extends ConsumerWidget {
     String up(String s) => ar ? s : s.toUpperCase();
     final features = [l.wsFeature1, l.wsFeature2, l.wsFeature3, l.wsFeature4];
     return FlowScaffold(
-      back: () => _back(context),
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -433,7 +432,6 @@ class _Schedule extends ConsumerWidget {
     final today = DateTime.now().weekday % 7; // Sunday = 0
     final ar = Localizations.localeOf(context).languageCode == 'ar';
     return FlowScaffold(
-      back: () => _back(context),
       bottom: FlowButton(
           label: l.wsGoHome, delayMs: 0, onPressed: () => context.go(Routes.home)),
       child: ListView(

@@ -5,7 +5,9 @@ import 'package:omega_app/app.dart';
 import 'package:omega_app/core/router/app_router.dart';
 import 'package:omega_app/core/state/prefs.dart';
 import 'package:omega_app/features/ai_analysis/data/sleep_stress_controller.dart';
+import 'package:omega_app/core/widgets/app_shell.dart';
 import 'package:omega_app/core/widgets/top_bar.dart';
+import 'package:omega_app/features/settings/presentation/widgets/settings_bits.dart';
 import 'package:omega_app/features/assessment/presentation/assessment_intro_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -63,13 +65,23 @@ void main() {
     expect(_location(c), '/home');
   });
 
-  testWidgets('the shared back helper never leaves a dead control',
+  testWidgets('the bottom-navigation tabs carry no back button',
       (tester) async {
     final c = await _boot(tester);
-    c.read(routerProvider).go('/progress');
+    // Not Icons.arrow_back: the gradient buttons draw one in RTL builds.
+    for (final route in ['/progress', '/weekly-schedule']) {
+      c.read(routerProvider).go(route);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(OmegaBackButton), findsNothing, reason: route);
+    }
+    c.read(routerProvider).go('/settings');
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(milliseconds: 400));
-    await tester.tap(find.byType(OmegaBackButton).first);
+    expect(find.byType(SettingsBackButton), findsNothing);
+    // The bar is the way between tabs, and it still works from the last one.
+    await tester.tap(find.descendant(
+        of: find.byType(AppShell), matching: find.text('الرئيسية')));
     await tester.pumpAndSettle();
     expect(_location(c), '/home');
   });

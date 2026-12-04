@@ -34,12 +34,13 @@ class SettingsScreen extends ConsumerWidget {
       body: SafeArea(
         child: Column(
           children: [
-            // topbar: back + title
+            // topbar: title only. One of the four bottom-navigation tabs, so
+            // no back button; the bar is the way between tabs.
             Padding(
               padding: const EdgeInsets.fromLTRB(22, 12, 22, 0),
               child: Row(
                 children: [
-                  SettingsBackButton(onTap: () => context.pop()),
+                  const SizedBox(width: 38),
                   const Spacer(),
                   Text(l.settingsTitle,
                       style: const TextStyle(

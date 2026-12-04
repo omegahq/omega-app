@@ -2,8 +2,8 @@
 // (services/omega-ai and services/sleep-stress-ai, run with docker compose).
 // The Flutter app never sees the Gemini key or the service URLs.
 //
-// Secrets:  supabase secrets set OMEGA_AI_URL=https://ai.example.com/omega \
-//                                 SLEEP_STRESS_URL=https://ai.example.com/sleep
+// Secrets:  supabase secrets set OMEGA_AI_URL=https://ai.example.com/services/omega-ai \
+//                                 SLEEP_STRESS_URL=https://ai.example.com/services/sleep-stress-ai
 // Deploy:   supabase functions deploy ai-analysis        (verify_jwt = true)
 //
 // Request:  { "kind": "omega" | "sleep_stress", "payload": {...} }

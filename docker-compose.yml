@@ -16,14 +16,17 @@
 #   API:     http://localhost:8000/rest/v1/ , /auth/v1/ , /storage/v1/ ,
 #            /functions/v1/
 #
-# AI services (built from the services/ submodules, called by the ai-analysis
-# Edge Function) behind the `caddy` proxy:
-#   caddy    http://localhost:8080/omega-ai/...        prefix stripped
-#            http://localhost:8080/sleep-stress-ai/...
+# The `caddy` proxy is one origin for the whole stack:
+#   http://localhost:8080/                          the Flutter web app (`web`)
+#   http://localhost:8080/services/omega-ai/...     prefix stripped
+#   http://localhost:8080/services/sleep-stress-ai/...
+#   http://localhost:8080/supabase/...              the Supabase gateway
 #   omega-ai      POST /analyze, GET /health
 #   sleep-stress  POST /api/sleep-stress/analyze, GET /
-#   The proxy is what the functions container calls: http://caddy/omega-ai and
-#   http://caddy/sleep-stress-ai (OMEGA_AI_URL / SLEEP_STRESS_URL in .env).
+#   The proxy is what the functions container calls:
+#   http://caddy/services/omega-ai and http://caddy/services/sleep-stress-ai
+#   (OMEGA_AI_URL / SLEEP_STRESS_URL in .env). The old flat /omega-ai and
+#   /sleep-stress-ai paths redirect there.
 #   The services' own ports are published on localhost for debugging only:
 #   neither has auth. All services here share the `omega` network.
 #
@@ -73,9 +76,36 @@ services:
     networks:
       - omega
 
-  # Reverse proxy for the two AI services. Every service in this file sits on
+  # The Flutter web app. Two stages in docker/web.Dockerfile: a Flutter SDK
+  # stage compiles build/web, then a Caddy stage serves it with an index.html
+  # fallback for client-side routes. The proxy sends everything that is not
+  # /services/* or /supabase/* here.
+  # The Supabase URL and anon key are baked in at build time, so changing them
+  # needs `docker compose build web`, not a restart. Each is the first non-empty
+  # value in its chain, resolved in docker/web.Dockerfile:
+  #   URL: WEB_SUPABASE_URL, SUPABASE_URL, SUPABASE_PUBLIC_URL
+  #   key: WEB_SUPABASE_ANON_KEY, SUPABASE_ANON_KEY, ANON_KEY
+  # With all of them empty the app builds in local mode: simulated auth, no
+  # backend.
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        SUPABASE_URL: ${WEB_SUPABASE_URL:-}
+        SUPABASE_URL_FALLBACK: ${SUPABASE_URL:-${SUPABASE_PUBLIC_URL:-}}
+        SUPABASE_ANON_KEY: ${WEB_SUPABASE_ANON_KEY:-}
+        SUPABASE_ANON_KEY_FALLBACK: ${SUPABASE_ANON_KEY:-${ANON_KEY:-}}
+        FLUTTER_IMAGE: ${FLUTTER_IMAGE:-ghcr.io/cirruslabs/flutter:stable}
+    restart: unless-stopped
+    networks:
+      - omega
+
+  # Reverse proxy for the whole stack: the web app at /, the AI services under
+  # /services/, Supabase under /supabase/. Every service in this file sits on
   # the `omega` network, so the functions container reaches this proxy at
-  # http://caddy/omega-ai/... and http://caddy/sleep-stress-ai/... .
+  # http://caddy/services/omega-ai/... and
+  # http://caddy/services/sleep-stress-ai/... .
   # The published port is bound to localhost, for testing from the host.
   caddy:
     container_name: omega-caddy
@@ -85,6 +115,8 @@ services:
       omega-ai:
         condition: service_started
       sleep-stress:
+        condition: service_started
+      web:
         condition: service_started
     ports:
       - "127.0.0.1:${CADDY_HTTP_PORT:-8080}:80"
@@ -637,8 +669,8 @@ services:
       VERIFY_JWT: "${FUNCTIONS_VERIFY_JWT}"
       # Read by supabase/functions/*/index.ts
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      OMEGA_AI_URL: ${OMEGA_AI_URL:-}
-      SLEEP_STRESS_URL: ${SLEEP_STRESS_URL:-}
+      OMEGA_AI_URL: ${OMEGA_AI_URL:-http://caddy/services/omega-ai}
+      SLEEP_STRESS_URL: ${SLEEP_STRESS_URL:-http://caddy/services/sleep-stress-ai}
     command:
       [
         "start",

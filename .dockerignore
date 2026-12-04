@@ -1,0 +1,17 @@
+# Keeps the build context small and stops a host build/ or .dart_tool/ from
+# leaking into an image. The Flutter web stage runs `flutter pub get` and
+# `flutter build web` itself, so nothing generated on the host is needed.
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.git/
+.gitmodules
+**/.git/
+**/__pycache__/
+**/*.pyc
+android/
+ios/
+linux/
+macos/
+windows/

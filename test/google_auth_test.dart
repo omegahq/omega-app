@@ -15,6 +15,12 @@ void main() {
     expect(plist, contains('<string>com.omega.omegaapp</string>'));
   });
 
+  test('web sign-in returns to the origin that served the app', () {
+    final src = File('lib/features/auth/data/auth_repository.dart')
+        .readAsStringSync();
+    expect(src, contains('redirectTo: Uri.base.origin'));
+  });
+
   test('sign-in screen offers Google only, no Apple', () {
     final src = File('lib/features/auth/presentation/signup_screen.dart')
         .readAsStringSync();

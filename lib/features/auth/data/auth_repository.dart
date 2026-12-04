@@ -82,7 +82,15 @@ class AuthRepository {
     final c = _client;
     if (c == null) throw const AuthException('local-mode');
     if (kIsWeb) {
-      await c.auth.signInWithOAuth(OAuthProvider.google);
+      // Come back to the origin that served the app rather than the project's
+      // Site URL, so sign-in also works when the web build is opened at a
+      // different address (localhost while testing, a tunnel in use). That
+      // origin has to be in the project's redirect allow list; see
+      // docs/self-hosting-supabase.md, section 10.
+      await c.auth.signInWithOAuth(
+        OAuthProvider.google,
+        redirectTo: Uri.base.origin,
+      );
       return false;
     }
     if (isLinuxHost || isWindowsHost) {

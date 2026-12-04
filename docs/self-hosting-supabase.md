@@ -70,7 +70,8 @@ and everything declared as its dependency:
 | `migrate` | One-shot: applies `supabase/migrations`, then exits |
 
 `docker compose up` with no service name starts this stack, the two AI services
-from section 7 and the `caddy` proxy in front of them. Naming `supabase` keeps
+from section 7, the Flutter web app from section 10 and the `caddy` proxy in
+front of them. Naming `supabase` keeps
 it to the backend. Every service in the file shares one bridge network called
 `omega`, so they resolve each other by service name.
 
@@ -311,27 +312,31 @@ A `caddy` service routes two prefixes and strips them before forwarding:
 
 | Path | Upstream |
 | --- | --- |
-| `/omega-ai/*` | `omega-ai:8000`, so `/omega-ai/analyze` arrives as `POST /analyze` |
-| `/sleep-stress-ai/*` | `sleep-stress:8000`, so `/sleep-stress-ai/api/sleep-stress/analyze` arrives as `POST /api/sleep-stress/analyze` |
+| `/services/omega-ai/*` | `omega-ai:8000`, so `/services/omega-ai/analyze` arrives as `POST /analyze` |
+| `/services/sleep-stress-ai/*` | `sleep-stress:8000`, so `/services/sleep-stress-ai/api/sleep-stress/analyze` arrives as `POST /api/sleep-stress/analyze` |
 | `/supabase/*` | `supabase:8000`, the API gateway, so `/supabase/auth/v1/token` arrives as `POST /auth/v1/token` |
+| everything else | `web:80`, the Flutter web app (section 10) |
 
 The config is `docker/Caddyfile`, mounted read-only at
 `/etc/caddy/Caddyfile`. It is plain HTTP inside the network with `admin off` and
 `auto_https off`: it is an internal entry point, not a public front door.
-Anything else returns 404, and a bare `/omega-ai` redirects to `/omega-ai/`.
+A bare `/services/omega-ai` redirects to `/services/omega-ai/`, and the old
+flat `/omega-ai/*` and `/sleep-stress-ai/*` paths answer a 308 to the
+`/services/...` equivalent, so an `.env` written before the move keeps working.
 Caddy publishes `127.0.0.1:8080` for testing from the host.
 
 `ai-analysis` forwards `{"kind":"omega"}` to `{OMEGA_AI_URL}/analyze` and
 `{"kind":"sleep_stress"}` to `{SLEEP_STRESS_URL}/api/sleep-stress/analyze`,
 with a 45 second timeout. The template points those at
-`http://caddy/omega-ai` and `http://caddy/sleep-stress-ai`, so the function only
-knows about the proxy. If you run the services elsewhere, change those two
+`http://caddy/services/omega-ai` and `http://caddy/services/sleep-stress-ai`, so
+the function only knows about the proxy. If you run the services elsewhere, change those two
 values: `localhost` inside the functions container is the container itself, not
 your host.
 
-The routing was checked with Caddy 2.11.9 against three dummy upstreams: every
+The routing was checked with Caddy 2.11.9 against four dummy upstreams: every
 prefix strips to the exact path the upstream expects, query strings survive,
-the bare-prefix redirect answers 308, and an unknown path answers 404.
+the bare-prefix redirects and the old flat paths answer 308 to the new ones,
+and a path that matches no prefix reaches the web app instead of a 404.
 
 ### Putting Supabase behind the prefix
 
@@ -399,11 +404,14 @@ already has it set:
 ADDITIONAL_REDIRECT_URLS=com.omega.omegaapp://login-callback/,http://127.0.0.1:53682/
 ```
 
-Those are the two the app uses: the Android/iOS deep link scheme
+Those are the two native ones: the Android/iOS deep link scheme
 `com.omega.omegaapp://login-callback/` and the Linux/Windows loopback port
-`53682`. Web builds redirect back to the page that started the flow, so add
-your web origin too if you host one. Without these entries Auth refuses the
-redirect after Google returns.
+`53682`. A web build passes the origin that served it (`Uri.base.origin`), so
+add that origin with a wildcard as well, `https://your-host/**`, and set
+`SITE_URL` to it: `SITE_URL` is where Auth sends the browser when a request
+carries no redirect URL, and it is the base for confirmation and recovery
+links. Without a matching entry Auth will not send the browser back to that
+URL.
 
 ## 9. Pointing the app at your instance
 
@@ -425,7 +433,100 @@ flutter build apk --release \
 If the app runs on a phone against a server on your LAN, use an address the
 phone can reach and make sure it is in `ADDITIONAL_REDIRECT_URLS` too.
 
-## 10. Smoke test
+## 10. The Flutter web app
+
+`docker compose up -d` also builds and serves the app in the browser. The `web`
+service builds it, and the `caddy` proxy forwards everything that is not
+`/services/*` or `/supabase/*` to it, so the app, the AI services and Supabase
+share one origin. Nothing the app calls is cross-origin, so there is no CORS to
+configure between them.
+
+How it is put together:
+
+- `docker/web.Dockerfile` has two stages. The first compiles `build/web` on a
+  Flutter SDK image; the second is `caddy:2.11.9-alpine` with the output copied
+  into `/srv`.
+- `docker/web.Caddyfile` serves `/srv` with `try_files {path} /index.html`, so a
+  refresh on a client-side route (`/settings`, `/home`, ...) returns the app
+  instead of a 404. The proxy's `handle` blocks keep `/services/*` and
+  `/supabase/*` ahead of that catch-all.
+
+The Supabase URL and anon key are compile-time `--dart-define`s, so they are
+baked into the image at build time. Each comes from the first non-empty value
+in its chain:
+
+| Value | Chain | Meaning |
+| --- | --- | --- |
+| URL | `WEB_SUPABASE_URL` → `SUPABASE_URL` → `SUPABASE_PUBLIC_URL` | URL the browser uses, normally `<proxy origin>/supabase` |
+| anon key | `WEB_SUPABASE_ANON_KEY` → `SUPABASE_ANON_KEY` → `ANON_KEY` | Never the service role key |
+| SDK image | `FLUTTER_IMAGE` | Defaults to `ghcr.io/cirruslabs/flutter:stable` |
+
+`WEB_SUPABASE_URL` and `WEB_SUPABASE_ANON_KEY` win, so a browser that reaches
+Supabase somewhere else than the server does only needs those two. Leaving them
+empty inherits the stack's own `SUPABASE_URL` and `SUPABASE_ANON_KEY` if set,
+then `SUPABASE_PUBLIC_URL` and `ANON_KEY`, which is what a same-origin setup
+wants. The chain is resolved inside the Dockerfile, so `docker compose config`
+shows the raw arguments, not the resolved URL; the build prints the URL it used
+on the `web build:` line.
+
+Changing any of them means rebuilding, not restarting:
+
+```sh
+docker compose build web && docker compose up -d web
+```
+
+With both empty the app builds in local mode: simulated auth, data in the
+browser's own storage, no backend. That is what a bare `docker build` produces,
+and it is worth checking `.env` if the app opens but never asks for a password.
+
+The first build takes a few minutes (the SDK image is large) and is cached
+afterwards. The `web` service has no ports and no volume: everything arrives
+through the proxy.
+
+### Google sign-in on web
+
+Two `.env` values decide where the browser comes back to. On web the app
+passes `redirectTo: Uri.base.origin` (`lib/features/auth/data/auth_repository.dart`),
+so the browser returns to the origin that served the app, whatever address that
+is. That origin has to be in the allow list, and `SITE_URL` should match it:
+
+```
+SITE_URL=https://your-host
+ADDITIONAL_REDIRECT_URLS=com.omega.omegaapp://login-callback/,http://127.0.0.1:53682/,https://your-host/**
+```
+
+`SITE_URL` ships as `http://localhost:3000` from the upstream template, which
+sends the browser to a dead page after consent. The allow-list entry needs the
+`/**` wildcard: entries match exactly unless they contain a glob, `*` does not
+cross a `/` and `**` does. No `/login-callback` route is needed on web: the SDK
+reads the `?code=` (PKCE) out of the return URL, exchanges it, and clears it
+from the address bar, and the router's guard then sends the user to `/home` or
+to the next onboarding step.
+
+### COOP and COEP
+
+The static server sends:
+
+```
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: credentialless
+```
+
+COOP is harmless for the default JavaScript build; the one thing it breaks is a
+popup-based OAuth flow, and this app redirects instead of opening a popup.
+
+COEP is `credentialless` rather than `require-corp` on purpose. `require-corp`
+blocks every cross-origin image or font that does not send
+`Cross-Origin-Resource-Policy`, which includes Supabase Storage objects and
+Google avatars, so profile and question images would stop loading.
+`credentialless` still enables cross-origin isolation in Chromium, which is what
+a multithreaded `flutter build web --wasm` needs, and loads those images
+anonymously instead of blocking them. Firefox and Safari ignore it: no
+isolation there, and nothing breaks. Moving to a multithreaded wasm build means
+switching to `require-corp` and making every cross-origin asset send
+`Cross-Origin-Resource-Policy`.
+
+## 11. Smoke test
 
 ```sh
 # gateway and auth are up
@@ -442,13 +543,17 @@ curl -s -X POST https://supa.example.com/functions/v1/ai-analysis -d '{}'
 
 # and answer signed-in calls through the app: one AI analysis, one memory
 # photo upload, one avatar change, one question image load
+
+# the web app is served at the proxy root, and a client-side route returns it
+curl -sI http://localhost:8080/ | head -1
+curl -s http://localhost:8080/settings | grep -o '<title>[^<]*</title>'
 ```
 
 A memory photo that uploads but shows as a broken image usually means the
 private bucket's signed URL path is fine but the object policies did not apply,
 so re-check that `20261201000000_init.sql` ran to completion.
 
-## 11. Not verified
+## 12. Not verified
 
 - `docker compose up supabase` has not been run: this repo was edited without a
   Docker daemon available. The compose file parses as YAML, every `${VAR}` it
@@ -462,6 +567,12 @@ so re-check that `20261201000000_init.sql` ran to completion.
   inside this compose stack.
 - The `/supabase` prefix was verified as path rewriting only. Nobody has signed
   in, uploaded, or called a function through it against a real gateway.
+- The `web` image was not built here (no Docker available). Its build steps
+  were run outside Docker instead: the same `flutter pub get` and
+  `flutter build web --release --dart-define=...` on Flutter 3.50.1 produced
+  `build/web`, and Caddy 2.11.9 served that output with the headers and the
+  `index.html` fallback. The app itself has not been opened in a browser, so
+  anything that only fails at runtime on web is still unknown.
 - Studio behind a path prefix: unsupported upstream, see section 7.
 - `supabase db push --remote=<db url>` against a self-hosted Postgres: the CLI
   documents the URL form, I have not run it here.
@@ -470,7 +581,7 @@ so re-check that `20261201000000_init.sql` ran to completion.
 - Per-function `verify_jwt` on self-hosted is an open upstream pull request,
   not a shipped feature, which is why section 6 uses the global switch.
 
-## 12. Sources
+## 13. Sources
 
 - Self-hosting with Docker: https://supabase.com/docs/guides/self-hosting/docker
 - Self-hosted functions: https://supabase.com/docs/guides/self-hosting/self-hosted-functions

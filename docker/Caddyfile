@@ -1,15 +1,23 @@
-# Omega reverse proxy.
+# Omega reverse proxy. One origin for the whole stack:
 #
-#   /omega-ai/*        -> omega-ai service        POST /analyze, GET /health
-#   /sleep-stress-ai/* -> sleep-stress service    POST /api/sleep-stress/analyze, GET /
-#   /supabase/*        -> Supabase gateway        /auth/v1, /rest/v1, /storage/v1,
-#                                                 /realtime/v1, /functions/v1
+#   /                          -> web service        the Flutter web app
+#   /services/omega-ai/*       -> omega-ai           POST /analyze, GET /health
+#   /services/sleep-stress-ai/* -> sleep-stress      POST /api/sleep-stress/analyze, GET /
+#   /supabase/*                -> Supabase gateway   /auth/v1, /rest/v1, /storage/v1,
+#                                                    /realtime/v1, /functions/v1
 #
-# The prefix is stripped, so http://caddy/omega-ai/analyze reaches POST
-# /analyze on omega-ai, and http://caddy/sleep-stress-ai/api/sleep-stress/analyze
-# reaches POST /api/sleep-stress/analyze on sleep-stress. That is what the
-# ai-analysis Edge Function calls, so OMEGA_AI_URL and SLEEP_STRESS_URL in .env
-# point here rather than at the services directly.
+# The /services prefix is stripped, so http://caddy/services/omega-ai/analyze
+# reaches POST /analyze on omega-ai, and
+# http://caddy/services/sleep-stress-ai/api/sleep-stress/analyze reaches
+# POST /api/sleep-stress/analyze on sleep-stress. That is what the ai-analysis
+# Edge Function calls, so OMEGA_AI_URL and SLEEP_STRESS_URL in .env point here
+# rather than at the services directly.
+#
+# The old flat paths (/omega-ai/*, /sleep-stress-ai/*) redirect to /services/*,
+# so an .env written before the move keeps working.
+#
+# Everything that is not /services/* or /supabase/* is the web app, which is
+# why the app and its backends share one origin and need no CORS between them.
 #
 # Plain HTTP inside the compose network: Caddy is the internal entry point for
 # the AI services, not the public front door. Terminate TLS in front of it if
@@ -22,18 +30,25 @@
 :80 {
 	encode zstd gzip
 
+	# The AI services used to sit at the top level. Send the old paths to the
+	# new ones in one hop, so an existing .env keeps working.
+	@old-ai-bare path /omega-ai /sleep-stress-ai
+	redir @old-ai-bare /services{uri}/ 308
+	@old-ai path /omega-ai/* /sleep-stress-ai/*
+	redir @old-ai /services{uri} 308
+
 	# Accept the bare prefix and send it to the slashed form that handle_path
 	# can strip.
-	@omega-bare path /omega-ai
-	redir @omega-bare /omega-ai/ 308
-	@sleep-bare path /sleep-stress-ai
-	redir @sleep-bare /sleep-stress-ai/ 308
+	@omega-bare path /services/omega-ai
+	redir @omega-bare /services/omega-ai/ 308
+	@sleep-bare path /services/sleep-stress-ai
+	redir @sleep-bare /services/sleep-stress-ai/ 308
 
-	handle_path /omega-ai/* {
+	handle_path /services/omega-ai/* {
 		reverse_proxy omega-ai:8000
 	}
 
-	handle_path /sleep-stress-ai/* {
+	handle_path /services/sleep-stress-ai/* {
 		reverse_proxy sleep-stress:8000
 	}
 
@@ -49,7 +64,9 @@
 		reverse_proxy supabase:8000
 	}
 
+	# Everything else is the Flutter web app. handle blocks are matched most
+	# specific first, so the routes above always win over this catch-all.
 	handle {
-		respond "Omega proxy: try /omega-ai/health or /sleep-stress-ai/" 404
+		reverse_proxy web:80
 	}
 }

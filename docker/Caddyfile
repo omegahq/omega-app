@@ -1,0 +1,55 @@
+# Omega reverse proxy.
+#
+#   /omega-ai/*        -> omega-ai service        POST /analyze, GET /health
+#   /sleep-stress-ai/* -> sleep-stress service    POST /api/sleep-stress/analyze, GET /
+#   /supabase/*        -> Supabase gateway        /auth/v1, /rest/v1, /storage/v1,
+#                                                 /realtime/v1, /functions/v1
+#
+# The prefix is stripped, so http://caddy/omega-ai/analyze reaches POST
+# /analyze on omega-ai, and http://caddy/sleep-stress-ai/api/sleep-stress/analyze
+# reaches POST /api/sleep-stress/analyze on sleep-stress. That is what the
+# ai-analysis Edge Function calls, so OMEGA_AI_URL and SLEEP_STRESS_URL in .env
+# point here rather than at the services directly.
+#
+# Plain HTTP inside the compose network: Caddy is the internal entry point for
+# the AI services, not the public front door. Terminate TLS in front of it if
+# you ever expose it.
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	encode zstd gzip
+
+	# Accept the bare prefix and send it to the slashed form that handle_path
+	# can strip.
+	@omega-bare path /omega-ai
+	redir @omega-bare /omega-ai/ 308
+	@sleep-bare path /sleep-stress-ai
+	redir @sleep-bare /sleep-stress-ai/ 308
+
+	handle_path /omega-ai/* {
+		reverse_proxy omega-ai:8000
+	}
+
+	handle_path /sleep-stress-ai/* {
+		reverse_proxy sleep-stress:8000
+	}
+
+	# Supabase behind one prefix. The gateway already serves /auth/v1,
+	# /rest/v1, /storage/v1, /realtime/v1 and /functions/v1, so stripping
+	# /supabase is the whole job: /supabase/auth/v1/token reaches
+	# /auth/v1/token on the gateway. Point the app's SUPABASE_URL at
+	# <host>/supabase and everything lands here.
+	@supabase-bare path /supabase
+	redir @supabase-bare /supabase/ 308
+
+	handle_path /supabase/* {
+		reverse_proxy supabase:8000
+	}
+
+	handle {
+		respond "Omega proxy: try /omega-ai/health or /sleep-stress-ai/" 404
+	}
+}

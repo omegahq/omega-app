@@ -17,12 +17,15 @@
 #            /functions/v1/
 #
 # AI services (built from the services/ submodules, called by the ai-analysis
-# Edge Function):
-#   omega-ai      http://localhost:8001   POST /analyze, GET /health
-#   sleep-stress  http://localhost:8002   POST /api/sleep-stress/analyze, GET /
-#   Ports are bound to localhost on purpose: neither service has auth. Reach
-#   them from the functions container as http://omega-ai:8000 and
-#   http://sleep-stress:8000 (see OMEGA_AI_URL / SLEEP_STRESS_URL in .env).
+# Edge Function) behind the `caddy` proxy:
+#   caddy    http://localhost:8080/omega-ai/...        prefix stripped
+#            http://localhost:8080/sleep-stress-ai/...
+#   omega-ai      POST /analyze, GET /health
+#   sleep-stress  POST /api/sleep-stress/analyze, GET /
+#   The proxy is what the functions container calls: http://caddy/omega-ai and
+#   http://caddy/sleep-stress-ai (OMEGA_AI_URL / SLEEP_STRESS_URL in .env).
+#   The services' own ports are published on localhost for debugging only:
+#   neither has auth. All services here share the `omega` network.
 #
 # Supabase config is vendored from https://github.com/supabase/supabase at tag
 # self-hosted/v0.8.6, directory docker/; the trees live in
@@ -50,6 +53,8 @@ services:
       timeout: 5s
       retries: 3
     restart: unless-stopped
+    networks:
+      - omega
 
   sleep-stress:
     build:
@@ -65,6 +70,30 @@ services:
       timeout: 5s
       retries: 3
     restart: unless-stopped
+    networks:
+      - omega
+
+  # Reverse proxy for the two AI services. Every service in this file sits on
+  # the `omega` network, so the functions container reaches this proxy at
+  # http://caddy/omega-ai/... and http://caddy/sleep-stress-ai/... .
+  # The published port is bound to localhost, for testing from the host.
+  caddy:
+    container_name: omega-caddy
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on:
+      omega-ai:
+        condition: service_started
+      sleep-stress:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${CADDY_HTTP_PORT:-8080}:80"
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - omega
 
   studio:
     container_name: omega-studio
@@ -121,6 +150,8 @@ services:
     volumes:
       - ./supabase/docker/volumes/snippets:/app/snippets:z
       - ./supabase/docker/volumes/functions:/app/edge-functions:ro,z
+    networks:
+      - omega
 
   # Envoy is the default API gateway
   # See: https://github.com/orgs/supabase/discussions/48048
@@ -153,7 +184,7 @@ services:
       supavisor:
         condition: service_started
     networks:
-      default:
+      omega:
         # Expose `envoy` and `kong` as network aliases, so internal configs
         # that reference either hostname resolve to whichever gateway is active.
         aliases:
@@ -340,6 +371,8 @@ services:
       # GOTRUE_HOOK_SEND_EMAIL_ENABLED: "false"
       # GOTRUE_HOOK_SEND_EMAIL_URI: "http://host.docker.internal:54321/functions/v1/email_sender"
       # GOTRUE_HOOK_SEND_EMAIL_SECRETS: "v1,whsec_VGhpcyBpcyBhbiBleGFtcGxlIG9mIGEgc2hvcnRlciBCYXNlNjQgc3RyaW5n"
+    networks:
+      - omega
 
   rest:
     container_name: omega-rest
@@ -374,6 +407,8 @@ services:
       [
         "postgrest"
       ]
+    networks:
+      - omega
 
   realtime:
     # This container name looks inconsistent but is correct because realtime constructs tenant id by parsing the subdomain
@@ -435,6 +470,8 @@ services:
     # Overriding entrypoint clears the image's default command, so restore it.
     entrypoint: ["/bin/sh", "/docker-entrypoint.sh"]
     command: ["/app/bin/server"]
+    networks:
+      - omega
 
   # To use S3 backed storage: docker compose -f docker-compose.yml -f docker-compose.s3.yml up
   storage:
@@ -496,6 +533,8 @@ services:
       S3_PROTOCOL_ACCESS_KEY_SECRET: ${S3_PROTOCOL_ACCESS_KEY_SECRET}
     volumes:
       - ./supabase/docker/volumes/storage:/var/lib/storage:z
+    networks:
+      - omega
 
   imgproxy:
     container_name: omega-imgproxy
@@ -524,6 +563,8 @@ services:
       IMGPROXY_MAX_SRC_RESOLUTION: 16.8
       IMGPROXY_MAX_SRC_FILE_SIZE: 52428800
       IMGPROXY_MAX_ANIMATION_FRAMES: 150
+    networks:
+      - omega
 
   meta:
     container_name: omega-meta
@@ -554,6 +595,8 @@ services:
       PG_META_DB_USER: postgres
       PG_META_DB_PASSWORD: ${POSTGRES_PASSWORD}
       CRYPTO_KEY: ${PG_META_CRYPTO_KEY}
+    networks:
+      - omega
 
   functions:
     container_name: omega-edge-functions
@@ -606,6 +649,8 @@ services:
         "--main-service",
         "/home/deno/functions/main"
       ]
+    networks:
+      - omega
 
   # Comment out everything below this point if you are using an external Postgres database
   db:
@@ -661,6 +706,8 @@ services:
         "-c",
         "log_min_messages=fatal" # prevents Realtime polling queries from appearing in logs
       ]
+    networks:
+      - omega
 
   # Update the DATABASE_URL if you are using an external Postgres database
   supavisor:
@@ -715,6 +762,8 @@ services:
         "-c",
         "/app/bin/migrate && /app/bin/supavisor eval \"$$(cat /etc/pooler/pooler.exs)\" && /app/bin/server"
       ]
+    networks:
+      - omega
 
   # Applies supabase/migrations once and exits. Safe to re-run: applied files
   # are recorded in the omega_migrations schema.
@@ -735,7 +784,19 @@ services:
       - ./supabase/migrations:/migrations:ro
       - ./supabase/docker/migrate.sh:/migrate.sh:ro
     entrypoint: ["/bin/sh", "/migrate.sh"]
+    networks:
+      - omega
+
+
+networks:
+  # One shared network for everything in this file, so services resolve each
+  # other by service name (`db`, `omega-ai`, `caddy`, ...).
+  omega:
+    name: omega
+    driver: bridge
 
 volumes:
   db-config:
   deno-cache:
+  caddy-data:
+  caddy-config:

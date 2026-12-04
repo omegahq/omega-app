@@ -69,8 +69,10 @@ and everything declared as its dependency:
 | `supavisor` | Connection pooler, publishes 5432 (session) and 6543 (transaction) |
 | `migrate` | One-shot: applies `supabase/migrations`, then exits |
 
-`docker compose up` with no service name starts this stack and the two AI
-services from section 7. Naming `supabase` keeps it to the backend.
+`docker compose up` with no service name starts this stack, the two AI services
+from section 7 and the `caddy` proxy in front of them. Naming `supabase` keeps
+it to the backend. Every service in the file shares one bridge network called
+`omega`, so they resolve each other by service name.
 
 Add `-d` to run it in the background, then:
 
@@ -292,13 +294,57 @@ by hand still needs that layout, or the two import edits.
 Both services read `GEMINI_API_KEY` themselves, so the key is needed in two
 places: the functions container and these services.
 
+### The Caddy proxy in front of them
+
+A `caddy` service routes two prefixes and strips them before forwarding:
+
+| Path | Upstream |
+| --- | --- |
+| `/omega-ai/*` | `omega-ai:8000`, so `/omega-ai/analyze` arrives as `POST /analyze` |
+| `/sleep-stress-ai/*` | `sleep-stress:8000`, so `/sleep-stress-ai/api/sleep-stress/analyze` arrives as `POST /api/sleep-stress/analyze` |
+| `/supabase/*` | `supabase:8000`, the API gateway, so `/supabase/auth/v1/token` arrives as `POST /auth/v1/token` |
+
+The config is `docker/Caddyfile`, mounted read-only at
+`/etc/caddy/Caddyfile`. It is plain HTTP inside the network with `admin off` and
+`auto_https off`: it is an internal entry point, not a public front door.
+Anything else returns 404, and a bare `/omega-ai` redirects to `/omega-ai/`.
+Caddy publishes `127.0.0.1:8080` for testing from the host.
+
 `ai-analysis` forwards `{"kind":"omega"}` to `{OMEGA_AI_URL}/analyze` and
 `{"kind":"sleep_stress"}` to `{SLEEP_STRESS_URL}/api/sleep-stress/analyze`,
 with a 45 second timeout. The template points those at
-`http://omega-ai:8000` and `http://sleep-stress:8000`, which works while they
-run in this compose project. If you run them elsewhere, change those two
+`http://caddy/omega-ai` and `http://caddy/sleep-stress-ai`, so the function only
+knows about the proxy. If you run the services elsewhere, change those two
 values: `localhost` inside the functions container is the container itself, not
 your host.
+
+The routing was checked with Caddy 2.11.9 against three dummy upstreams: every
+prefix strips to the exact path the upstream expects, query strings survive,
+the bare-prefix redirect answers 308, and an unknown path answers 404.
+
+### Putting Supabase behind the prefix
+
+`/supabase/*` forwards to the gateway with the prefix removed, which is all it
+takes, because the gateway already serves `/auth/v1`, `/rest/v1`,
+`/storage/v1`, `/realtime/v1` and `/functions/v1`. To use it, point the URLs in
+`.env` at the prefix:
+
+```sh
+SUPABASE_PUBLIC_URL=http://localhost:8080/supabase
+API_EXTERNAL_URL=http://localhost:8080/supabase/auth/v1
+```
+
+then `docker compose up -d --force-recreate auth rest storage studio` and build
+the app with `--dart-define=SUPABASE_URL=http://localhost:8080/supabase`. Auth,
+REST, Storage (including the public object URLs it builds from
+`SUPABASE_PUBLIC_URL`) and the functions all land in the right place.
+
+Studio is the exception. It is served at the gateway root and does not support a
+sub-path (upstream issue
+[#28885](https://github.com/supabase/supabase/issues/28885)), so
+`/supabase/studio` does not work: open Studio on `http://localhost:8000`
+instead. If you want Studio on the same hostname, give it a subdomain rather
+than a path; that is one extra Caddy site block, which I have not added.
 
 ## 8. Auth
 
@@ -400,7 +446,12 @@ so re-check that `20261201000000_init.sql` ran to completion.
   stack that came up healthy.
 - `supabase/docker/migrate.sh` has not been executed against a live database.
 - The two AI images were not built here (no Docker available), and neither AI
-  service has been called through a self-hosted `ai-analysis`.
+  service has been called through a self-hosted `ai-analysis`. The Caddy routing
+  was tested outside Docker, against dummy upstreams on the same paths, not
+  inside this compose stack.
+- The `/supabase` prefix was verified as path rewriting only. Nobody has signed
+  in, uploaded, or called a function through it against a real gateway.
+- Studio behind a path prefix: unsupported upstream, see section 7.
 - `supabase db push --remote=<db url>` against a self-hosted Postgres: the CLI
   documents the URL form, I have not run it here.
 - `gemini-token`'s `npm:@google/genai` import on `supabase/edge-runtime`.

@@ -3,7 +3,8 @@
 // The Flutter app never sees the Gemini key or the service URLs.
 //
 // Secrets:  supabase secrets set OMEGA_AI_URL=https://ai.example.com/services/omega-ai \
-//                                 SLEEP_STRESS_URL=https://ai.example.com/services/sleep-stress-ai
+//                                 SLEEP_STRESS_URL=https://ai.example.com/services/sleep-stress-ai \
+//                                 OMEGA_SERVICE_TOKEN=<shared secret for the proxy>
 // Deploy:   supabase functions deploy ai-analysis        (verify_jwt = true)
 //
 // Request:  { "kind": "omega" | "sleep_stress", "payload": {...} }
@@ -23,6 +24,16 @@ const json = (body: unknown, status = 200) =>
     status,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
+
+// The services have no auth of their own, so the proxy in front of them wants
+// a shared secret. Sent only when the secret exists, which keeps a local stack
+// without one working.
+const serviceHeaders = (): Record<string, string> => {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  const token = Deno.env.get("OMEGA_SERVICE_TOKEN");
+  if (token) headers["X-Omega-Token"] = token;
+  return headers;
+};
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -50,7 +61,7 @@ Deno.serve(async (req) => {
   try {
     const res = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: serviceHeaders(),
       body: JSON.stringify(body.payload ?? {}),
       signal: AbortSignal.timeout(45_000),
     });

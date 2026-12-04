@@ -27,9 +27,12 @@
 	auto_https off
 }
 
-:80 {
-	encode zstd gzip
-
+# The AI services, on both listeners below. OMEGA_SERVICE_TOKEN is required:
+# the ai-analysis Edge Function sends it as X-Omega-Token and a request without
+# it gets 401. The stack refuses to start while the secret is empty
+# (docker-compose.yml), because Caddy would then compare against an empty value
+# and let any request with the header through.
+(ai_services) {
 	# The AI services used to sit at the top level. Send the old paths to the
 	# new ones in one hop, so an existing .env keeps working.
 	@old-ai-bare path /omega-ai /sleep-stress-ai
@@ -44,13 +47,34 @@
 	@sleep-bare path /services/sleep-stress-ai
 	redir @sleep-bare /services/sleep-stress-ai/ 308
 
-	handle_path /services/omega-ai/* {
-		reverse_proxy omega-ai:8000
+	# route keeps these in the order written. A bare respond sorts after handle
+	# in Caddy's default order, so the token check has to sit inside the route
+	# to run before the proxy.
+	@omega path /services/omega-ai/*
+	handle @omega {
+		route {
+			@no-token not header X-Omega-Token {$OMEGA_SERVICE_TOKEN}
+			respond @no-token "unauthorized" 401
+			uri strip_prefix /services/omega-ai
+			reverse_proxy omega-ai:8000
+		}
 	}
 
-	handle_path /services/sleep-stress-ai/* {
-		reverse_proxy sleep-stress:8000
+	@sleep path /services/sleep-stress-ai/*
+	handle @sleep {
+		route {
+			@no-token not header X-Omega-Token {$OMEGA_SERVICE_TOKEN}
+			respond @no-token "unauthorized" 401
+			uri strip_prefix /services/sleep-stress-ai
+			reverse_proxy sleep-stress:8000
+		}
 	}
+}
+
+:80 {
+	encode zstd gzip
+
+	import ai_services
 
 	# Supabase behind one prefix. The gateway already serves /auth/v1,
 	# /rest/v1, /storage/v1, /realtime/v1 and /functions/v1, so stripping
@@ -92,5 +116,19 @@
 		# SPA routing: a real file wins, anything else is the app shell.
 		try_files {path} /index.html
 		file_server
+	}
+}
+
+# Public listener for a tunnel: only the AI services, and only with the shared
+# secret. Everything else is a 404, so pointing Tailscale Funnel (or any other
+# tunnel) at this port never exposes the app or the Supabase gateway. Published
+# on the host loopback in docker-compose.yml, which is all a tunnel on the host
+# needs.
+:8081 {
+	encode zstd gzip
+	import ai_services
+
+	handle {
+		respond "not found" 404
 	}
 }

@@ -148,9 +148,14 @@ supabase secrets set GEMINI_API_KEY=<your key>
 supabase functions deploy gemini-token
 supabase functions deploy ai-analysis      # also needs the two URLs below
 supabase secrets set OMEGA_AI_URL=<url> SLEEP_STRESS_URL=<url>
+supabase secrets set OMEGA_SERVICE_TOKEN=<shared secret>
 ```
 Hosted functions cannot reach `localhost`; serve the AI services somewhere they
-can reach, or tunnel them.
+can reach, or tunnel them. `docker/Caddyfile` requires that shared secret as
+`X-Omega-Token` on `/services/*` and the function sends it, so expose the Caddy
+public listener (`127.0.0.1:${CADDY_PUBLIC_PORT:-8081}`, only `/services/*`,
+everything else 404) rather than the whole origin. `docs/self-hosting-supabase.md`
+section 7 has the steps.
 
 ## AI services
 

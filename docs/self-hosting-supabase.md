@@ -315,7 +315,7 @@ A `caddy` service routes two prefixes and strips them before forwarding:
 | `/services/omega-ai/*` | `omega-ai:8000`, so `/services/omega-ai/analyze` arrives as `POST /analyze` |
 | `/services/sleep-stress-ai/*` | `sleep-stress:8000`, so `/services/sleep-stress-ai/api/sleep-stress/analyze` arrives as `POST /api/sleep-stress/analyze` |
 | `/supabase/*` | `supabase:8000`, the API gateway, so `/supabase/auth/v1/token` arrives as `POST /auth/v1/token` |
-| everything else | `web:80`, the Flutter web app (section 10) |
+| everything else | the Flutter web app, served from `/srv` (section 10) |
 
 The config is `docker/Caddyfile`, mounted read-only at
 `/etc/caddy/Caddyfile`. It is plain HTTP inside the network with `admin off` and
@@ -337,6 +337,50 @@ The routing was checked with Caddy 2.11.9 against four dummy upstreams: every
 prefix strips to the exact path the upstream expects, query strings survive,
 the bare-prefix redirects and the old flat paths answer 308 to the new ones,
 and a path that matches no prefix reaches the web app instead of a 404.
+
+### Reaching the services from a hosted project
+
+With hosted Supabase the function runs in Supabase's cloud, not in this compose
+network, so `http://caddy/...` is not reachable and the services have to be
+public somewhere. They have no auth of their own, so the proxy gates them with a
+shared secret instead of exposing them open.
+
+1. Put a random secret in `.env`:
+
+   ```sh
+   printf 'OMEGA_SERVICE_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
+   ```
+
+   The stack refuses to start while it is empty (`${OMEGA_SERVICE_TOKEN:?}` in
+   `docker-compose.yml`): Caddy compares the header against that value, and an
+   empty one would let every request through.
+2. Give the function the same value:
+
+   ```sh
+   supabase secrets set OMEGA_SERVICE_TOKEN=<the same value>
+   ```
+
+   `ai-analysis` sends it as `X-Omega-Token`. A request without it gets 401.
+3. Point a tunnel at the public listener, not at `8080`:
+
+   ```sh
+   tailscale funnel --bg 8081        # or any tunnel to 127.0.0.1:8081
+   ```
+
+   `:8081` in `docker/Caddyfile` serves only `/services/*` and answers 404 for
+   everything else, so the app and the `/supabase/*` proxy stay private. It is
+   published as `127.0.0.1:${CADDY_PUBLIC_PORT:-8081}`, which is all a tunnel on
+   the host needs.
+4. Point the two URLs at the public origin:
+
+   ```sh
+   supabase secrets set OMEGA_AI_URL=https://<host>/services/omega-ai \
+                           SLEEP_STRESS_URL=https://<host>/services/sleep-stress-ai
+   ```
+
+The gate was checked with Caddy 2.11.9: with the secret both prefixes strip to
+the path the upstream expects and a POST passes through, without it the answer
+is 401, and on `:8081` the app root and `/supabase/auth/v1/token` answer 404.
 
 ### Putting Supabase behind the prefix
 

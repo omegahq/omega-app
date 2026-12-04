@@ -31,8 +31,13 @@ Future<SharedPreferences> _initialise() async {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   debugPrint('Omega: main at ${DateTime.now().toIso8601String()}');
+  // The splash follows the saved Auto/Light/Dark choice, so read that one
+  // local value first (a few ms; the instance is cached for later).
+  final savedTheme =
+      (await SharedPreferences.getInstance()).getString('omega_theme_mode') ??
+          'system';
   // Draw the splash first, and start the slow work at the same time.
-  runApp(const OmegaSplash());
+  runApp(OmegaSplash(themeMode: savedTheme));
   final init = _initialise();
 
   // The minimum splash time counts from the first frame that is really on

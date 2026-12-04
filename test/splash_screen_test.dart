@@ -4,6 +4,7 @@ import 'package:omega_app/core/widgets/splash_screen.dart';
 
 void main() {
   dotsMoveTest();
+  themeTests();
   testWidgets('splash shows the logo and animates without errors',
       (tester) async {
     await tester.pumpWidget(const OmegaSplash());
@@ -12,6 +13,29 @@ void main() {
     }
     expect(find.byType(SplashScreen), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+}
+
+void themeTests() {
+  Future<Color?> bg(WidgetTester t, String mode) async {
+    await t.pumpWidget(OmegaSplash(themeMode: mode));
+    await t.pump(const Duration(milliseconds: 100));
+    return t.widget<Scaffold>(find.byType(Scaffold)).backgroundColor;
+  }
+
+  testWidgets('splash is dark when the saved choice is dark', (tester) async {
+    expect(await bg(tester, 'dark'), const Color(0xFF0B1418));
+  });
+  testWidgets('splash stays white when the saved choice is light',
+      (tester) async {
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    expect(await bg(tester, 'light'), const Color(0xFFFFFFFF));
+  });
+  testWidgets('auto follows the system brightness', (tester) async {
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    expect(await bg(tester, 'system'), const Color(0xFF0B1418));
   });
 }
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark bridge until the Flutter engine draws its first frame. Android picks
+     this when the system is in dark mode. It can only follow the system
+     setting, not the in-app Auto/Light/Dark choice, because the app has not
+     started yet. Background is the dark palette's page color. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/launch_dark_bg" />
+    <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/launch_mark" />
+    </item>
+</layer-list>

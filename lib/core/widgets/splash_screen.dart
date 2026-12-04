@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/omega_tokens.dart';
 import 'omega_logo.dart';
 
 /// Shown by `main()` before Supabase and preferences are ready. It must not
@@ -8,15 +9,27 @@ import 'omega_logo.dart';
 /// animation. The dots keep moving even when the OS "remove animations" or
 /// battery-saver setting is on, because they are the only sign that the app
 /// is still starting; only the logo pulse stops then.
+///
+/// [themeMode] is the saved Auto/Light/Dark value ('system', 'light', 'dark'),
+/// read by `main()` from preferences before the first frame. 'system' follows
+/// the phone's brightness.
 class OmegaSplash extends StatelessWidget {
-  const OmegaSplash({super.key});
+  const OmegaSplash({super.key, this.themeMode = 'system'});
+  final String themeMode;
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Omega',
-      home: SplashScreen(),
+      themeMode: switch (themeMode) {
+        'dark' => ThemeMode.dark,
+        'light' => ThemeMode.light,
+        _ => ThemeMode.system,
+      },
+      theme: ThemeData(brightness: Brightness.light),
+      darkTheme: ThemeData(brightness: Brightness.dark),
+      home: const SplashScreen(),
     );
   }
 }
@@ -51,8 +64,9 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: dark ? OmegaPalette.dark.bg : Colors.white,
       body: Semantics(
         label: 'Omega',
         child: AnimatedBuilder(
@@ -115,8 +129,11 @@ class _Dot extends StatelessWidget {
           height: 10,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Color.lerp(
-                const Color(0xFFB9DDD9), const Color(0xFF0E9487), up),
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Color.lerp(
+                    OmegaPalette.dark.track, OmegaPalette.dark.primary, up)
+                : Color.lerp(
+                    const Color(0xFFB9DDD9), const Color(0xFF0E9487), up),
           ),
         ),
       ),

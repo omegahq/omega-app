@@ -74,11 +74,16 @@ class AssessmentIntroScreen extends StatelessWidget {
                       Icon(Icons.timer_outlined,
                           size: 16, color: OmegaPalette.primary),
                       const SizedBox(width: 6),
-                      Text(l.aiDuration,
-                          style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: OmegaPalette.primary)),
+                      // "Takes about 8-10 minutes" is wider than the Arabic
+                      // label and overflowed the centred row on a narrow phone.
+                      Flexible(
+                        child: Text(l.aiDuration,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: OmegaPalette.primary)),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 24),
@@ -96,16 +101,19 @@ class AssessmentIntroScreen extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: OmegaPalette.card,
                             borderRadius: t.rMd,
-                            border: Border.all(color: OmegaPalette.border, width: 1.5),
+                            border: Border.all(
+                                color: OmegaPalette.border, width: 1.5),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(skillIcon(k), size: 18, color: OmegaPalette.primary),
+                              Icon(skillIcon(k),
+                                  size: 18, color: OmegaPalette.primary),
                               const SizedBox(width: 8),
                               Text(skillName(l, k),
                                   style: const TextStyle(
-                                      fontSize: 13, fontWeight: FontWeight.w600)),
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600)),
                             ],
                           ),
                         ),

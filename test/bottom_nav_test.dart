@@ -14,6 +14,9 @@ Future<ProviderContainer> _boot(WidgetTester tester) async {
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({
+    // These tests assert the Arabic UI, so the language is stated here instead
+    // of being inherited from whatever the app's default happens to be.
+    'omega_lang': 'ar',
     'omega_local_signed_in': true,
     'sleep_stress_prompt_date': SleepStressPromptGate.stamp(DateTime.now()),
     'omega_daily_checkin_date_me': SleepStressPromptGate.stamp(DateTime.now()),

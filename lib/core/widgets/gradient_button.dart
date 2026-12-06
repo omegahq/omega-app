@@ -30,7 +30,8 @@ class GradientButton extends StatelessWidget {
           borderRadius: t.rMd,
           boxShadow: [
             BoxShadow(
-              color: OmegaPalette.primary.withValues(alpha: OmegaPalette.isDark ? 0.12 : 0.28),
+              color: OmegaPalette.primary
+                  .withValues(alpha: OmegaPalette.isDark ? 0.12 : 0.28),
               blurRadius: 28,
               offset: const Offset(0, 12),
             ),
@@ -57,12 +58,17 @@ class GradientButton extends StatelessWidget {
                   : Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          label,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 15.5,
-                            fontWeight: FontWeight.w600,
+                        // The English labels are wider than the Arabic ones and
+                        // overflowed the 54px button on a narrow phone.
+                        Flexible(
+                          child: Text(
+                            label,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                         if (showArrow) ...[

@@ -303,16 +303,24 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(_isSignup ? l.footerSignup : l.footerLogin,
-                          style: Theme.of(context).textTheme.bodySmall),
-                      TextButton(
-                        onPressed: () => setState(() => _isSignup = !_isSignup),
-                        child: Text(
-                          _isSignup ? l.footerLinkSignup : l.footerLinkLogin,
-                          style: TextStyle(
-                            color: t.accent,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 13,
+                      // Both halves flex: the English footer ("Already have an
+                      // account?" plus "Login") is wider than the Arabic one
+                      // and overflows a narrow column at a large font scale.
+                      Flexible(
+                        child: Text(_isSignup ? l.footerSignup : l.footerLogin,
+                            style: Theme.of(context).textTheme.bodySmall),
+                      ),
+                      Flexible(
+                        child: TextButton(
+                          onPressed: () =>
+                              setState(() => _isSignup = !_isSignup),
+                          child: Text(
+                            _isSignup ? l.footerLinkSignup : l.footerLinkLogin,
+                            style: TextStyle(
+                              color: t.accent,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
                       ),
@@ -388,7 +396,9 @@ class _Tabs extends StatelessWidget {
     );
   }
 
-  Widget _tab(BuildContext context, String label, bool active, VoidCallback onTap) => Expanded(
+  Widget _tab(BuildContext context, String label, bool active,
+          VoidCallback onTap) =>
+      Expanded(
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
@@ -445,7 +455,8 @@ class _StrengthBars extends StatelessWidget {
 }
 
 class _SocialButton extends StatelessWidget {
-  const _SocialButton({required this.label, required this.icon, required this.onTap});
+  const _SocialButton(
+      {required this.label, required this.icon, required this.onTap});
   final String label;
   final IconData icon;
   final VoidCallback onTap;

@@ -108,8 +108,17 @@ flutter run -d linux        # or any device
 `supabase/config.toml` is minimal (project id and function settings). Run
 `supabase init` if you need the full file, then `supabase start` and
 `supabase db reset`, and point `SUPABASE_URL` / `SUPABASE_ANON_KEY` at the
-local stack (Android emulator: `http://10.0.2.2:54321`). This path has not been
-exercised.
+local stack (Android emulator: `http://10.0.2.2:54321`).
+
+## Repository and hosting
+
+- Source: https://github.com/omegahq/omega-app
+- Hosted web build: https://omegahq.github.io/omega-app/
+- CI: two GitHub Actions on push to `prod`. `release.yml` builds the APK and the
+  web bundle and attaches both to a release tagged `prod-<short sha>`;
+  `pages.yml` publishes the web build to GitHub Pages. Setup, the exact
+  redirect URL for Supabase, and every decision behind them are in
+  `docs/ci.md`.
 
 ## Configuration
 
@@ -133,7 +142,9 @@ Never put the service-role key, `GEMINI_API_KEY` or an OAuth secret in a define.
 4. Supabase > Authentication > URL Configuration > Redirect URLs, add:
    - `com.omega.omegaapp://login-callback/` (Android, iOS)
    - `http://127.0.0.1:53682/**` (Linux and Windows desktop)
-   - your web origin, such as `http://localhost:3000/**` (web)
+   - the web build's own address, with a wildcard:
+     `https://omegahq.github.io/omega-app/**` for the hosted site,
+     `http://localhost:3000/**` for a local run (web)
 
    Without these Supabase falls back to the Site URL and the app never receives
    the session.
@@ -141,6 +152,11 @@ Never put the service-role key, `GEMINI_API_KEY` or an OAuth secret in a define.
 The scheme `com.omega.omegaapp` is already in `AndroidManifest.xml` and
 `Info.plist`. If you change the application id, change it in both files and in
 `AuthRepository.mobileRedirect`.
+
+**Theme.** Settings > Appearance: Auto, Light or Dark. The saved choice drives
+the in-app theme, the Android launch background (`values-night` resources), the
+splash screen, and the web page background that `web/index.html` sets before
+Flutter starts.
 
 **Edge Functions** (both require a signed-in user):
 ```

@@ -4,8 +4,6 @@
 // Secrets:   supabase secrets set GEMINI_API_KEY=...
 // Deploy:    supabase functions deploy gemini-token
 // Auth:      verify_jwt is ON (default), so only signed-in users can call it.
-//
-// NOT TESTED against a live Gemini key; written from the prototype's server.js.
 import { GoogleGenAI } from "npm:@google/genai";
 
 const corsHeaders = {

@@ -15,10 +15,13 @@ void main() {
     expect(plist, contains('<string>com.omega.omegaapp</string>'));
   });
 
-  test('web sign-in returns to the origin that served the app', () {
+  test('web sign-in returns to the page that served the app', () {
     final src = File('lib/features/auth/data/auth_repository.dart')
         .readAsStringSync();
-    expect(src, contains('redirectTo: Uri.base.origin'));
+    // The path has to survive: a project page lives under /<repo>/, and the
+    // bare origin is not the app.
+    expect(src, contains('redirectTo: webReturnUrl().toString()'));
+    expect(src, contains('webReturnUrl'));
   });
 
   test('sign-in screen offers Google only, no Apple', () {

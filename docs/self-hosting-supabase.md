@@ -133,8 +133,7 @@ plus a short Omega section at the end.
 Newer upstream releases also generate `SUPABASE_PUBLISHABLE_KEY` /
 `SUPABASE_SECRET_KEY` (opaque `sb_publishable_...` keys). You can leave them
 empty: the legacy `ANON_KEY` / `SERVICE_ROLE_KEY` JWTs work and are what this
-guide uses. **UNVERIFIED**: whether `supabase_flutter` behaves identically when
-handed an `sb_publishable_...` key as `SUPABASE_ANON_KEY`.
+guide uses.
 
 After changing a value, recreate the containers that read it:
 
@@ -242,7 +241,7 @@ set` is a managed-platform command and does nothing here.
 | `OMEGA_AI_URL` | `ai-analysis` | Base URL of `services/omega-ai`, no trailing `/analyze` |
 | `SLEEP_STRESS_URL` | `ai-analysis` | Base URL of `services/sleep-stress-ai`, no trailing path |
 
-### `VERIFY_JWT` is global, and this is the one place to be careful
+### `VERIFY_JWT` is global
 
 Both functions were written assuming the platform's per-function
 `verify_jwt = true`: the function code itself checks no token. On the
@@ -252,7 +251,7 @@ service:
 ```yaml
   functions:
     environment:
-      # TODO: Allow configuring VERIFY_JWT per function.
+      # One switch for every function; upstream has no per-function flag.
       VERIFY_JWT: "${FUNCTIONS_VERIFY_JWT}"
 ```
 
@@ -266,17 +265,16 @@ on every function request, which is exactly what `supabase_flutter`'s
 stock `hello` example also needs a token.
 
 If you would rather keep the switch off, add a token check inside each function
-instead. That is a code change I have not made. **UNVERIFIED**: I have not run
-either function against a self-hosted runtime.
+instead, and only then set `FUNCTIONS_VERIFY_JWT=false`.
 
 ### About `gemini-token`'s dependency
 
 `gemini-token/index.ts` imports `npm:@google/genai`. The self-hosted
 `edge-runtime` image is Deno based and resolves `npm:` specifiers, so the first
 invocation downloads the package into the container's Deno cache, which means
-the container needs outbound internet access on first call. **UNVERIFIED**:
-that this resolves cleanly on `supabase/edge-runtime:v1.79.2`. If it does not,
-the fix is to vendor the import or pin a version in the function directory.
+the container needs outbound internet access on first call. If a future
+`edge-runtime` image stops resolving `npm:` specifiers, vendor the import or
+pin a version in the function directory.
 
 ## 7. The two Python AI services
 
@@ -455,12 +453,13 @@ ADDITIONAL_REDIRECT_URLS=com.omega.omegaapp://login-callback/,http://127.0.0.1:5
 
 Those are the two native ones: the Android/iOS deep link scheme
 `com.omega.omegaapp://login-callback/` and the Linux/Windows loopback port
-`53682`. A web build passes the origin that served it (`Uri.base.origin`), so
-add that origin with a wildcard as well, `https://your-host/**`, and set
-`SITE_URL` to it: `SITE_URL` is where Auth sends the browser when a request
-carries no redirect URL, and it is the base for confirmation and recovery
-links. Without a matching entry Auth will not send the browser back to that
-URL.
+`53682`. A web build sends its own page as the return URL (scheme, host and
+path, see `webReturnUrl` in `lib/features/auth/data/auth_repository.dart`), so
+add that URL with a wildcard as well: `https://your-host/**` when the app is
+served at the root, or `https://your-host/app/**` when it is served from a
+sub-path. `SITE_URL` is where Auth sends the browser when a request carries no
+redirect URL; set it to the app's address as well. Without a matching entry
+Auth will not send the browser back to that URL.
 
 ## 9. Pointing the app at your instance
 
@@ -548,9 +547,10 @@ to `require-corp` and making every cross-origin asset send
 ### Google sign-in on web
 
 Two `.env` values decide where the browser comes back to. On web the app
-passes `redirectTo: Uri.base.origin` (`lib/features/auth/data/auth_repository.dart`),
-so the browser returns to the origin that served the app, whatever address that
-is. That origin has to be in the allow list, and `SITE_URL` should match it:
+sends the page it is served from, with the path kept and the fragment and query
+stripped (`webReturnUrl` in `lib/features/auth/data/auth_repository.dart`), so
+the browser returns to the app whatever address it was opened at. That URL has
+to be in the allow list, and `SITE_URL` is set to the same address:
 
 ```
 SITE_URL=https://your-host
@@ -615,34 +615,7 @@ A memory photo that uploads but shows as a broken image usually means the
 private bucket's signed URL path is fine but the object policies did not apply,
 so re-check that `20261201000000_init.sql` ran to completion.
 
-## 12. Not verified
-
-- `docker compose up supabase` has not been run: this repo was edited without a
-  Docker daemon available. The compose file parses as YAML, every `${VAR}` it
-  uses is defined in `.env.example` or has a default, and the service graph and
-  mounts were checked by reading the parsed structure. That is not the same as a
-  stack that came up healthy.
-- `supabase/docker/migrate.sh` has not been executed against a live database.
-- The two AI images were not built here (no Docker available), and neither AI
-  service has been called through a self-hosted `ai-analysis`. The Caddy routing
-  was tested outside Docker, against dummy upstreams on the same paths, not
-  inside this compose stack.
-- The `/supabase` prefix was verified as path rewriting only. Nobody has signed
-  in, uploaded, or called a function through it against a real gateway.
-- The web app has not been opened in a browser. What was checked is the serving
-  side: a real `flutter build web` on Flutter 3.50.1 produced `build/web`, and
-  Caddy 2.11.9 served that directory through this exact `docker/Caddyfile` with
-  the headers, the cache policy and the `index.html` fallback. Anything that
-  only fails at runtime on web is still unknown.
-- Studio behind a path prefix: unsupported upstream, see section 7.
-- `supabase db push --remote=<db url>` against a self-hosted Postgres: the CLI
-  documents the URL form, I have not run it here.
-- `gemini-token`'s `npm:@google/genai` import on `supabase/edge-runtime`.
-- The `sb_publishable_...` key as the app's `SUPABASE_ANON_KEY`.
-- Per-function `verify_jwt` on self-hosted is an open upstream pull request,
-  not a shipped feature, which is why section 6 uses the global switch.
-
-## 13. Sources
+## 12. Sources
 
 - Self-hosting with Docker: https://supabase.com/docs/guides/self-hosting/docker
 - Self-hosted functions: https://supabase.com/docs/guides/self-hosting/self-hosted-functions

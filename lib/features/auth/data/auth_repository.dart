@@ -12,6 +12,27 @@ import '../../../core/state/prefs.dart';
 
 enum SignUpOutcome { signedIn, needsEmailConfirmation }
 
+/// Where a web build sends the browser back to after an email link or a Google
+/// consent round trip: the page the app is served from.
+///
+/// [Uri.base.origin] alone loses the path, so a project page such as
+/// `https://omegahq.github.io/omega-app/` came back as
+/// `https://omegahq.github.io/`, which is not the app. Keep the path and drop
+/// the fragment (the go_router route) and the query (a spent `?code=`), so the
+/// browser lands on the app itself and the SDK can read the session out of the
+/// URL.
+///
+/// [base] is injectable so this can be tested; the app always uses [Uri.base].
+Uri webReturnUrl([Uri? base]) {
+  final b = base ?? Uri.base;
+  var path = b.path;
+  if (path.endsWith('index.html')) {
+    path = path.substring(0, path.length - 'index.html'.length);
+  }
+  if (!path.endsWith('/')) path = '$path/';
+  return Uri.parse('${b.origin}$path');
+}
+
 /// Auth boundary. Uses supabase_flutter when configured, otherwise a local
 /// stand-in (flag in SharedPreferences) so the UI can be run without a backend.
 class AuthRepository {
@@ -48,6 +69,10 @@ class AuthRepository {
       email: email,
       password: password,
       data: {'full_name': name},
+      // Web: the confirmation link comes back to the app's own page, not to
+      // the project's Site URL, so it also works when the site is opened at a
+      // different address. Native keeps the project default.
+      emailRedirectTo: kIsWeb ? webReturnUrl().toString() : null,
     );
     return res.session != null
         ? SignUpOutcome.signedIn
@@ -82,14 +107,14 @@ class AuthRepository {
     final c = _client;
     if (c == null) throw const AuthException('local-mode');
     if (kIsWeb) {
-      // Come back to the origin that served the app rather than the project's
+      // Come back to the page that served the app rather than the project's
       // Site URL, so sign-in also works when the web build is opened at a
-      // different address (localhost while testing, a tunnel in use). That
-      // origin has to be in the project's redirect allow list; see
-      // docs/self-hosting-supabase.md, section 10.
+      // different address (localhost while testing, a tunnel in use, or the
+      // GitHub Pages sub-path). That URL has to be in the project's redirect
+      // allow list; see docs/ci.md and docs/self-hosting-supabase.md.
       await c.auth.signInWithOAuth(
         OAuthProvider.google,
-        redirectTo: Uri.base.origin,
+        redirectTo: webReturnUrl().toString(),
       );
       return false;
     }
@@ -106,7 +131,12 @@ class AuthRepository {
   }
 
   Future<void> resetPassword(String email) async {
-    await _client?.auth.resetPasswordForEmail(email);
+    await _client?.auth.resetPasswordForEmail(
+      email,
+      // Web: same reason as sign-up. A recovery link that lands on the
+      // project's Site URL instead of the app cannot finish the reset.
+      redirectTo: kIsWeb ? webReturnUrl().toString() : null,
+    );
   }
 
   Future<void> signOut() async {

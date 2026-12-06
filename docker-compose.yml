@@ -647,7 +647,7 @@ services:
       # Self-hosted verification is one switch for every function. Omega's two
       # functions check no token in code, so this must stay true: with it off,
       # anyone who can reach the URL can mint Gemini tokens on your key.
-      # TODO upstream: per-function VERIFY_JWT is not supported yet.
+      # Upstream: one switch for every function, no per-function flag.
       VERIFY_JWT: "${FUNCTIONS_VERIFY_JWT}"
       # Read by supabase/functions/*/index.ts
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}

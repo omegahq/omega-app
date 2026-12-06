@@ -65,7 +65,8 @@ jobs:
           fi
 
       - name: Resolve packages
-        # pubspec.lock is not committed, so this resolves fresh. See docs/ci.md.
+        # pubspec.lock is committed, so this resolves the same versions as a
+        # local checkout.
         run: flutter pub get
 
       - name: Build APK

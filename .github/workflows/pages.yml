@@ -70,13 +70,6 @@ jobs:
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
             --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
 
-      - name: Add the deep-link fallback
-        # go_router runs on the hash strategy here (no usePathUrlStrategy call
-        # in lib/), so every route is served from index.html at /<repo>/ and
-        # this file is never hit. It is insurance for the day path routing is
-        # turned on; without it GitHub shows its own 404 page.
-        run: cp build/web/index.html build/web/404.html
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

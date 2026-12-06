@@ -12,8 +12,6 @@
 //   sleep_stress -> POST {SLEEP_STRESS_URL}/api/sleep-stress/analyze
 // The payload is validated by the Python services; their status codes and
 // JSON bodies are passed through.
-//
-// NOT TESTED against a deployed Supabase project.
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",

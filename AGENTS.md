@@ -170,6 +170,22 @@ unreachable, and `OmegaReport.source` says which one was used.
 - Android emulator with `flutter emulators --create` needs a
   `google_apis_playstore` system image; plain `default` images are filtered out.
 
+## CI
+
+Two workflows in `.github/workflows/`, both on push to `prod` and both with a
+manual run button:
+
+- `release.yml` builds the release APK and the web bundle and creates or
+  updates the GitHub Release `prod-<short sha>` with both files attached.
+- `pages.yml` builds the web bundle and deploys it to GitHub Pages at
+  https://omegahq.github.io/omega-app/.
+
+The web base href is `/omega-app/`, derived from the repository name; the repo
+variable `WEB_BASE_HREF` overrides it for a custom domain. Supabase values come
+from the repository variable or secret `SUPABASE_URL` / `SUPABASE_ANON_KEY` and
+reach the build as `--dart-define`s. `pubspec.lock` is committed, so CI builds
+the same dependency versions as a local checkout. Details in `docs/ci.md`.
+
 ## Testing
 
 - Widget tests pump in 100 ms steps. go_router needs two pumps after `go()`.
@@ -183,8 +199,8 @@ unreachable, and `OmegaReport.source` says which one was used.
 ## Skills
 
 The owner keeps agent skills in `.agents/skills/<name>/SKILL.md` in their own
-checkout. They are not part of this repo's base, so the directory may be
-absent. When it exists, read the matching `SKILL.md` before starting that kind
+checkout. They are not part of this repo's base, so a fresh clone does not have
+them. When it exists, read the matching `SKILL.md` before starting that kind
 of work. The table maps by skill name only; the skill file is the source for
 what it says.
 

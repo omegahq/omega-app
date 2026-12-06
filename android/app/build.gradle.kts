@@ -48,3 +48,9 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // WindowInsetsControllerCompat, used by MainActivity to hide the system
+    // bars while demo mode is on.
+    implementation("androidx.core:core-ktx:1.13.1")
+}

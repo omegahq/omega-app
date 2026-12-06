@@ -10,6 +10,7 @@ import 'core/state/app_settings.dart';
 import 'core/state/locale_controller.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/app_frame.dart';
+import 'features/auth/data/auth_repository.dart';
 import 'features/profile/data/profile_controller.dart';
 
 class OmegaApp extends ConsumerStatefulWidget {
@@ -28,6 +29,10 @@ class _OmegaAppState extends ConsumerState<OmegaApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // A session restored at start-up has no profile in memory yet: a returning
+    // user, or the web Google sign-in, which comes back as a page reload.
+    Future.microtask(
+        () => ref.read(profileProvider.notifier).hydrateIdentity());
   }
 
   @override
@@ -44,6 +49,13 @@ class _OmegaAppState extends ConsumerState<OmegaApp>
 
   @override
   Widget build(BuildContext context) {
+    // Any sign-in, from any route: pull the name and email the account already
+    // has instead of showing an empty profile.
+    ref.listen<bool>(authProvider, (prev, next) {
+      if (next && prev != true) {
+        ref.read(profileProvider.notifier).hydrateIdentity();
+      }
+    });
     final locale = ref.watch(localeProvider);
     final mode = ref.watch(viewModeProvider);
     final router = ref.watch(routerProvider);

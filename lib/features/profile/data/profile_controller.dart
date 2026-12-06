@@ -99,6 +99,48 @@ class ProfileController extends Notifier<ProfileState> {
     }
   }
 
+  /// The display name Supabase puts on the Auth user for an OAuth sign-in:
+  /// `full_name` from Google, `name` from the others. Empty when there is none.
+  /// The users row is the first source; this is the fallback for the case
+  /// where the row is missing or has no name yet.
+  String _nameFromMetadata(Map<String, dynamic>? meta) {
+    if (meta == null) return '';
+    for (final key in const ['full_name', 'name']) {
+      final v = meta[key];
+      if (v is String && v.trim().isNotEmpty) return v.trim();
+    }
+    return '';
+  }
+
+  /// True when the local cache holds neither a name nor an email, which is the
+  /// state a new browser, a new device, or a cleared storage starts in.
+  bool get _needsIdentity => state.userName.isEmpty && state.email.isEmpty;
+
+  /// Fills the account name and email for a signed-in user whose local cache
+  /// has neither, from the users row first and from the Auth user second.
+  ///
+  /// This exists because the web Google redirect comes back as a full page
+  /// reload: the sign-in screen that started the flow is gone, so its
+  /// post-OAuth hook never runs, and on web nothing else ever asked the
+  /// backend for the profile. The name, the email and the onboarding flag then
+  /// have to come from here. Safe to call on every start-up and every sign-in:
+  /// it returns at once when the cache already has a name or an email, so a
+  /// profile being typed during onboarding is never overwritten.
+  Future<void> hydrateIdentity() async {
+    if (!_needsIdentity) return;
+    await syncFromRemote();
+    if (!_needsIdentity) return;
+    final user = _repo.authUser;
+    if (user == null) return;
+    final name = _nameFromMetadata(user.userMetadata);
+    final email = user.email ?? '';
+    if (name.isEmpty && email.isEmpty) return;
+    _commit(state.copyWith(
+      userName: name.isEmpty ? state.userName : name,
+      email: email.isEmpty ? state.email : email,
+    ));
+  }
+
   Future<void> setName(String name) async {
     _commit(state.copyWith(userName: name));
   }

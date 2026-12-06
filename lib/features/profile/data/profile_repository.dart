@@ -18,6 +18,9 @@ class ProfileRepository {
 
   String? get _uid => _client?.auth.currentUser?.id;
 
+  /// The signed-in Auth user, or null in local mode and when signed out.
+  User? get authUser => _client?.auth.currentUser;
+
   /// Loads the remote profile; returns null when not configured / no row.
   Future<ProfileState?> load() async {
     final c = _client;

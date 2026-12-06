@@ -233,7 +233,7 @@ class TodayHeroCard extends StatelessWidget {
                 child: rest
                   ? Transform(
                     alignment: Alignment.center,
-                    transform: Matrix4.rotationY(dir == "rtl" ? 0 : math.pi)..rotateZ(-math.pi / 8.0),
+                    transform: Matrix4.rotationY(dir == TextDirection.rtl ? 0 : math.pi)..rotateZ(-math.pi / 8.0),
                     child: Icon(
                       Icons.nightlight_round,
                       color: Colors.white,

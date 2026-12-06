@@ -9,31 +9,22 @@
     nixpkgs,
     agent-sandbox,
   }: let
-    systems = [
-      "aarch64-linux"
-      "x86_64-linux"
-    ];
+    inherit (nixpkgs) lib;
     forAllSystems = f:
-      nixpkgs.lib.genAttrs systems (
+      nixpkgs.lib.genAttrs lib.systems.flakeExposed (
         system:
-          f {
-            inherit system;
-            pkgs = import nixpkgs {
-              inherit system;
-              config = {
-                android_sdk.accept_license = true;
-                allowUnfree = true;
-              };
-            };
-          }
+        f (import nixpkgs {
+          inherit system;
+          config = {
+            android_sdk.accept_license = true;
+            allowUnfree = true;
+          };
+        })
       );
   in {
-    formatter = forAllSystems ({pkgs, ...}: pkgs.alejandra);
+    formatter = forAllSystems (pkgs: pkgs.alejandra);
     devShells = forAllSystems (
-      {
-        pkgs,
-        system,
-      }: let
+      pkgs: let
         buildToolsVersion = "28.0.3";
         androidComposition = pkgs.androidenv.composeAndroidPackages {
           includeNDK = true;
@@ -59,7 +50,7 @@
         androidSdk = androidComposition.androidsdk;
         flutter = pkgs.flutter;
         jdk = pkgs.jdk17;
-        sbx = agent-sandbox.lib.${system};
+        sbx = agent-sandbox.lib.${pkgs.stdenv.hostPlatform.system};
         agy-sandboxed = sbx.mkSandbox {
           pkg = pkgs.antigravity-cli;
           binName = "agy";

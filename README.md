@@ -3,10 +3,11 @@
 # Omega
 
 Omega is a cognitive and memory-care app. It helps adults keep their thinking
-sharp, and helps families and carers look after someone with memory loss. It is
-Arabic-first (full right-to-left layout) with an English toggle, and runs on
-Android, iOS, Linux desktop and web from one Flutter codebase, backed by
-Supabase.
+sharp, and helps families and carers look after someone with memory loss. It
+runs in English and Arabic (full right-to-left layout for Arabic) on Android,
+iOS, Linux desktop and web from one Flutter codebase, backed by Supabase.
+English is the default; the language button in the top bar, or Settings >
+Language and its EN / ع pills, switches to Arabic.
 
 ## Who it is for
 
@@ -42,7 +43,9 @@ between them.
   deactivate and delete rows in the app. The reasoning game reads the bank today.
 - **Accounts.** Email and password, and Google sign-in (Supabase OAuth). Payment
   is a simulated UI with a clean seam to wire a real provider.
-- **Languages.** Arabic (default) and English. Every string has both.
+- **Languages.** English (default) and Arabic. Every string has both, and the
+  language button in the top bar or the EN / ع pills in Settings switch
+  between them.
 
 ## How it works
 

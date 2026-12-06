@@ -7,8 +7,8 @@ When README and code disagree, the code wins.
 
 ## What this is
 
-Omega is a cognitive and memory-care app (Arabic-first, RTL) on a Supabase
-backend. The UI was built from an HTML prototype, which is still the visual
+Omega is a cognitive and memory-care app on a Supabase backend. English is the
+default language, with full Arabic localisation and RTL layout. The UI was built from an HTML prototype, which is still the visual
 reference. Targets: Android, iOS, Linux
 desktop, web. Payment is UI only, with a seam for real payment wired by the
 owner.
@@ -23,7 +23,9 @@ owner.
 - Routing: `go_router` 18 with a redirect guard in `lib/core/router/app_router.dart`
   (signup, account type, profile, home). Route names live in `routes.dart`.
 - i18n: `gen-l10n`, ARB in `lib/core/l10n/arb/` (`app_en.arb` is the template),
-  generated code in `lib/core/l10n/gen/` (committed). Arabic is the default.
+  generated code in `lib/core/l10n/gen/` (committed). English is the default;
+  Arabic is one tap away through the language button in the top bar or the
+  EN / ع pills in Settings > Language.
 - Backend: Supabase (Auth, Postgres with RLS, Storage, Edge Functions).
 - Audio: `flutter_pcm_sound` on Android, iOS, macOS. Linux goes through
   libpulse over `dart:ffi` (`lib/core/audio/pulse_audio.dart`).

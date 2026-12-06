@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'prefs.dart';
 
-/// Replaces `omega_lang` in localStorage. Arabic is the default.
+/// Replaces `omega_lang` in localStorage. English is the default; Arabic is
+/// one tap away, through the language button in the top bar or the EN / ع
+/// pills in Settings > Language.
 class LocaleController extends Notifier<Locale> {
   static const _key = 'omega_lang';
 

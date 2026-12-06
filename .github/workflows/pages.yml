@@ -1,0 +1,97 @@
+# Publishes the Flutter web build to GitHub Pages on every push to `prod`.
+# Separate from release.yml on purpose: a failed release must not stop the
+# site from updating, and the site must not wait on an APK build.
+#
+# Repo settings this needs (docs/ci.md):
+#   - Settings > Pages > Source: "GitHub Actions"
+#   - a public repo, or a paid plan (Pages on a private repo needs Pro/Team/
+#     Enterprise)
+#   - optional variable WEB_BASE_HREF, only if the site is not served from
+#     https://<owner>.github.io/<repo>/ (a custom domain needs "/")
+name: Web (GitHub Pages)
+
+on:
+  push:
+    branches: [prod]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a newer push finish first and drop the older deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.50.1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ vars.SUPABASE_URL || secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || secrets.SUPABASE_ANON_KEY }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Check the Supabase build values
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::warning::SUPABASE_URL or SUPABASE_ANON_KEY is not set. The site will publish, but it starts in local mode with no backend."
+          fi
+
+      - name: Resolve packages
+        run: flutter pub get
+
+      - name: Build web
+        run: |
+          # Project pages live under /<repo>/, so the base href has to match or
+          # every asset 404s. Set the repo variable WEB_BASE_HREF to "/" if you
+          # put a custom domain in front of Pages.
+          BASE_HREF="${{ vars.WEB_BASE_HREF }}"
+          if [ -z "$BASE_HREF" ]; then
+            BASE_HREF="/${GITHUB_REPOSITORY#*/}/"
+          fi
+          echo "base href: $BASE_HREF" >> "$GITHUB_STEP_SUMMARY"
+          flutter build web --release \
+            --base-href "$BASE_HREF" \
+            --build-number "$GITHUB_RUN_NUMBER" \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
+
+      - name: Add the deep-link fallback
+        # go_router runs on the hash strategy here (no usePathUrlStrategy call
+        # in lib/), so every route is served from index.html at /<repo>/ and
+        # this file is never hit. It is insurance for the day path routing is
+        # turned on; without it GitHub shows its own 404 page.
+        run: cp build/web/index.html build/web/404.html
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

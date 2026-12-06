@@ -1,0 +1,146 @@
+# Release on every push to `prod`: builds the Android APK and the web bundle,
+# then attaches both to a GitHub Release tagged `prod-<short sha>`.
+#
+# Hosting is NOT done here: the web app is published to GitHub Pages by
+# pages.yml, which is a separate workflow on purpose.
+#
+# What the repo owner has to set up (docs/ci.md has the full list):
+#   - a `prod` branch (this file only fires on push to it)
+#   - repo secrets or variables SUPABASE_URL and SUPABASE_ANON_KEY
+#     (optional: without them the app builds and runs in local mode)
+name: Release (Android APK + web)
+
+on:
+  push:
+    branches: [prod]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One release at a time; a second push waits instead of racing the first.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Pinned to the version the project was last built with (.metadata revision
+  # ae9b586f). Bump both this and the local Flutter together.
+  FLUTTER_VERSION: "3.50.1"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      # vars first, secrets second: put them in Variables if you prefer them
+      # visible in the repo settings, in Secrets if you do not. Empty is
+      # allowed (the app then starts in local mode, no backend).
+      SUPABASE_URL: ${{ vars.SUPABASE_URL || secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || secrets.SUPABASE_ANON_KEY }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          # Full history so the release notes can list commits since the
+          # previous `prod-*` tag.
+          fetch-depth: 0
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Check the Supabase build values
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::warning::SUPABASE_URL or SUPABASE_ANON_KEY is not set. The app will build, but it starts in local mode with no backend."
+          fi
+
+      - name: Resolve packages
+        # pubspec.lock is not committed, so this resolves fresh. See docs/ci.md.
+        run: flutter pub get
+
+      - name: Build APK
+        run: |
+          flutter build apk --release \
+            --build-number "$GITHUB_RUN_NUMBER" \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
+
+      - name: Build web
+        run: |
+          REPO="${GITHUB_REPOSITORY#*/}"
+          flutter build web --release \
+            --base-href "/$REPO/" \
+            --build-number "$GITHUB_RUN_NUMBER" \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
+
+      - name: Collect the release files
+        run: |
+          SHA="${GITHUB_SHA::7}"
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/omega-$SHA.apk"
+          (cd build/web && zip -qr "../../dist/omega-web-$SHA.zip" .)
+          ls -lh dist
+
+      - name: Keep the raw build for 14 days
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-${{ github.sha }}
+          path: dist/
+          retention-days: 14
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          SHA="${GITHUB_SHA::7}"
+          TAG="prod-$SHA"
+          {
+            echo "Automatic build of \`prod\` at commit $GITHUB_SHA."
+            echo
+            echo "| Asset | What it is |"
+            echo "| --- | --- |"
+            echo "| \`omega-$SHA.apk\` | Android release APK. Signed with the Flutter debug keystore (see android/app/build.gradle.kts), so it installs on any device but is not Play Store ready. |"
+            echo "| \`omega-web-$SHA.zip\` | Web build, base href \`/${GITHUB_REPOSITORY#*/}/\`. The same build is served by GitHub Pages from pages.yml. |"
+            echo
+            PREV=$(git describe --tags --abbrev=0 --match 'prod-*' HEAD^ 2>/dev/null || true)
+            if [ -n "$PREV" ]; then
+              echo "Commits since \`$PREV\`:"
+              echo
+              git log --no-merges --pretty='- %h %s' "$PREV..HEAD" | head -40
+            fi
+          } > dist/NOTES.md
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # A re-run of the same commit: replace the assets, keep the tag.
+            gh release upload "$TAG" dist/omega-*.apk dist/omega-web-*.zip --clobber
+            gh release edit "$TAG" --notes-file dist/NOTES.md
+          else
+            gh release create "$TAG" \
+              dist/omega-*.apk dist/omega-web-*.zip \
+              --target "$GITHUB_SHA" \
+              --title "Omega prod $SHA" \
+              --notes-file dist/NOTES.md
+          fi
+
+      - name: Summarise
+        run: |
+          {
+            echo "### Release prod-${GITHUB_SHA::7}"
+            echo
+            echo "- APK: \`omega-${GITHUB_SHA::7}.apk\` (debug keystore)"
+            echo "- Web zip: \`omega-web-${GITHUB_SHA::7}.zip\`"
+            echo "- Supabase values: $([ -n "$SUPABASE_URL" ] && echo set || echo "NOT SET, local mode build")"
+          } >> "$GITHUB_STEP_SUMMARY"

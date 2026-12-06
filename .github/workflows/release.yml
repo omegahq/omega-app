@@ -90,6 +90,10 @@ jobs:
           SHA="${GITHUB_SHA::7}"
           mkdir -p dist
           cp build/app/outputs/flutter-apk/app-release.apk "dist/omega-$SHA.apk"
+          # A second name for the same file, so a page can link one URL that
+          # never changes:
+          # https://github.com/<owner>/<repo>/releases/latest/download/omega-latest.apk
+          cp "dist/omega-$SHA.apk" dist/omega-latest.apk
           (cd build/web && zip -qr "../../dist/omega-web-$SHA.zip" .)
           ls -lh dist
 
@@ -114,6 +118,7 @@ jobs:
             echo "| Asset | What it is |"
             echo "| --- | --- |"
             echo "| \`omega-$SHA.apk\` | Android release APK. Signed with the Flutter debug keystore (see android/app/build.gradle.kts), so it installs on any device but is not Play Store ready. |"
+            echo "| \`omega-latest.apk\` | The same APK under a fixed name. https://github.com/$GITHUB_REPOSITORY/releases/latest/download/omega-latest.apk always serves the newest \`prod\` build. |"
             echo "| \`omega-web-$SHA.zip\` | Web build, base href \`/${GITHUB_REPOSITORY#*/}/\`. The same build is served by GitHub Pages from pages.yml. |"
             echo
             PREV=$(git describe --tags --abbrev=0 --match 'prod-*' HEAD^ 2>/dev/null || true)

@@ -59,6 +59,12 @@ Both also have a manual **Run workflow** button.
   instead of creating a second one. Version tags would collide while
   `pubspec.yaml` stays at `0.1.0+1`; the tag line in `release.yml` is the one
   to change if you move to semver.
+- **Stable APK link.** Every release also carries a copy of the APK named
+  `omega-latest.apk`, so one URL always resolves to the newest `prod` build:
+  `https://github.com/omegahq/omega-app/releases/latest/download/omega-latest.apk`.
+  GitHub's "latest release" is the most recent one that is not a draft or a
+  prerelease, so the link moves to each new `prod-<sha>` release on its own. It
+  is the same bytes as `omega-<sha>.apk`, uploaded under a second name.
 - **APK signing.** `android/app/build.gradle.kts` signs release builds with the
   Flutter debug keystore, so the CI APK installs on any device and cannot be
   uploaded to Play. A real keystore means adding `android/key.properties` from

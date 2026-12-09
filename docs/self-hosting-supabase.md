@@ -461,6 +461,12 @@ sub-path. `SITE_URL` is where Auth sends the browser when a request carries no
 redirect URL; set it to the app's address as well. Without a matching entry
 Auth will not send the browser back to that URL.
 
+The same list covers the email links. The confirmation link after sign-up and
+the password reset link both come back to those addresses. A reset link signs
+the user in, and the app then opens its own set-a-new-password screen
+(`/reset-password`), so the reset is finished inside the app instead of on the
+Auth server's pages.
+
 ## 9. Pointing the app at your instance
 
 Both values are compile-time `--dart-define`s, so they are baked into the build:

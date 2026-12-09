@@ -14,6 +14,8 @@ import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/assessment/presentation/bank_assessment_screen.dart';
 import '../../features/auth/data/auth_repository.dart';
+import '../../features/auth/data/password_recovery.dart';
+import '../../features/auth/presentation/reset_password_screen.dart';
 import '../../features/exercise/presentation/exercise_instructions_screen.dart';
 import '../../features/exercise/presentation/exercise_play_screen.dart';
 import '../../features/exercise/presentation/session_complete_screen.dart';
@@ -31,6 +33,7 @@ import '../../features/memory_bank/presentation/memory_bank_screen.dart';
 import '../../features/payment/presentation/payment_screen.dart';
 import '../../features/exercise/presentation/admin_questions_screen.dart';
 import '../../features/voice_agent/presentation/memory_play_screen.dart';
+import 'return_path.dart';
 import 'routes.dart';
 
 /// Bridges Riverpod state changes to go_router's refreshListenable.
@@ -38,13 +41,17 @@ class _RouterRefresh extends ChangeNotifier {
   _RouterRefresh(Ref ref) {
     ref.listen<bool>(authProvider, (_, __) => notifyListeners());
     ref.listen<ProfileState>(profileProvider, (_, __) => notifyListeners());
+    ref.listen<bool>(passwordRecoveryProvider, (_, __) => notifyListeners());
   }
 }
 
 /// Flow: signup -> account-type -> (profile-setup | care-profile-setup) -> home.
 ///
 /// Guards:
-///  - signed out: everything redirects to /signup
+///  - a recovery link: only /reset-password, because the link signs the user
+///    in and the password still has to be set
+///  - signed out: everything redirects to /signup, carrying the page the link
+///    asked for so sign-in can return to it
 ///  - signed in, onboarding incomplete: only onboarding routes allowed; the
 ///    step is derived from what the profile already has
 ///  - signed in + complete: /signup and onboarding routes redirect to /home
@@ -57,8 +64,18 @@ final routerProvider = Provider<GoRouter>((ref) {
     final profile = ref.read(profileProvider);
     final loc = state.matchedLocation;
 
+    // A reset link is a signed-in session with a password still to choose, so
+    // it is checked before the signed-in rules below.
+    if (ref.read(passwordRecoveryProvider)) {
+      return loc == Routes.resetPassword ? null : Routes.resetPassword;
+    }
+
     if (!signedIn) {
-      return Routes.publicRoutes.contains(loc) ? null : Routes.signup;
+      // Keep the destination: the visitor may have followed a link to a page
+      // inside the app, and signing in should land there, not on the home tab.
+      return Routes.publicRoutes.contains(loc)
+          ? null
+          : signupWithReturn(state.uri.toString());
     }
     if (!profile.onboardingComplete) {
       if (Routes.onboardingRoutes.contains(loc)) return null;
@@ -83,6 +100,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/', redirect: (_, __) => Routes.signup),
       GoRoute(path: Routes.signup, builder: (_, __) => const SignupScreen()),
+      GoRoute(
+          path: Routes.resetPassword,
+          builder: (_, __) => const ResetPasswordScreen()),
       GoRoute(
           path: Routes.accountType,
           builder: (_, __) => const AccountTypeScreen()),

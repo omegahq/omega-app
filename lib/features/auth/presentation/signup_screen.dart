@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/router/routes.dart';
@@ -12,7 +11,9 @@ import '../../../core/widgets/omega_scaffold.dart';
 import '../../../core/widgets/omega_text_field.dart';
 import '../../../core/widgets/top_bar.dart';
 import '../../profile/data/profile_controller.dart';
+import '../../../core/router/return_path.dart';
 import '../data/auth_repository.dart';
+import 'auth_errors.dart';
 
 /// Port of signup.html: sign up / login tabs, validation, password strength.
 class SignupScreen extends ConsumerStatefulWidget {
@@ -30,6 +31,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   bool _obscure = true;
   bool _loading = false;
   bool _nameErr = false, _emailErr = false, _passErr = false;
+
+  /// Why the last attempt failed, in the user's language, shown in the form
+  /// until the next attempt.
+  String? _error;
 
   static final _emailRe = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
 
@@ -67,7 +72,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   Future<void> _submit() async {
     final l = AppLocalizations.of(context);
     if (!_validate()) return;
-    setState(() => _loading = true);
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     final repo = ref.read(authRepositoryProvider);
     try {
       if (_isSignup) {
@@ -97,13 +105,16 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             .setEmail(_email.text.trim());
         await ref.read(profileProvider.notifier).syncFromRemote();
         if (!mounted) return;
-        // Guard decides: onboarding incomplete -> account type, else home.
-        context.go(Routes.home);
+        // Back to the page the link asked for, or the guard's choice: an
+        // unfinished onboarding goes to account type, everything else home.
+        final from = safeReturnPath(
+            GoRouterState.of(context).uri.queryParameters['from']);
+        context.go(from ?? Routes.home);
       }
-    } on AuthException catch (e) {
-      if (mounted) _snack(e.message);
-    } catch (_) {
-      if (mounted) _snack(l.genericError);
+    } catch (e) {
+      // The SDK's own message is English prose from the server, so it is
+      // mapped to the app's copy instead of being shown as it arrives.
+      if (mounted) setState(() => _error = authErrorText(l, e));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -122,12 +133,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       final established = await repo.signInWithGoogle();
       if (established) await _afterOAuth();
       // Otherwise the session arrives via the auth listener in build().
-    } on AuthException catch (e) {
+    } catch (e) {
       _googlePending = false;
-      if (mounted) _snack(e.message);
-    } catch (_) {
-      _googlePending = false;
-      if (mounted) _snack(l.genericError);
+      if (mounted) _snack(authErrorText(l, e));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -154,8 +162,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     try {
       await ref.read(authRepositoryProvider).resetPassword(_email.text.trim());
       if (mounted) _snack(l.resetSent);
-    } catch (_) {
-      if (mounted) _snack(l.genericError);
+    } catch (e) {
+      if (mounted) _snack(authErrorText(l, e));
     }
   }
 
@@ -205,6 +213,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     onChanged: (v) => setState(() {
                       _isSignup = v;
                       _nameErr = _emailErr = _passErr = false;
+                      _error = null;
                     }),
                   ),
                   const SizedBox(height: 20),
@@ -276,6 +285,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       ),
                     ),
                   const SizedBox(height: 16),
+                  AuthErrorBox(message: _error),
                   GradientButton(
                     label: _isSignup ? l.btnSignup : l.btnLogin,
                     loading: _loading,

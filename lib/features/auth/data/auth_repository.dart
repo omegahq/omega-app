@@ -9,6 +9,7 @@ import 'desktop_oauth.dart';
 import '../../../core/network/supabase_client.dart';
 import '../../../core/platform/device_files.dart';
 import '../../../core/state/prefs.dart';
+import 'recovery_link.dart';
 
 enum SignUpOutcome { signedIn, needsEmailConfirmation }
 
@@ -52,6 +53,14 @@ class AuthRepository {
   Stream<bool> get changes => _client != null
       ? _client.auth.onAuthStateChange.map((e) => e.session != null)
       : const Stream<bool>.empty();
+
+  /// The raw auth events, for the cases the boolean above cannot express: a
+  /// recovery link signs the user in like any other, and only
+  /// [AuthChangeEvent.passwordRecovery] tells the app to ask for a new
+  /// password instead of continuing.
+  Stream<AuthChangeEvent> get events => _client != null
+      ? _client.auth.onAuthStateChange.map((e) => e.event)
+      : const Stream<AuthChangeEvent>.empty();
 
   String? get userId => _client?.auth.currentUser?.id;
 
@@ -130,13 +139,32 @@ class AuthRepository {
     return false;
   }
 
+  /// Sends a reset link, and records the request for [email] on this device so
+  /// the link can be recognised as a reset when it comes back (see
+  /// [ResetPending]).
   Future<void> resetPassword(String email) async {
-    await _client?.auth.resetPasswordForEmail(
-      email,
-      // Web: same reason as sign-up. A recovery link that lands on the
-      // project's Site URL instead of the app cannot finish the reset.
-      redirectTo: kIsWeb ? webReturnUrl().toString() : null,
-    );
+    final c = _client;
+    if (c == null) return;
+    await ResetPending.mark(_ref.read(sharedPrefsProvider), email);
+    await c.auth.resetPasswordForEmail(email, redirectTo: _resetRedirect());
+  }
+
+  /// Where a recovery link lands. Web and mobile return to the app itself, the
+  /// same reason as sign-up: a link that opens the project's Site URL cannot
+  /// finish the reset. Linux and Windows keep the project default, because the
+  /// loopback listener only exists for Google sign-in.
+  String? _resetRedirect() {
+    if (kIsWeb) return webReturnUrl().toString();
+    if (isLinuxHost || isWindowsHost) return null;
+    return mobileRedirect;
+  }
+
+  /// Sets a new password for the signed-in user, which is what the reset
+  /// screen does after a recovery link.
+  Future<void> updatePassword(String password) async {
+    final c = _client;
+    if (c == null) throw const AuthException('local-mode');
+    await c.auth.updateUser(UserAttributes(password: password));
   }
 
   Future<void> signOut() async {

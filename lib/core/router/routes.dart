@@ -1,6 +1,7 @@
 class Routes {
   const Routes._();
   static const signup = '/signup';
+  static const resetPassword = '/reset-password';
   static const accountType = '/account-type';
   static const profileSetup = '/profile-setup';
   static const careProfileSetup = '/care-profile-setup';

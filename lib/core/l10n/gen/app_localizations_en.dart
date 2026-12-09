@@ -2550,4 +2550,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stThemeDark => 'Dark';
+
+  @override
+  String get authErrInvalidCredentials => 'Wrong email or password.';
+
+  @override
+  String get authErrEmailNotConfirmed =>
+      'Confirm your email first. Open the link we sent you, then log in.';
+
+  @override
+  String get authErrEmailTaken =>
+      'An account already exists for this email. Log in instead.';
+
+  @override
+  String get authErrWeakPassword =>
+      'That password is too weak. Use at least 6 characters.';
+
+  @override
+  String get authErrSamePassword =>
+      'That is your current password. Choose a different one.';
+
+  @override
+  String get authErrRateLimited =>
+      'Too many tries. Wait a minute and try again.';
+
+  @override
+  String get authErrNetwork =>
+      'No connection to the server. Check your internet and try again.';
+
+  @override
+  String get authErrSessionExpired => 'Your session ended. Log in again.';
+
+  @override
+  String get headingResetPassword => 'Set a new password';
+
+  @override
+  String get subResetPassword =>
+      'You are signed in from the reset link. Choose a new password to finish.';
+
+  @override
+  String get labelNewPassword => 'New password';
+
+  @override
+  String get labelConfirmPassword => 'Confirm password';
+
+  @override
+  String get errPasswordMismatch => 'The passwords do not match';
+
+  @override
+  String get btnSavePassword => 'Save password';
+
+  @override
+  String get passwordUpdated => 'Password updated.';
 }

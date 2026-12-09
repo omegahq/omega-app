@@ -809,5 +809,20 @@
   "stLabelTheme": "المظهر",
   "stThemeSystem": "تلقائي",
   "stThemeLight": "فاتح",
-  "stThemeDark": "داكن"
+  "stThemeDark": "داكن",
+  "authErrInvalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "authErrEmailNotConfirmed": "أكّد بريدك أولًا. افتح الرابط الذي أرسلناه ثم سجّل الدخول.",
+  "authErrEmailTaken": "يوجد حساب بهذا البريد بالفعل. سجّل الدخول بدلًا من ذلك.",
+  "authErrWeakPassword": "كلمة المرور ضعيفة. استخدم ٦ أحرف على الأقل.",
+  "authErrSamePassword": "هذه كلمة المرور الحالية. اختر كلمة مختلفة.",
+  "authErrRateLimited": "محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.",
+  "authErrNetwork": "لا يوجد اتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.",
+  "authErrSessionExpired": "انتهت الجلسة. سجّل الدخول من جديد.",
+  "headingResetPassword": "عيّن كلمة مرور جديدة",
+  "subResetPassword": "أنت مسجّل الدخول من رابط الاستعادة. اختر كلمة مرور جديدة لإكمال العملية.",
+  "labelNewPassword": "كلمة المرور الجديدة",
+  "labelConfirmPassword": "تأكيد كلمة المرور",
+  "errPasswordMismatch": "كلمتا المرور غير متطابقتين",
+  "btnSavePassword": "حفظ كلمة المرور",
+  "passwordUpdated": "تم تحديث كلمة المرور."
 }

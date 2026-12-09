@@ -2508,4 +2508,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stThemeDark => 'داكن';
+
+  @override
+  String get authErrInvalidCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get authErrEmailNotConfirmed =>
+      'أكّد بريدك أولًا. افتح الرابط الذي أرسلناه ثم سجّل الدخول.';
+
+  @override
+  String get authErrEmailTaken =>
+      'يوجد حساب بهذا البريد بالفعل. سجّل الدخول بدلًا من ذلك.';
+
+  @override
+  String get authErrWeakPassword =>
+      'كلمة المرور ضعيفة. استخدم ٦ أحرف على الأقل.';
+
+  @override
+  String get authErrSamePassword =>
+      'هذه كلمة المرور الحالية. اختر كلمة مختلفة.';
+
+  @override
+  String get authErrRateLimited =>
+      'محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.';
+
+  @override
+  String get authErrNetwork =>
+      'لا يوجد اتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get authErrSessionExpired => 'انتهت الجلسة. سجّل الدخول من جديد.';
+
+  @override
+  String get headingResetPassword => 'عيّن كلمة مرور جديدة';
+
+  @override
+  String get subResetPassword =>
+      'أنت مسجّل الدخول من رابط الاستعادة. اختر كلمة مرور جديدة لإكمال العملية.';
+
+  @override
+  String get labelNewPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get labelConfirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get errPasswordMismatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get btnSavePassword => 'حفظ كلمة المرور';
+
+  @override
+  String get passwordUpdated => 'تم تحديث كلمة المرور.';
 }

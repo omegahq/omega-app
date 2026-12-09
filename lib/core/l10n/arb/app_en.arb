@@ -1041,5 +1041,20 @@
   "stLabelTheme": "Theme",
   "stThemeSystem": "Auto",
   "stThemeLight": "Light",
-  "stThemeDark": "Dark"
+  "stThemeDark": "Dark",
+  "authErrInvalidCredentials": "Wrong email or password.",
+  "authErrEmailNotConfirmed": "Confirm your email first. Open the link we sent you, then log in.",
+  "authErrEmailTaken": "An account already exists for this email. Log in instead.",
+  "authErrWeakPassword": "That password is too weak. Use at least 6 characters.",
+  "authErrSamePassword": "That is your current password. Choose a different one.",
+  "authErrRateLimited": "Too many tries. Wait a minute and try again.",
+  "authErrNetwork": "No connection to the server. Check your internet and try again.",
+  "authErrSessionExpired": "Your session ended. Log in again.",
+  "headingResetPassword": "Set a new password",
+  "subResetPassword": "You are signed in from the reset link. Choose a new password to finish.",
+  "labelNewPassword": "New password",
+  "labelConfirmPassword": "Confirm password",
+  "errPasswordMismatch": "The passwords do not match",
+  "btnSavePassword": "Save password",
+  "passwordUpdated": "Password updated."
 }

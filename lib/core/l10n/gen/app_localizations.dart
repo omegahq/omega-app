@@ -4897,6 +4897,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get stThemeDark;
+
+  /// No description provided for @authErrInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password.'**
+  String get authErrInvalidCredentials;
+
+  /// No description provided for @authErrEmailNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email first. Open the link we sent you, then log in.'**
+  String get authErrEmailNotConfirmed;
+
+  /// No description provided for @authErrEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'An account already exists for this email. Log in instead.'**
+  String get authErrEmailTaken;
+
+  /// No description provided for @authErrWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That password is too weak. Use at least 6 characters.'**
+  String get authErrWeakPassword;
+
+  /// No description provided for @authErrSamePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That is your current password. Choose a different one.'**
+  String get authErrSamePassword;
+
+  /// No description provided for @authErrRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a minute and try again.'**
+  String get authErrRateLimited;
+
+  /// No description provided for @authErrNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection to the server. Check your internet and try again.'**
+  String get authErrNetwork;
+
+  /// No description provided for @authErrSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session ended. Log in again.'**
+  String get authErrSessionExpired;
+
+  /// No description provided for @headingResetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get headingResetPassword;
+
+  /// No description provided for @subResetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed in from the reset link. Choose a new password to finish.'**
+  String get subResetPassword;
+
+  /// No description provided for @labelNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get labelNewPassword;
+
+  /// No description provided for @labelConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get labelConfirmPassword;
+
+  /// No description provided for @errPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match'**
+  String get errPasswordMismatch;
+
+  /// No description provided for @btnSavePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Save password'**
+  String get btnSavePassword;
+
+  /// No description provided for @passwordUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated.'**
+  String get passwordUpdated;
 }
 
 class _AppLocalizationsDelegate
